@@ -3,7 +3,7 @@
 
 mp:claude a mp:Package ;
     rdfs:label "claude" ;
-    rdfs:comment "Requires interactive Claude Code and CronCreate; checks local time and schedules a nonrecurring prompt one to two minutes ahead with pinned minute, hour, day, and month. Ends the turn and waits for arrival while idle." ;
+    rdfs:comment "Requires interactive Claude Code and CronCreate; checks local time and schedules a nonrecurring prompt for the next minute with pinned minute, hour, day, and month. Ends the turn and waits for arrival while idle." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
         mp:claude-installation,

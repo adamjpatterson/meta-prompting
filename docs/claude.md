@@ -38,7 +38,7 @@ Ask the assistant to confirm that the `CronCreate` tool is available in its sess
 
 > Use /meta-prompting-claude for a one-prompt delivery check. Schedule the question “What is the purpose of this skill?” for this conversation, respond when it arrives, then stop without scheduling another prompt.
 
-The assistant schedules the prompt a minute or two ahead and ends its turn with a handoff that states the question and the count. Within about two minutes, the assistant should respond again in the same conversation, opening with a note that the prompt arrived, followed by its answer. The inquiry should end there. In the VS Code extension, the scheduled prompt itself is not displayed as a message, unlike on Codex and OpenCode; see [Visibility](#visibility).
+The assistant schedules the prompt for the next minute and ends its turn with a handoff that states the question and the count. Within about a minute, the assistant should respond again in the same conversation, opening with a note that the prompt arrived, followed by its answer. The inquiry should end there. In the VS Code extension, the scheduled prompt itself is not displayed as a message, unlike on Codex and OpenCode; see [Visibility](#visibility).
 
 ## Usage
 
@@ -72,7 +72,7 @@ The assistant can question its own assumptions and explore another framing. Defi
 ```mermaid
 flowchart TD
     A[Establish goal and prompt allowance] --> B[Assistant composes a prompt]
-    B --> C[Call CronCreate as a one-shot job a minute or two ahead]
+    B --> C[Call CronCreate as a one-shot job for the next minute]
     C --> D[End turn and wait for delivery]
     D --> E[Address prompt using accumulated context]
     E --> F{Continue?}
@@ -85,7 +85,7 @@ Claude Code supplies model execution and message delivery. The skill guides the 
 
 ### Prompt delivery
 
-The assistant operates the scheduler; you do not need to paste its prompts. It checks the local time and calls `CronCreate` with the prompt, a cron expression pinned to a time one to two minutes ahead, and `recurring` set to `false`. Claude Code enqueues the prompt when that minute arrives and the session is idle, and the prompt starts a new turn as user input.
+The assistant operates the scheduler; you do not need to paste its prompts. It checks the local time and calls `CronCreate` with the prompt, a cron expression pinned to the next minute, and `recurring` set to `false`. Claude Code enqueues the prompt when that minute arrives and the session is idle, waiting for the current turn to end if necessary, and the prompt starts a new turn as user input.
 
 The assistant then ends its turn. A successful tool result establishes acceptance and reports the next run time; the skill specifies that the assistant must observe actual arrival in the conversation before continuing.
 

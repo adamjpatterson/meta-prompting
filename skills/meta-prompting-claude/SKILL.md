@@ -19,12 +19,12 @@ Briefly state what the inquiry should clarify and choose a finite prompt allowan
 
 Requires the `CronCreate` tool in an interactive Claude Code session. If the tool is unavailable or scheduling is disabled, explain what is missing; do not substitute another session, resume this session from a shell, or post to the session's messaging socket.
 
-Check the current local time, then call `CronCreate` with your prompt, `recurring` set to `false`, and a cron expression pinned to a time one to two minutes ahead, leaving time to end the turn: minute, hour, day-of-month, and month set to that time, day-of-week `*`. For example, at 2:16 pm on November 21:
+Check the current local time, then call `CronCreate` with your prompt, `recurring` set to `false`, and a cron expression pinned to the next minute: minute, hour, day-of-month, and month set to that time, day-of-week `*`. A job that comes due before the turn ends fires once the session is idle, so no extra margin is needed. For example, at 2:16 pm on November 21:
 
 ```text
 CronCreate
   prompt: "Your prompt text"
-  cron: "18 14 21 11 *"
+  cron: "17 14 21 11 *"
   recurring: false
 ```
 

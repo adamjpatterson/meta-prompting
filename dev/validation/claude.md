@@ -19,6 +19,7 @@ This Claude Code test record describes development checks of the `CronCreate` de
 | Direct scheduled delivery | One-shot job accepted at 2:16 pm local for 2:18 pm; the prompt arrived as user input in the same conversation after the turn ended, within about two minutes of acceptance. Repeated through the installed package: accepted at 3:03 pm for 3:05 pm, arrived, answered, stopped |
 | One-prompt allowance | Responded to the sole prompt and stopped without another schedule |
 | Two-prompt adaptive inquiry | Observed both arrivals; second prompt derived from the first response; stopped at two |
+| Next-minute scheduling while the turn is running | December 2, 2026: scheduled at 22:01:05 for 22:02; the job remained pending past its minute while the turn continued and arrived 0.9 s after the turn ended |
 | Early completion before allowance | Not yet tested |
 | Newer user direction interrupts inquiry | Not yet tested |
 | Uncertain-send handling | Instructions reviewed: inspect `CronList` and do not retry automatically; not fault-injected |
@@ -38,6 +39,12 @@ The session transcript on disk recorded the arrival as a `user` entry with role 
 
 A two-prompt inquiry through the installed package asked where a newcomer reading the Claude guide would first be unsure. Only the first prompt was chosen in advance, scheduled at 3:10 pm for 3:12 pm. It arrived at the scheduled minute; the response identified installation step 4, which does not say whether typing the slash command confirms discovery or submits a bare invocation. The second prompt was composed from that answer, scheduled at 3:12 pm for 3:14 pm, and asked whether a later point mattered more. It arrived, the response confirmed step 4 as the main gap and proposed replacement wording, and the inquiry stopped at two without a further schedule. Each handoff stated the scheduled prompt and count, and each response opened with an arrival note. The finding was reported without editing, as the inquiry requested.
 
+## Next-minute scheduling observation — December 2, 2026
+
+Claude Code in the VS Code extension, Linux, interactive session. The skill previously scheduled prompts one to two minutes ahead to leave time to end the turn. To test whether that margin is needed, a one-prompt check was scheduled at 22:01:05 local for 22:02, and the turn deliberately continued with editing and validation work past that minute. At 22:02:02 `CronList` still listed the job as pending. The turn ended at 22:02:07.6 and the prompt arrived at 22:02:08.5, so a job that comes due mid-turn is held until the session is idle rather than skipped. The skill now schedules for the next minute, reducing the wait from 60–120 seconds to under a minute.
+
+The transcript recorded the arrival with role `user`, `isMeta: true`, `promptSource: "system"`, and `turnOrigin: "scheduled"`. The assistant reported that the prompt appeared to it as an ordinary user message with no visible scheduled or system marker; this is the assistant's account of its input, not an inspection of the request sent to the model.
+
 ## Limits
 
-Multi-prompt continuation was tested once, with two prompts; longer inquiries are untested. Counts and stopping conditions are maintained in conversation context, not independently enforced. Scheduled jobs fire only while the session is idle and have one-minute granularity, so delivery is slower than the Codex queue. Whether pending jobs survive a session resume was not checked. Scheduled prompts are hidden from the chat in the VS Code extension; rendering in the terminal interface has not been checked.
+Multi-prompt continuation was tested once, with two prompts; longer inquiries are untested. Counts and stopping conditions are maintained in conversation context, not independently enforced. Scheduled jobs fire only while the session is idle and have one-minute granularity, so delivery is slower than the Codex queue, though a job due mid-turn fires as soon as the turn ends. Whether pending jobs survive a session resume was not checked. Scheduled prompts are hidden from the chat in the VS Code extension; rendering in the terminal interface has not been checked.
