@@ -6,3 +6,5 @@ If entering here directly, read the repository’s `AGENTS.md` first. No particu
 
 - [Maintenance](maintenance.md): environment, package checks, repository graph and vendored dependency maintenance, client behavior, and handoff.
 - [Validation records](validation/): existing observations for each client, preserved separately from installable packages.
+
+The [repository graph catalog](../KNOWLEDGE.ttl) indexes the inquiry, delivery, evidence, and maintenance modules in [knowledge/](../knowledge/). Load the relevant modules and their declared dependencies before consulting their source links.

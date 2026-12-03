@@ -1,319 +1,66 @@
-# Repository map, constructed December 2, 2026 from the current working files.
-# Relative source links resolve from this file. Source contents are not embedded.
-# Scope includes the vendored development skill; local environments and Git internals are excluded.
 @prefix mp: <urn:meta-prompting:> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix dct: <http://purl.org/dc/terms/> .
 
-mp:Repository a mp:Concept ; rdfs:label "Meta-prompting repository" ;
-    rdfs:comment "Client-specific agent skills for constructing useful context through self-generated prompts in the active conversation." ;
-    dct:source <README.md>, <AGENTS.md> ; dct:license <LICENSE> ;
-    mp:provides mp:CodexPackage, mp:OpenCodePackage, mp:ClaudePackage ;
-    mp:uses mp:Inquiry, mp:AgentMaintenance ; mp:explores mp:ReframingHypothesis .
-mp:ReframingHypothesis a mp:Hypothesis ; rdfs:label "Self-generated prompts may correct unproductive trajectories" ;
-    rdfs:comment "Exploratory proposition, not a demonstrated reasoning benefit. An inquiry may also reinforce mistaken framing." ;
-    dct:source <README.md> ; mp:uses mp:SelfGeneratedPrompt ;
-    mp:dependsOn mp:ContextConstruction ; mp:qualifiedBy mp:ReinforcementRisk, mp:EvidenceLimits ;
-    mp:explores mp:PriorityHypothesis .
-mp:PriorityHypothesis a mp:Hypothesis ; rdfs:label "User-role delivery may increase instructional priority" ;
-    rdfs:comment "The README proposes that self-generated prompts delivered as user input receive greater priority than assistant text. Its footnote explicitly says the presumed increase is host-dependent and not independently verified; observed role labels do not establish the causal benefit." ;
-    dct:source <README.md> ; mp:dependsOn mp:UserRoleDelivery, mp:Host ;
-    mp:qualifiedBy mp:EvidenceLimits .
-mp:ReinforcementRisk a mp:Rule ; rdfs:label "Reframing can preserve a mistaken premise" ;
-    rdfs:comment "A self-generated inquiry is not automatically corrective; the starting framing and subsequent prompts remain revisable." ;
-    dct:source <README.md> ; mp:qualifiedBy mp:EvidenceLimits .
-mp:ContextConstruction a mp:Concept ; rdfs:label "Construct context through adaptive inquiry" ;
-    rdfs:comment "Choose prompts from the developing conversation instead of executing a fixed sequence; use responses to reconsider assumptions and clarify the original task." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> ;
-    mp:uses mp:SelfGeneratedPrompt, mp:AdaptiveContinuation ; mp:governedBy mp:TaskPreservation .
-mp:SelfGeneratedPrompt a mp:Concept ; rdfs:label "Self-generated inquiry prompt" ;
-    rdfs:comment "Agent-authored input chosen to clarify the task. Prompt content is freely composed; the finite allowance bounds how many are submitted." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> ;
-    mp:uses mp:UserRoleDelivery ; mp:governedBy mp:PromptAllowance, mp:SafeQuoting .
-mp:UserRoleDelivery a mp:Concept ; rdfs:label "Host delivery as user input" ;
-    rdfs:comment "The project targets delivery of self-generated prompts as input in the existing conversation; host presentation and transcript visibility differ by client." ;
-    dct:source <README.md>, <docs/claude.md> ; mp:dependsOn mp:Host ;
-    mp:qualifiedBy mp:AcceptanceIsNotArrival, mp:ClaudeVisibility .
-mp:Host a mp:Concept ; rdfs:label "Active agent host" ;
-    rdfs:comment "Supplies model execution, conversation state, delivery tools, and execution permissions; the skills provide instructions rather than an independent model runtime." ;
-    dct:source <docs/codex.md>, <docs/opencode.md>, <docs/claude.md> ;
-    mp:provides mp:CodexQueue, mp:OpenCodeRun, mp:ClaudeScheduler ; mp:governedBy mp:HostPermissions .
+mp:Catalog a rdfs:Class ;
+    rdfs:comment "Entry point describing selectively loaded repository modules." ;
+    rdfs:isDefinedBy mp:catalog .
 
-# Common inquiry lifecycle and its constraints.
-mp:Inquiry a mp:Workflow ; rdfs:label "Bounded adaptive inquiry" ;
-    rdfs:comment "Establish a goal and finite allowance, compose a useful prompt, obtain its response using the host-specific mechanism, then continue only while helpful and within the allowance." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> ;
-    mp:triggeredBy mp:InvocationTriggers ; mp:uses mp:Setup, mp:AdaptiveContinuation, mp:Completion ;
-    mp:implementedBy mp:CodexDelivery, mp:OpenCodeDelivery, mp:ClaudeDelivery ;
-    mp:governedBy mp:TaskPreservation, mp:PromptAllowance, mp:SinglePendingPrompt, mp:NewerUserDirections .
-mp:InvocationTriggers a mp:Rule ; rdfs:label "When to consider meta-prompting" ;
-    rdfs:comment "Explicit requests, repeated attempts without progress, an untested premise, growing complexity without goal clarity, or conversational drift. Routine tasks with a clear approach can proceed directly." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md>, <docs/codex.md> .
-mp:Setup a mp:Workflow ; rdfs:label "Establish inquiry goal and allowance" ;
-    rdfs:comment "Briefly state what the inquiry should clarify. Choose a finite prompt allowance unless supplied by the user, and track the goal, pending prompt, and count in the conversation." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> ;
-    mp:produces mp:InquiryState ; mp:followedBy mp:AdaptiveContinuation ; mp:uses mp:PromptAllowance .
-mp:InquiryState a mp:State ; rdfs:label "Conversation-maintained inquiry state" ;
-    rdfs:comment "Goal, pending prompt, and allowance/count are kept in conversation context, not enforced by an external counter. If state becomes unclear, stop and explain rather than guessing." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md>, <dev/validation/codex.md> ;
-    mp:uses mp:PendingPrompt, mp:PromptAllowance ; mp:qualifiedBy mp:ContextLoss .
-mp:PendingPrompt a mp:State ; rdfs:label "Submitted prompt awaiting response or arrival" ;
-    rdfs:comment "A prompt may be accepted without having arrived. Ambiguous submission must not be treated as proof of rejection." ;
-    dct:source <skills/meta-prompting-codex/references/queue-recovery.md>, <skills/meta-prompting-claude/references/schedule-recovery.md> ;
-    mp:governedBy mp:SinglePendingPrompt, mp:AcceptanceIsNotArrival, mp:NoBlindResend .
-mp:PromptAllowance a mp:Rule ; rdfs:label "Finite prompt ceiling" ;
-    rdfs:comment "The first prompt counts; count each submission once under the client's counting rule. Inspection commands are not prompts. Stop earlier when appropriate and never automatically reset the allowance. Confirmed pre-submission rejection does not consume it." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md>, <docs/opencode.md> ;
-    mp:qualifiedBy mp:ContextLoss ; mp:governs mp:AdaptiveContinuation, mp:Completion .
-mp:AdaptiveContinuation a mp:Workflow ; rdfs:label "Choose the next prompt from the response" ;
-    rdfs:comment "Use accumulated context to decide whether another prompt would clarify the goal; compose it from the preceding response rather than preselecting the entire inquiry." ;
-    dct:source <skills/meta-prompting-codex/references/example.md>, <skills/meta-prompting-opencode/references/example.md>, <skills/meta-prompting-claude/references/example.md> ;
-    mp:uses mp:SelfGeneratedPrompt, mp:InquiryState ;
-    mp:governedBy mp:PromptAllowance, mp:NewerUserDirections ; mp:followedBy mp:Completion .
-mp:Completion a mp:Workflow ; rdfs:label "Stop inquiry and return to the task" ;
-    rdfs:comment "Stop when sufficiently clarified, the user condition is met, further prompts would not help, the allowance is exhausted, or missing information blocks useful inquiry. Answer the final allowed prompt before returning to the original task; apply or report the useful result." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> ;
-    mp:governedBy mp:TaskPreservation, mp:PromptAllowance .
-mp:TaskPreservation a mp:Rule ; rdfs:label "Reframe while preserving the user's objective" ;
-    rdfs:comment "The inquiry supports the original task; its useful result is applied or reported when the inquiry ends." ;
-    dct:source <docs/codex.md>, <docs/opencode.md>, <docs/claude.md> .
-mp:SinglePendingPrompt a mp:Rule ; rdfs:label "One prompt pending at a time" ;
-    rdfs:comment "Do not initiate another prompt while the current prompt's delivery or response is unresolved." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> .
-mp:NewerUserDirections a mp:Rule ; rdfs:label "Respect user stop or redirection" ;
-    rdfs:comment "New directions supersede the inquiry. A delayed prompt must not restart an inquiry the user stopped." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> ;
-    mp:governs mp:Completion, mp:PendingPrompt .
-mp:ContextLoss a mp:Rule ; rdfs:label "Unclear state prevents safe continuation" ;
-    rdfs:comment "Context loss or ambiguity about the goal, pending prompt, or count can prevent continuation; counts are conversational rather than independently enforced." ;
-    dct:source <dev/validation/codex.md>, <dev/validation/claude.md>, <skills/meta-prompting-opencode/SKILL.md> .
-mp:AcceptanceIsNotArrival a mp:Rule ; rdfs:label "Acceptance and observed arrival are distinct" ;
-    rdfs:comment "A successful queue or schedule call confirms acceptance, not delivery. Codex and Claude must end the turn and observe arrival; OpenCode returns the response inside its synchronous call." ;
-    dct:source <dev/maintenance.md>, <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-claude/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md> ;
-    mp:governs mp:CodexDelivery, mp:ClaudeDelivery ; mp:qualifiedBy mp:OpenCodeDelivery .
-mp:NoBlindResend a mp:Rule ; rdfs:label "Inspect uncertain submissions instead of resending" ;
-    rdfs:comment "A timeout, connection loss, or missing result may follow acceptance. Inspect evidence before recovery; absence of success output alone does not establish non-submission." ;
-    dct:source <skills/meta-prompting-codex/references/queue-recovery.md>, <skills/meta-prompting-claude/references/schedule-recovery.md>, <skills/meta-prompting-opencode/SKILL.md> ;
-    mp:governs mp:CodexRecovery, mp:ClaudeRecovery, mp:OpenCodeDelivery .
-mp:SafeQuoting a mp:Rule ; rdfs:label "Preserve exact shell prompt arguments" ;
-    rdfs:comment "Codex and OpenCode shell delivery must avoid expansion of prompt text; OpenCode passes the entire prompt as one argument." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md> .
-mp:HostPermissions a mp:Rule ; rdfs:label "Use the host's normal permission process" ;
-    rdfs:comment "Delivery requires access to the host's own tools and state. Resolve confirmed permission/startup failures through supported host controls rather than redirecting to another session." ;
-    dct:source <docs/codex.md>, <docs/opencode.md>, <docs/claude.md> ;
-    mp:governs mp:CodexRecovery, mp:ClaudeRecovery ; mp:uses mp:SameConversation .
-mp:SameConversation a mp:Rule ; rdfs:label "Use the verified active conversation" ;
-    rdfs:comment "Self-delivery targets the current thread/session, not a substitute conversation or separate model invocation." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-claude/SKILL.md> .
+mp:Module a rdfs:Class ;
+    rdfs:comment "A connected Turtle graph with a conceptual subject." ;
+    rdfs:isDefinedBy mp:catalog .
 
-# Packages share intent but preserve their host-specific continuation semantics.
-mp:CodexPackage a mp:Package ; rdfs:label "meta-prompting-codex" ;
-    rdfs:comment "Codex-specific instructions, MIT license, queue recovery, and illustrative inquiry; invoked as $meta-prompting-codex. Declared version 0.3.0." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <docs/codex.md>, <skills/meta-prompting-codex/LICENSE> ;
-    mp:implements mp:Inquiry ; mp:uses mp:CodexDelivery, mp:CodexRecovery, mp:CodexMetadata ;
-    mp:illustratedBy mp:CodexExample ; mp:governedBy mp:PackageContract ; mp:documentedBy mp:CodexRecord .
-mp:OpenCodePackage a mp:Package ; rdfs:label "meta-prompting-opencode" ;
-    rdfs:comment "OpenCode-specific instructions, MIT license, and caller-owned synchronous inquiry; loaded with the host's skill tool. Declared version 0.3.0." ;
-    dct:source <skills/meta-prompting-opencode/SKILL.md>, <docs/opencode.md>, <skills/meta-prompting-opencode/LICENSE> ;
-    mp:implements mp:Inquiry ; mp:uses mp:OpenCodeDelivery, mp:CallerOwnedContinuation ;
-    mp:illustratedBy mp:OpenCodeExample ; mp:governedBy mp:PackageContract ; mp:documentedBy mp:OpenCodeRecord .
-mp:ClaudePackage a mp:Package ; rdfs:label "meta-prompting-claude" ;
-    rdfs:comment "Claude Code-specific instructions, MIT license, schedule recovery, and illustrative inquiry; invoked as /meta-prompting-claude. Declared version 0.3.0." ;
-    dct:source <skills/meta-prompting-claude/SKILL.md>, <docs/claude.md>, <skills/meta-prompting-claude/LICENSE> ;
-    mp:implements mp:Inquiry ; mp:uses mp:ClaudeDelivery, mp:ClaudeRecovery, mp:ClaudeVisibility ;
-    mp:illustratedBy mp:ClaudeExample ; mp:governedBy mp:PackageContract ; mp:documentedBy mp:ClaudeRecord .
-mp:PackageContract a mp:Rule ; rdfs:label "Self-contained host-specific packages with shared version" ;
-    rdfs:comment "Keep package content independently installable; align repository version across packages without erasing host differences. Operating instructions live in SKILL.md, examples/recovery in references, user guidance in docs/." ;
-    dct:source <AGENTS.md>, <dev/maintenance.md> ;
-    mp:uses mp:AgentSkillsSpecification ; mp:governs mp:Installation, mp:StaticValidation .
-mp:AgentSkillsSpecification a mp:Concept ; rdfs:label "Agent Skills specification" ;
-    rdfs:comment "The repository declares all three packages follow this metadata and packaging specification." ;
-    dct:source <README.md>, <https://agentskills.io/specification> .
-mp:Installation a mp:Workflow ; rdfs:label "Install one complete package in the host's skill location" ;
-    rdfs:comment "Copy the whole selected folder, including license and references, from main. Choose project or user scope; preserve local edits on update and reread SKILL.md. Discovery is separate from successful delivery." ;
-    dct:source <docs/codex.md>, <docs/opencode.md>, <docs/claude.md> ;
-    mp:uses mp:CodexDiscovery, mp:OpenCodeDiscovery, mp:ClaudeDiscovery ; mp:followedBy mp:OnePromptCheck .
-mp:CodexDiscovery a mp:Workflow ; rdfs:label "Codex skill installation and discovery" ;
-    rdfs:comment "Project .agents/skills or personal ~/.agents/skills; documented installer uses the repository package path and --ref main. Discover through /skills or $ invocation; restart if missing. Avoid duplicate personal/project copies." ;
-    dct:source <docs/codex.md> ; mp:uses mp:CodexPackage .
-mp:OpenCodeDiscovery a mp:Workflow ; rdfs:label "OpenCode native skill discovery" ;
-    rdfs:comment "Project .opencode/skills or user ~/.config/opencode/skills; ask the agent to load the skill and confirm the path. Skill discovery does not itself verify session delivery." ;
-    dct:source <docs/opencode.md> ; mp:uses mp:OpenCodePackage .
-mp:ClaudeDiscovery a mp:Workflow ; rdfs:label "Claude Code skill installation and discovery" ;
-    rdfs:comment "Project .claude/skills or user ~/.claude/skills; inspect the slash menu without submitting a bare invocation. /reload-skills or a window/session reload may be needed; a symlink required a VS Code reload in one recorded check." ;
-    dct:source <docs/claude.md>, <dev/validation/claude.md> ; mp:uses mp:ClaudePackage .
-mp:CodexMetadata a mp:Concept ; rdfs:label "Codex interface metadata" ;
-    rdfs:comment "agents/openai.yaml provides the display name, short description, and allow_implicit_invocation: true. This is invocation metadata, not a delivery implementation." ;
-    dct:source <skills/meta-prompting-codex/agents/openai.yaml> ; mp:uses mp:InvocationTriggers .
+mp:complements a rdf:Property ;
+    rdfs:comment "Provides related context without requiring automatic loading." ;
+    rdfs:isDefinedBy mp:catalog .
 
-mp:CodexDelivery a mp:Workflow ; rdfs:label "Codex asynchronous queue delivery" ;
-    rdfs:comment "Use codex queue --thread with host-provided CODEX_THREAD_ID and --message. Do not use --resume. After acceptance update the count, end the turn, wait for user-input arrival, respond, then consider a next prompt." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <docs/codex.md> ;
-    mp:requires mp:CodexQueue, mp:ActiveThreadID, mp:Shell ;
-    mp:uses mp:InquiryState ; mp:governedBy mp:SameConversation, mp:AcceptanceIsNotArrival, mp:SafeQuoting ;
-    mp:recoveredBy mp:CodexRecovery ; mp:followedBy mp:AdaptiveContinuation .
-mp:CodexQueue a mp:Interface ; rdfs:label "codex queue" ;
-    rdfs:comment "CLI delivery through the local Codex app server, which must be reachable or start successfully under host permissions." ;
-    dct:source <docs/codex.md> ; mp:dependsOn mp:HostPermissions .
-mp:ActiveThreadID a mp:Interface ; rdfs:label "CODEX_THREAD_ID" ;
-    rdfs:comment "Host-provided identifier for the active Codex thread; absence blocks delivery rather than permitting another thread." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md> ; mp:governedBy mp:SameConversation .
-mp:Shell a mp:Interface ; rdfs:label "Host shell execution tool" ;
-    rdfs:comment "Required for Codex queue and OpenCode run delivery. Their examples use Bash and require safe argument quoting." ;
-    dct:source <skills/meta-prompting-codex/SKILL.md>, <skills/meta-prompting-opencode/SKILL.md> ; mp:governedBy mp:SafeQuoting .
-mp:CodexRecovery a mp:Workflow ; rdfs:label "Codex startup failure versus uncertain submission" ;
-    rdfs:comment "Confirmed app-server startup rejection: resolve through normal host permissions and retry the same prompt once without consuming allowance; report a failed retry. Timeout/lost connection after possible submission: inspect evidence, do not resend automatically. Do not invent blocked paths or change thread/Codex home." ;
-    dct:source <skills/meta-prompting-codex/references/queue-recovery.md> ;
-    mp:governedBy mp:NoBlindResend, mp:HostPermissions, mp:SameConversation, mp:PromptAllowance .
+mp:dependsOn a rdf:Property ;
+    rdfs:comment "Load this module for shared definitions or referenced concepts." ;
+    rdfs:isDefinedBy mp:catalog .
 
-mp:OpenCodeDelivery a mp:Workflow ; rdfs:label "OpenCode synchronous self-submission" ;
-    rdfs:comment "Verify the active session, then use opencode run -s with one safely quoted prompt argument. Count the call before invocation. The call blocks until the response; do not answer it again after return. A timeout/hang leaves admission uncertain: do not resubmit." ;
-    dct:source <skills/meta-prompting-opencode/SKILL.md>, <docs/opencode.md> ;
-    mp:requires mp:OpenCodeRun, mp:VerifiedSession, mp:Shell ;
-    mp:uses mp:CallerOwnedContinuation ; mp:governedBy mp:SafeQuoting, mp:SameConversation, mp:NoBlindResend ;
-    mp:followedBy mp:AdaptiveContinuation .
-mp:OpenCodeRun a mp:Interface ; rdfs:label "opencode run -s" ;
-    rdfs:comment "Submits to an existing session and returns its generated response synchronously under the host's model and session configuration." ;
-    dct:source <docs/opencode.md>, <skills/meta-prompting-opencode/SKILL.md> ; mp:dependsOn mp:HostPermissions .
-mp:VerifiedSession a mp:State ; rdfs:label "OpenCode session identity corroborated by history" ;
-    rdfs:comment "Use opencode session list plus opencode export for the candidate session, matching the active conversation before submission. Ambiguity blocks delivery." ;
-    dct:source <skills/meta-prompting-opencode/SKILL.md> ; mp:governedBy mp:SameConversation .
-mp:CallerOwnedContinuation a mp:Rule ; rdfs:label "OpenCode caller owns follow-up decisions" ;
-    rdfs:comment "Each submitted prompt instructs the receiving execution to answer without sending another prompt. After the call returns, the caller decides whether to compose the next prompt. This prevents recursive submissions inside synchronous calls." ;
-    dct:source <skills/meta-prompting-opencode/SKILL.md>, <skills/meta-prompting-opencode/references/example.md> ;
-    mp:governs mp:OpenCodeDelivery ; mp:uses mp:SinglePendingPrompt, mp:PromptAllowance .
+mp:file a rdf:Property ;
+    rdfs:comment "Relative Turtle file link resolved from this catalog." ;
+    rdfs:isDefinedBy mp:catalog .
 
-mp:ClaudeDelivery a mp:Workflow ; rdfs:label "Claude Code one-shot scheduled delivery" ;
-    rdfs:comment "Check local time; use CronCreate with recurring false and minute/hour/day/month pinned one to two minutes ahead, weekday wildcard. After acceptance update count and end the turn with prompt verbatim and count. On arrival note its prompt number, answer, then decide whether to continue." ;
-    dct:source <skills/meta-prompting-claude/SKILL.md>, <docs/claude.md> ;
-    mp:requires mp:ClaudeScheduler, mp:InteractiveIdleSession ;
-    mp:uses mp:InquiryState, mp:ClaudeVisibility ; mp:governedBy mp:SameConversation, mp:AcceptanceIsNotArrival ;
-    mp:recoveredBy mp:ClaudeRecovery ; mp:followedBy mp:AdaptiveContinuation .
-mp:ClaudeScheduler a mp:Interface ; rdfs:label "CronCreate, CronList, CronDelete" ;
-    rdfs:comment "Built-in Claude Code tools. CronCreate schedules; CronList inspects pending jobs; CronDelete removes a pending job when the user stops. CLAUDE_CODE_DISABLE_CRON can disable scheduling. No shell or session identifier is required by this delivery mechanism." ;
-    dct:source <docs/claude.md>, <skills/meta-prompting-claude/references/schedule-recovery.md> ; mp:dependsOn mp:HostPermissions .
-mp:InteractiveIdleSession a mp:State ; rdfs:label "Running interactive Claude Code session between turns" ;
-    rdfs:comment "Scheduled prompts fire while the session is idle, at one-minute granularity. Round-minute jobs may fire about ninety seconds early. Pending-job survival across restart/resume was not established in the record." ;
-    dct:source <docs/claude.md>, <dev/validation/claude.md> ; mp:qualifiedBy mp:EvidenceLimits .
-mp:ClaudeVisibility a mp:Rule ; rdfs:label "Scheduled input can be model-visible but UI-hidden" ;
-    rdfs:comment "The Claude record reports a user-role transcript entry marked meta/scheduled and hidden in VS Code chat. State prompt text/count in the handoff and an arrival note in the response to retain observable continuity. Terminal rendering remains unchecked." ;
-    dct:source <dev/validation/claude.md>, <docs/claude.md> ;
-    mp:governs mp:ClaudeDelivery ; mp:qualifiedBy mp:EvidenceLimits .
-mp:ClaudeRecovery a mp:Workflow ; rdfs:label "Rejected schedule versus pending or uncertain job" ;
-    rdfs:comment "Confirmed pre-schedule rejection: use host controls and retry once without consuming allowance; report a failed retry. Accepted but unarrived jobs remain pending; inspect CronList before considering any resend, including after restart/resume. Delete pending jobs only when the user stopped. Do not resume from a shell, post to messaging sockets, or substitute another session." ;
-    dct:source <skills/meta-prompting-claude/references/schedule-recovery.md> ;
-    mp:uses mp:ClaudeScheduler ; mp:governedBy mp:NoBlindResend, mp:HostPermissions, mp:SameConversation, mp:NewerUserDirections .
+mp:module a rdf:Property ;
+    rdfs:comment "Includes a separately loaded module." ;
+    rdfs:isDefinedBy mp:catalog .
 
-# Examples illustrate an inquiry; they are not additional live-test evidence.
-mp:CodexExample a mp:Example ; rdfs:label "Two-prompt document-improvement illustration for Codex" ;
-    rdfs:comment "Clarify the reader's intended action, use the answer to find an ambiguous passage, propose a revision and observable check, stop after two prompts." ;
-    dct:source <skills/meta-prompting-codex/references/example.md> ; mp:illustrates mp:AdaptiveContinuation, mp:Completion, mp:CodexDelivery .
-mp:OpenCodeExample a mp:Example ; rdfs:label "Caller-managed two-prompt illustration" ;
-    rdfs:comment "The synchronous caller asks what the reader must accomplish, composes the next question from the returned answer, requests no nested submissions, and stops after reporting the revision." ;
-    dct:source <skills/meta-prompting-opencode/references/example.md> ; mp:illustrates mp:CallerOwnedContinuation, mp:AdaptiveContinuation, mp:Completion .
-mp:ClaudeExample a mp:Example ; rdfs:label "Scheduled two-prompt document-improvement illustration" ;
-    rdfs:comment "Each handoff states the scheduled question/count and each response notes arrival; the second question follows from the first response and the inquiry stops at two." ;
-    dct:source <skills/meta-prompting-claude/references/example.md> ; mp:illustrates mp:ClaudeVisibility, mp:AdaptiveContinuation, mp:Completion .
+mp:subject a rdf:Property ;
+    rdfs:comment "Conceptual topic covered by the module." ;
+    rdfs:isDefinedBy mp:catalog .
 
-# Evidence is scoped to the recorded client, environment, and procedure.
-mp:OnePromptCheck a mp:Workflow ; rdfs:label "Bounded first-use delivery check" ;
-    rdfs:comment "Submit one prompt, observe one response in the same conversation, and stop without another submission. Discovery or CLI help alone does not demonstrate delivery." ;
-    dct:source <docs/codex.md>, <docs/opencode.md>, <docs/claude.md> ;
-    mp:tests mp:SameConversation, mp:Completion, mp:PromptAllowance ;
-    mp:documentedBy mp:CodexRecord, mp:OpenCodeRecord, mp:ClaudeRecord .
-mp:CodexRecord a mp:Evidence ; rdfs:label "Recorded Codex development observations" ;
-    rdfs:comment "Records Codex CLI 0.169.0 on Linux/Bash, November 18 and 21, 2026. Describes direct and installed-package one-prompt delivery, startup recovery, adaptive two-prompt inquiry, early completion, and an actual user interruption. Separate installation evidence was supplied by the user and did not record its CLI version. Uncertain sends were reviewed, not fault-injected." ;
-    dct:source <dev/validation/codex.md> ;
-    mp:supports mp:CodexDelivery, mp:CodexRecovery, mp:AdaptiveContinuation, mp:Completion, mp:NewerUserDirections ;
-    mp:records mp:CodexSelectionSimulation ; mp:qualifiedBy mp:EvidenceLimits .
-mp:CodexSelectionSimulation a mp:Evidence ; rdfs:label "Small simulated skill-selection checks" ;
-    rdfs:comment "Subagents stated selections in limited scenarios and dry runs. These were not observed automatic activation during real task execution and showed no advantage for an alternative description." ;
-    dct:source <dev/validation/codex.md> ; mp:tests mp:InvocationTriggers ; mp:qualifiedBy mp:EvidenceLimits .
-mp:OpenCodeRecord a mp:Evidence ; rdfs:label "Reported OpenCode one-prompt observation" ;
-    rdfs:comment "User-supplied report for OpenCode 1.19.6/Linux/Bash on November 21, 2026: synchronous return and exactly one user/assistant pair in the same exported session. The record says the separate package and explicit caller-owned continuation were not live-tested; multi-prompt continuation and scheduler ordering remain unverified. Not independently reproduced by the Codex maintainer." ;
-    dct:source <dev/validation/opencode.md> ;
-    mp:supports mp:OpenCodeDelivery, mp:OnePromptCheck ;
-    mp:qualifiedBy mp:EvidenceLimits, mp:OpenCodeContinuationGap .
-mp:OpenCodeContinuationGap a mp:Rule ; rdfs:label "Reported one-prompt flow does not establish adaptive caller-owned continuation" ;
-    rdfs:comment "The current package's synchronous continuation rules are documented, but the historical report alone does not verify its multi-prompt execution." ;
-    dct:source <dev/validation/opencode.md>, <skills/meta-prompting-opencode/SKILL.md> ;
-    mp:governs mp:OpenCodeLiveCheck ; mp:qualifiedBy mp:EvidenceLimits .
-mp:ClaudeRecord a mp:Evidence ; rdfs:label "Recorded Claude Code scheduling observations" ;
-    rdfs:comment "November 21, 2026; Claude Code 2.1.287 in VS Code/Linux. Records direct and installed-package one-shot delivery, two-prompt adaptation, visible handoff/arrival notes, and discovery after window reload. Early completion, user interruption, disabled-scheduling recovery, fault-injected uncertain sends, long inquiries, and resume survival remain untested." ;
-    dct:source <dev/validation/claude.md> ;
-    mp:supports mp:ClaudeDelivery, mp:ClaudeVisibility, mp:AdaptiveContinuation, mp:ClaudeDiscovery ; mp:qualifiedBy mp:EvidenceLimits .
-mp:EvidenceLimits a mp:Rule ; rdfs:label "Recorded workflow success is narrower than reasoning efficacy" ;
-    rdfs:comment "Historical observations and metadata checks have bounded coverage. They do not establish improved reasoning or increased instructional authority, universal compatibility, long-inquiry reliability, or robust automatic activation." ;
-    dct:source <README.md>, <dev/validation/codex.md>, <dev/validation/opencode.md>, <dev/validation/claude.md> ;
-    mp:qualifies mp:ReframingHypothesis, mp:PriorityHypothesis, mp:StaticValidation, mp:LiveValidation .
-mp:LiveValidation a mp:Workflow ; rdfs:label "Host-specific bounded delivery validation" ;
-    rdfs:comment "Use the affected host's current skill, verify actual arrival and stopping, derive follow-up prompts from responses when testing adaptation, and distinguish direct observations from user reports. Another model/client is not a substitute for testing the active client's workflow." ;
-    dct:source <dev/maintenance.md> ; mp:uses mp:OnePromptCheck, mp:OpenCodeLiveCheck ;
-    mp:tests mp:Inquiry ; mp:produces mp:CodexRecord, mp:OpenCodeRecord, mp:ClaudeRecord ; mp:governedBy mp:EvidenceLimits .
-mp:OpenCodeLiveCheck a mp:Workflow ; rdfs:label "Check synchronous continuation in OpenCode" ;
-    rdfs:comment "Inspect session history and command results; each prompt receives one reply, and the caller chooses follow-ups only after return. Preserve the distinction between this procedure and historical one-prompt evidence." ;
-    dct:source <dev/maintenance.md> ; mp:tests mp:CallerOwnedContinuation, mp:AdaptiveContinuation ; mp:governedBy mp:OpenCodeContinuationGap .
+mp:maintenance-module a mp:Module ;
+    rdfs:comment "Development environment, verification, discovery, attribution and graph dependency upkeep." ;
+    mp:dependsOn mp:delivery-module,
+        mp:evidence-module,
+        mp:inquiry-module ;
+    mp:file <knowledge/maintenance.ttl> ;
+    mp:subject "maintenance" .
 
-# Agent-managed maintenance stays separate from installed skill behavior.
-mp:AgentMaintenance a mp:Workflow ; rdfs:label "Client-neutral maintenance in dev/" ;
-    rdfs:comment "AGENTS.md instructs new sessions to read KNOWLEDGE.ttl before substantive work and routes maintenance to dev/README.md and dev/maintenance.md. Keep user guides focused on installation/use, preserve other work and historical records, and use a local ignored environment rather than the user's active environment." ;
-    dct:source <AGENTS.md>, <dev/README.md>, <dev/maintenance.md> ;
-    mp:uses mp:DevelopmentEnvironment, mp:StaticValidation, mp:LiveValidation, mp:PackageContract, mp:CommitAttribution, mp:GraphMaintenance .
-mp:DevelopmentEnvironment a mp:Interface ; rdfs:label "Isolated dev/.venv and pinned reference validator" ;
-    rdfs:comment "Python 3.11+ and Git install the pinned reference validator and the vendored graph skill’s RDFLib requirement from dev/requirements.txt. Invoke dev/.venv directly; Windows uses Scripts executables. This environment is not shipped with skills." ;
-    dct:source <dev/requirements.txt>, <dev/maintenance.md>, <.gitignore> ; mp:provides mp:ReferenceValidator .
-mp:ReferenceValidator a mp:Interface ; rdfs:label "skills-ref validate" ;
-    rdfs:comment "Development-only Agent Skills reference validator; checks package metadata rather than delivery, visibility, stopping, or reasoning outcomes." ;
-    dct:source <dev/requirements.txt>, <dev/maintenance.md> ; mp:uses mp:AgentSkillsSpecification .
-mp:StaticValidation a mp:Workflow ; rdfs:label "Validate metadata and local documentation links" ;
-    rdfs:comment "Validate all packages and resolve links relative to each Markdown file. Package links stay within the installable package; documentation moves need no live prompt submission. Inspect each check's actual result and run git diff --check." ;
-    dct:source <dev/maintenance.md> ; mp:uses mp:ReferenceValidator ; mp:tests mp:PackageContract ; mp:qualifiedBy mp:EvidenceLimits .
-mp:CommitAttribution a mp:Rule ; rdfs:label "Preserve configured author and credit substantive contributors" ;
-    rdfs:comment "Keep the user's Git author and established co-author identities for substantive contributions. Review, testing, or committing alone does not establish co-authorship. Preserve existing trailers; do not invent attribution email addresses." ;
-    dct:source <AGENTS.md> .
+mp:delivery-module a mp:Module ;
+    rdfs:comment "Client packages, installation, synchronous and asynchronous delivery, recovery and visibility." ;
+    mp:complements mp:evidence-module ;
+    mp:dependsOn mp:inquiry-module ;
+    mp:file <knowledge/delivery.ttl> ;
+    mp:subject "delivery" .
 
-mp:GraphMaintenance a mp:Workflow ; rdfs:label "Maintain the repository knowledge graph" ;
-    rdfs:comment "Read and revise KNOWLEDGE.ttl against current source files. The vendored graph skill supports construction, structural validation, and separate visualization tasks; it is a development dependency, not a meta-prompting runtime component." ;
-    dct:source <dev/maintenance.md>, <.agents/skills/semantic-knowledge-graph-codex/SKILL.md> ;
-    mp:uses mp:VendoredGraphSkill, mp:RepositoryMap, mp:DevelopmentEnvironment .
-mp:VendoredGraphSkill a mp:Package ; rdfs:label "Vendored semantic-knowledge-graph-codex" ;
-    rdfs:comment "Unmodified development copy from adamjpatterson/semantic-knowledge-graph, package skills/semantic-knowledge-graph-codex, revision 2d89812b87957eff8f90486344e63be81e164a88; metadata version 0.4.0. Preserve its MIT license and update deliberately from upstream rather than maintaining a separate implementation here. Its version is independent of the meta-prompting packages." ;
-    dct:source <.agents/skills/semantic-knowledge-graph-codex/SKILL.md>, <dev/maintenance.md> ;
-    dct:license <.agents/skills/semantic-knowledge-graph-codex/LICENSE> ;
-    mp:uses mp:RepositoryMap .
-mp:RepositoryMap a mp:Concept ; rdfs:label "KNOWLEDGE.ttl repository map" ;
-    rdfs:comment "Source-linked concepts, workflows, rules, scoped observations, and embedded RDF Schema definitions. AGENTS.md directs new sessions to read it before substantive work; consult current source files for details." ;
-    dct:source <AGENTS.md>, <dev/maintenance.md> ; mp:uses mp:Repository .
+mp:evidence-module a mp:Module ;
+    rdfs:comment "Source-qualified observed tests and limitations; distinguishes reported results from independent reproduction." ;
+    mp:dependsOn mp:delivery-module,
+        mp:inquiry-module ;
+    mp:file <knowledge/evidence.ttl> ;
+    mp:subject "evidence" .
 
-# Embedded RDF Schema dictionary for vocabulary that emerged from this repository.
-mp:Concept a rdfs:Class ; rdfs:label "Concept" ; rdfs:comment "An interpretable repository idea, mechanism, or artifact." .
-mp:Package a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "Package" ; rdfs:comment "Independently installable host-specific agent skill." .
-mp:Workflow a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "Workflow" ; rdfs:comment "A prescribed or described sequence of actions." .
-mp:Rule a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "Rule or qualification" ; rdfs:comment "A behavioral invariant, constraint, or boundary on interpretation." .
-mp:State a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "State" ; rdfs:comment "Information or condition needed to continue a workflow." .
-mp:Interface a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "Interface" ; rdfs:comment "A host tool, environment, or identifier used by a workflow." .
-mp:Evidence a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "Recorded evidence" ; rdfs:comment "A scoped observation or report; not general proof of efficacy." .
-mp:Hypothesis a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "Hypothesis" ; rdfs:comment "An exploratory proposition not established by the repository's checks." .
-mp:Example a rdfs:Class ; rdfs:subClassOf mp:Concept ; rdfs:label "Illustrative example" ; rdfs:comment "A hypothetical inquiry showing intended behavior, distinct from observed evidence." .
-mp:provides a rdf:Property ; rdfs:label "provides" ; rdfs:domain mp:Concept ; rdfs:range mp:Concept ; rdfs:comment "Offers a package, interface, or capability." .
-mp:uses a rdf:Property ; rdfs:label "uses" ; rdfs:domain mp:Concept ; rdfs:range mp:Concept ; rdfs:comment "Employs another mechanism, concept, rule, or artifact." .
-mp:explores a rdf:Property ; rdfs:label "explores" ; rdfs:domain mp:Concept ; rdfs:range mp:Concept ; rdfs:comment "Investigates a hypothesis or open question." .
-mp:dependsOn a rdf:Property ; rdfs:label "depends on" ; rdfs:domain mp:Concept ; rdfs:range mp:Concept ; rdfs:comment "Has a conceptual or operational prerequisite." .
-mp:requires a rdf:Property ; rdfs:label "requires" ; rdfs:domain mp:Workflow ; rdfs:range mp:Concept ; rdfs:comment "Needs a tool, state, or identifier for execution." .
-mp:implements a rdf:Property ; rdfs:label "implements" ; rdfs:domain mp:Package ; rdfs:range mp:Workflow ; rdfs:comment "Supplies host-specific instructions for a workflow." .
-mp:implementedBy a rdf:Property ; rdfs:label "implemented by" ; rdfs:domain mp:Workflow ; rdfs:range mp:Workflow ; rdfs:comment "Has a host-specific realization of a common workflow." .
-mp:governedBy a rdf:Property ; rdfs:label "governed by" ; rdfs:domain mp:Concept ; rdfs:range mp:Rule ; rdfs:comment "Must observe a behavioral rule or interpretation boundary." .
-mp:governs a rdf:Property ; rdfs:label "governs" ; rdfs:domain mp:Rule ; rdfs:range mp:Concept ; rdfs:comment "Constrains the behavior of the indicated workflow or state." .
-mp:qualifiedBy a rdf:Property ; rdfs:label "qualified by" ; rdfs:domain mp:Concept ; rdfs:range mp:Concept ; rdfs:comment "Needs an exception, limitation, or contextual distinction to be interpreted accurately." .
-mp:qualifies a rdf:Property ; rdfs:label "qualifies" ; rdfs:domain mp:Rule ; rdfs:range mp:Concept ; rdfs:comment "States a boundary on claims about another concept." .
-mp:triggeredBy a rdf:Property ; rdfs:label "triggered by" ; rdfs:domain mp:Workflow ; rdfs:range mp:Rule ; rdfs:comment "Is considered when specified conditions or requests arise." .
-mp:produces a rdf:Property ; rdfs:label "produces" ; rdfs:domain mp:Workflow ; rdfs:range mp:Concept ; rdfs:comment "Creates or updates an artifact, state, or record during execution." .
-mp:followedBy a rdf:Property ; rdfs:label "followed by" ; rdfs:domain mp:Workflow ; rdfs:range mp:Workflow ; rdfs:comment "Has a possible subsequent stage; does not assert unconditional execution." .
-mp:recoveredBy a rdf:Property ; rdfs:label "recovered by" ; rdfs:domain mp:Workflow ; rdfs:range mp:Workflow ; rdfs:comment "Uses a recovery procedure when the normal delivery path fails or is uncertain." .
-mp:illustratedBy a rdf:Property ; rdfs:label "illustrated by" ; rdfs:domain mp:Concept ; rdfs:range mp:Example ; rdfs:comment "Has a hypothetical example of intended behavior." .
-mp:illustrates a rdf:Property ; rdfs:label "illustrates" ; rdfs:domain mp:Example ; rdfs:range mp:Concept ; rdfs:comment "Demonstrates a mechanism through an authored illustration." .
-mp:documentedBy a rdf:Property ; rdfs:label "documented by" ; rdfs:domain mp:Concept ; rdfs:range mp:Evidence ; rdfs:comment "Has a development record describing observations and their limits." .
-mp:records a rdf:Property ; rdfs:label "records" ; rdfs:domain mp:Evidence ; rdfs:range mp:Evidence ; rdfs:comment "Includes a more specific observation or simulated check." .
-mp:supports a rdf:Property ; rdfs:label "supports within recorded scope" ; rdfs:domain mp:Evidence ; rdfs:range mp:Concept ; rdfs:comment "Provides bounded observational support, not universal verification or causal proof." .
-mp:tests a rdf:Property ; rdfs:label "tests" ; rdfs:domain mp:Concept ; rdfs:range mp:Concept ; rdfs:comment "Targets a behavior or contract for checking; does not itself assert that the check passed." .
+mp:inquiry-module a mp:Module ;
+    rdfs:comment "Shared vocabulary, repository purpose, bounded inquiry state, stopping and the unverified priority hypothesis." ;
+    mp:file <knowledge/inquiry.ttl> ;
+    mp:subject "inquiry" .
+
+mp:catalog a mp:Catalog ;
+    rdfs:label "Meta-prompting repository knowledge catalog" ;
+    rdfs:comment "Read this catalog first, select relevant modules, then load their dependencies and follow source links. Modules share urn:meta-prompting: identifiers. Structural validation does not certify facts." ;
+    mp:module mp:delivery-module,
+        mp:evidence-module,
+        mp:inquiry-module,
+        mp:maintenance-module .

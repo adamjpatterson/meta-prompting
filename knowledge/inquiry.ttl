@@ -1,0 +1,117 @@
+@prefix mp: <urn:meta-prompting:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+mp:Concept a rdfs:Class ;
+    rdfs:comment "An idea, constraint, or hypothesis in the repository." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:Dependency a rdfs:Class ;
+    rdfs:comment "A development dependency separate from the installable packages." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:Evidence a rdfs:Class ;
+    rdfs:comment "A source-qualified observation or limitation of validation." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:Package a rdfs:Class ;
+    rdfs:comment "An independently installable client-specific instruction package." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:Practice a rdfs:Class ;
+    rdfs:comment "A prescribed workflow or maintenance practice." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:constrains a rdf:Property ;
+    rdfs:comment "Limits or governs the referenced behavior." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:contains a rdf:Property ;
+    rdfs:comment "Includes the concept or package." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:contrastsWith a rdf:Property ;
+    rdfs:comment "Differs in behavior or evidential status from the referenced concept." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:documents a rdf:Property ;
+    rdfs:comment "Describes the referenced concept or practice." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:implements a rdf:Property ;
+    rdfs:comment "Realizes a shared conceptual workflow." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:relatedTo a rdf:Property ;
+    rdfs:comment "Has a meaningful contextual relationship with the referenced concept." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:requires a rdf:Property ;
+    rdfs:comment "Needs the referenced capability or practice." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:source a rdf:Property ;
+    rdfs:comment "Supporting repository file, resolved relative to this graph." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:supportedBy a rdf:Property ;
+    rdfs:comment "Has the referenced validation evidence; does not imply broader certification." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:uses a rdf:Property ;
+    rdfs:comment "Employs the referenced mechanism or dependency." ;
+    rdfs:isDefinedBy mp:repository .
+
+mp:bounded-state a mp:Practice ;
+    rdfs:label "bounded state" ;
+    rdfs:comment "Track the goal, finite prompt allowance, count, and one pending prompt in conversation; the first prompt counts and the allowance is a ceiling." ;
+    mp:source <../skills/meta-prompting-codex/SKILL.md> .
+
+mp:priority-hypothesis a mp:Concept ;
+    rdfs:label "priority hypothesis" ;
+    rdfs:comment "README hypothesizes higher instructional priority for self-generated prompts delivered under the user role; the increase is not independently verified and may reinforce mistaken framing." ;
+    mp:relatedTo mp:inquiry ;
+    mp:source <../README.md> .
+
+mp:reframing a mp:Concept ;
+    rdfs:label "reframing" ;
+    rdfs:comment "Initiate an inquiry for repeated unsuccessful attempts, untested premises, growing complexity, drifting work, or an explicit request." ;
+    mp:source <../skills/meta-prompting-codex/SKILL.md> .
+
+mp:stopping a mp:Practice ;
+    rdfs:label "stopping" ;
+    rdfs:comment "Stop when sufficiently clarified, user conditions are met, further inquiry cannot help, or allowance is exhausted; apply the result to the original task without resetting the allowance." ;
+    mp:source <../skills/meta-prompting-codex/SKILL.md> .
+
+mp:user-redirection a mp:Practice ;
+    rdfs:label "user redirection" ;
+    rdfs:comment "Respect newer user directions; delayed prompts must not reopen a stopped inquiry. Stop when goal, count, or pending state is unclear." ;
+    mp:source <../skills/meta-prompting-codex/SKILL.md> .
+
+mp:inquiry a mp:Concept ;
+    rdfs:label "inquiry" ;
+    rdfs:comment "Construct useful context through self-generated prompts in the active conversation; derive each follow-up from the developing conversation." ;
+    mp:relatedTo mp:reframing ;
+    mp:requires mp:bounded-state,
+        mp:stopping,
+        mp:user-redirection ;
+    mp:source <../skills/meta-prompting-claude/SKILL.md>,
+        <../skills/meta-prompting-codex/SKILL.md>,
+        <../skills/meta-prompting-opencode/SKILL.md> .
+
+mp:repository a mp:Concept ;
+    rdfs:label "repository" ;
+    rdfs:comment "Experimental client-specific meta-prompting skills, licensed MIT; packages currently share version 0.3.0." ;
+    mp:contains mp:inquiry,
+        mp:priority-hypothesis ;
+    mp:source <../LICENSE>,
+        <../README.md>,
+        <../docs/codex.md> .
+
+mp:reframing-benefit a mp:Concept ;
+    rdfs:label "Reframing benefit hypothesis" ;
+    rdfs:comment "The README proposes that meta-prompting may correct unproductive trajectories; this is an experimental hypothesis rather than demonstrated reasoning improvement, and self-generated prompts can reinforce mistaken framing." ;
+    mp:relatedTo mp:inquiry, mp:priority-hypothesis ;
+    mp:source <../README.md> .
+
+mp:repository mp:contains mp:reframing-benefit .

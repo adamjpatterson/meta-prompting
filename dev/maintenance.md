@@ -13,6 +13,8 @@ dev/.venv/bin/python -m pip install -r dev/requirements.txt
 
 Invoke the environment directly; activation is unnecessary. On Windows, substitute `dev/.venv/Scripts/python.exe` for Python and `dev/.venv/Scripts/skills-ref.exe` for the validator. Do not install development requirements into the user's active environment or copy the environment between machines.
 
+To refresh an existing environment while retaining the pinned validator revision, run `dev/.venv/bin/python -m pip install --upgrade -r dev/requirements.txt`, then `dev/.venv/bin/python -m pip check`.
+
 The requirements file pins the [Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) to an upstream commit. It also includes the vendored graph skill’s RDFLib requirement. These development dependencies are not part of meta-prompting skill installation.
 
 ## Package sources
@@ -31,17 +33,21 @@ Project-local `.agents/skills/meta-prompting-codex` and `.claude/skills/meta-pro
 
 ## Repository graph maintenance
 
-The project-local `.agents/skills/semantic-knowledge-graph-codex/` is a vendored development dependency for creating, revising, validating, and visualizing `KNOWLEDGE.ttl`. Other agents can read its `SKILL.md` directly. It is not included in the installable meta-prompting packages and does not share their version.
+The project-local `.agents/skills/semantic-knowledge-graph-codex/` is a vendored development dependency for creating, revising, validating, and visualizing the repository graph. [`KNOWLEDGE.ttl`](../KNOWLEDGE.ttl) is the catalog; the connected modules live in [`knowledge/`](../knowledge/). Read the catalog first, then select relevant modules and load their declared dependencies before following source links. Shared concepts use the `urn:meta-prompting:` namespace. Other agents can read its `SKILL.md` directly. It is not included in the installable meta-prompting packages and does not share their version.
 
-Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`, revision `2d89812b87957eff8f90486344e63be81e164a88` (package metadata version `0.4.0`). Preserve its MIT license and keep the vendored implementation unmodified; propose fixes upstream rather than creating a local fork.
+Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`, revision `17b408442b77686ac6872ef3ad9ff2db6845920b` (package metadata version `0.4.0`). Preserve its MIT license and keep the vendored implementation unmodified; propose fixes upstream rather than creating a local fork.
 
-For an update, obtain the complete package from a known upstream revision in a temporary location and review its differences before replacing the tracked copy. Remove obsolete package files as part of replacement. Update the recorded revision here and in `KNOWLEDGE.ttl` together, then refresh development dependencies and validate the package and graph. Updating this dependency does not change the meta-prompting package versions.
+For an update, obtain the complete package from a known upstream revision in a temporary location and review its differences before replacing the tracked copy. Remove obsolete package files as part of replacement. Update the recorded revision here and in `knowledge/maintenance.ttl` together, then refresh development dependencies and validate the package and graph. Updating this dependency does not change the meta-prompting package versions.
 
-After changing the repository graph, validate it and check its local source links:
+After changing the repository graph, validate the catalog and every module separately, then check that catalog file links and module source links resolve relative to their containing files:
 
 ```bash
-dev/.venv/bin/python .agents/skills/semantic-knowledge-graph-codex/scripts/validate_graph.py KNOWLEDGE.ttl --namespace urn:meta-prompting:
+for graph_path in KNOWLEDGE.ttl knowledge/*.ttl; do
+  dev/.venv/bin/python .agents/skills/semantic-knowledge-graph-codex/scripts/validate_graph.py "$graph_path" || exit
+done
 ```
+
+The validator does not load module dependencies automatically. The optional `--namespace urn:meta-prompting:` check can validate catalog definitions, but individual modules may reference concepts or vocabulary defined in their declared dependencies; check those definitions across the combined modules.
 
 Graph descriptions link to sources rather than embedding their contents. Review them against current files; structural validation does not establish factual accuracy. Request visualization separately from construction, following the vendored skill’s references.
 
