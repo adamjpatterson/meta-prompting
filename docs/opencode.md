@@ -61,63 +61,28 @@ For a concrete first task, open a project with a README and enter this in OpenCo
 
 > Use the meta-prompting-opencode skill to review this project's README from a first-time user's perspective. Allow up to three prompts. Stop when you have identified the most important onboarding improvement and explained why it matters. Present your recommendation before editing.
 
-The assistant can question its own assumptions and explore another framing. Definitions, names, and maps it develops remain revisable; routine tasks with a clear approach can proceed directly.
+## What to expect
 
-## How it works
-
-```mermaid
-flowchart TD
-    A[Establish goal and prompt allowance] --> B[Assistant composes a prompt]
-    B --> C[Submit prompt to the active session]
-    C --> D[Receiving execution answers]
-    D --> E[Command returns the response to the caller]
-    E --> F{Continue?}
-    F -->|Yes| B
-    F -->|No| G[Deliver the result and return to the task]
-    classDef default fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e;
-```
-
-OpenCode supplies model execution and message delivery. The assistant that starts the inquiry manages the loop: it uses each returned response to decide whether another prompt would help. The inquiry continues while the goal remains unmet and the prompt allowance has not been exhausted.
-
-### Prompt delivery
-
-The assistant operates the command; you do not need to paste its prompts. It verifies the current session using `opencode session list` and matching conversation history from `opencode export <session-id>`. For example, it can submit a prompt using Bash:
-
-```bash
-opencode run -s '<active-session-id>' \
-  'What observation would let the user recognize success? Answer without submitting another prompt.'
-```
-
-The `-s` argument selects the existing session. The call waits until the response returns. The skill instructs the receiving execution to answer without submitting another prompt, leaving follow-up decisions to the assistant that made the call. That assistant uses the returned response to continue the inquiry or report its result; it does not answer the same prompt a second time.
+The assistant submits each self-generated prompt to this conversation and waits for its answer. You can see the prompt and response in the session history. The assistant uses the answer to decide whether another prompt would help, up to the allowance. You can stop or redirect the inquiry at any time.
 
 ## Requirements
 
-The host must provide OpenCode, a shell tool, the `opencode` executable, and access to the active session. The assistant verifies the session ID before submission. The skill uses your configured OpenCode installation and an existing conversation.
-
-### Execution permissions
-
-OpenCode's [permission settings](https://opencode.ai/docs/permissions/) govern whether the assistant can load the skill and run shell commands. The command also needs access to the session storage and model configuration used by your OpenCode session. If access is blocked, ask the assistant to identify the missing permission so you can resolve it through your normal host settings.
-
-## State and stopping
-
-The skill instructs the assistant to keep the goal, prompt allowance, and pending prompt in the conversation. It calls for one pending prompt at a time and stopping when the goal is met, another prompt would not help, or the allowance is exhausted. The assistant tracks the allowance itself.
-
-The assistant that starts the inquiry manages subsequent submissions after each command returns. The skill also instructs it to respect newer user directions, including a request to stop, and to leave a stopped inquiry closed when a delayed response arrives.
+OpenCode needs shell access, the `opencode` command, and access to the current session. The skill uses your existing OpenCode configuration.
 
 ## Troubleshooting
 
 ### Skill is not found
 
-Check that the installed folder contains `SKILL.md`, `LICENSE`, and `references/`, and that it is in one of the locations listed under [Installation](#installation). Ask OpenCode which copy it is loading and remove outdated duplicate installations after preserving local edits. Also check whether your permission settings allow the assistant to load the skill. If discovery is unavailable, ask it to read the installed `SKILL.md` directly.
+Ask OpenCode to confirm the installed path and whether its permission settings allow loading the skill. Check that the complete folder was copied and avoid duplicate personal and project copies.
 
 ### Active session is unclear
 
-If the assistant cannot identify your active session, ask it to explain the ambiguity so you can clarify which conversation to use. The skill requires it to confirm the session against the conversation history before submitting a prompt.
+Ask the assistant to explain which conversation it needs you to identify before continuing.
 
 ### Command is unavailable or blocked
 
-Ask the assistant to check `opencode run --help` in its shell environment. If the executable cannot be found, make your OpenCode installation available in that environment. If access is denied, check the permissions described under [Execution permissions](#execution-permissions).
+Make your OpenCode installation available to the assistant's shell. If access is denied, ask the assistant to identify the permission you need to change.
 
 ### Command hangs or times out
 
-If a call hangs or times out, the prompt may already have arrived. Ask the assistant to check the session history before trying again to avoid submitting the same prompt twice.
+Ask the assistant to check the session history before trying again, so the prompt is not sent twice.

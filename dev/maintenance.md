@@ -68,6 +68,8 @@ The reference validator checks metadata, not message delivery or behavior. Repor
 
 ## Client behavior and live checks
 
+[Client delivery internals](client-delivery.md) collects the mechanism, permission, visibility, and state explanations kept out of user guides.
+
 | Host | Delivery and continuation | Record |
 | --- | --- | --- |
 | Codex | Queue to the active thread, end the turn, observe arrival, then choose whether to continue | [Codex](validation/codex.md) |

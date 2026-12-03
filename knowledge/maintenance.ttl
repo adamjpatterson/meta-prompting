@@ -8,7 +8,7 @@ mp:maintenance a mp:Practice ;
     rdfs:comment "Keep client packages independently installable. User guides describe use; development procedures and validation records belong in dev/. Follow AGENTS.md for repository conventions and attribution." ;
     mp:requires mp:development-environment, mp:graph-upkeep, mp:static-checks ;
     mp:documents mp:live-checks ;
-    mp:source <../AGENTS.md>, <../dev/maintenance.md> .
+    mp:source <../AGENTS.md>, <../dev/maintenance.md>, <../dev/client-delivery.md> .
 
 mp:development-environment a mp:Practice ;
     rdfs:label "Isolated development environment" ;

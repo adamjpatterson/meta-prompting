@@ -63,62 +63,20 @@ For a concrete first task, open a project with a README and enter this in the Co
 
 > Use $meta-prompting-codex to review this project's README from a first-time user's perspective. Allow up to three prompts. Stop when you have identified the most important onboarding improvement and explained why it matters. Present your recommendation before editing.
 
-The assistant can question its own assumptions and explore another framing. Definitions, names, and maps it develops remain revisable; routine tasks with a clear approach can proceed directly.
+## What to expect
 
-## How it works
-
-```mermaid
-flowchart TD
-    A[Establish goal and prompt allowance] --> B[Assistant composes a prompt]
-    B --> C[Call codex queue for the current thread]
-    C --> D[End turn and wait for delivery]
-    D --> E[Address prompt using accumulated context]
-    E --> F{Continue?}
-    F -->|Yes| B
-    F -->|No| G[Deliver the result and return to the task]
-    classDef default fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e;
-```
-
-Codex supplies model execution and message delivery. The skill guides the assistant in choosing prompts and using their responses to clarify the task, reconsider assumptions, or bring a wandering conversation back to its goal. The inquiry continues only while another prompt would help, the goal remains unmet, and the prompt allowance has not been exhausted.
-
-### Prompt delivery
-
-The assistant operates the queue; you do not need to paste its prompts. For example, it can submit a prompt using Bash:
-
-```bash
-codex queue --thread "${CODEX_THREAD_ID:?Current thread is unavailable}" \
-  --message 'What observation would let the user recognize success?'
-```
-
-The assistant then ends its turn. A successful command establishes acceptance; the skill specifies that the agent must observe actual arrival in the conversation before continuing.
+The assistant sends each self-generated prompt to this conversation, then responds when it arrives. You can see the prompt and response. It uses each response to decide whether another prompt would help, up to the allowance. You can stop or redirect the inquiry at any time.
 
 ## Requirements
 
-The host must provide a shell tool, `codex queue`, and `CODEX_THREAD_ID` for the active conversation. The skill uses the existing Codex session; it needs no separate model or API key.
-
-### Execution permissions
-
-The shell launches `codex queue`, which connects to a local Codex app server or starts one as needed. The app server accepts the request to add a message to the conversation.
-
-- **Restricted access:** the sandbox may block filesystem access needed to start or contact the app server. The assistant can request broader access for the command when the host's approval settings permit it.
-- **Full access:** commands run without the filesystem sandbox restriction, so that sandbox approval step is unnecessary. Operating-system permissions still apply.
-
-Full access is not required. The requirement is that the command can reach a working app server, either within the sandbox or through approved execution. These settings belong to the host, not the skill. See the [Codex permissions guide](https://learn.chatgpt.com/docs/permission-modes).
-
-## State and stopping
-
-The skill instructs the assistant to keep the goal, prompt allowance, and pending prompt in the conversation. It calls for one pending prompt at a time and stopping when the goal is met or the allowance is exhausted. The assistant tracks the allowance itself.
-
-If sending fails with an uncertain outcome, the skill instructs the assistant to inspect delivery evidence before deciding how to recover, rather than resend automatically: the prompt may already have been accepted. It also instructs the assistant to respect new user directions, including a request to stop while a prompt is pending.
+Codex needs shell access and a working `codex queue` command for the current conversation. The skill uses your existing session and needs no separate model or API key.
 
 ## Troubleshooting
 
 ### Skill is missing from the selector
 
-Restart Codex if the skill does not appear in `/skills`. Check which installation location was used and avoid keeping both an outdated personal copy and a project copy. You can also ask the assistant to read the installed `SKILL.md` directly.
+Restart Codex if the skill does not appear in `/skills`. Ask which installed copy it is loading and avoid duplicate personal and project copies.
 
-### Queue startup fails
+### Prompt cannot be sent
 
-`codex queue` needs to communicate with the local Codex app server. A restricted execution environment may block access to the server's local files or connection. An explicit error such as `failed to start embedded app server: Read-only file system` occurs during startup, before message submission. The skill instructs the assistant to use the host's normal permission process to resolve that failure and retry the same prompt once. The error need not identify the exact write path to distinguish this startup failure from an uncertain send.
-
-A timeout or lost connection can leave submission uncertain. In that case, the assistant should inspect delivery evidence rather than automatically resending. If the host cannot grant the needed access, the assistant reports the blocker.
+Ask the assistant to identify the blocker. If the host requests permission to send the prompt, review it through the normal approval flow. If delivery is uncertain, ask the assistant to check before trying again, so the prompt is not sent twice.
