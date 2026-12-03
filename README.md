@@ -24,7 +24,7 @@ All three skills follow the [Agent Skills specification](https://agentskills.io/
 
 ## Development
 
-This project is maintained by agents. Development tools and instructions are in [dev/](dev/).
+This is an agent-managed project. Development tools and instructions are in [dev/](dev/).
 
 ## Credits
 
