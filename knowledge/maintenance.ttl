@@ -50,7 +50,7 @@ mp:graph-skill a mp:Dependency ;
 
 mp:graph-upkeep a mp:Practice ;
     rdfs:label "graph upkeep" ;
-    rdfs:comment "Load KNOWLEDGE.ttl at session startup, follow relevant sources and verify current files. Validate catalog and modules separately and check local source links." ;
+    rdfs:comment "Read the KNOWLEDGE.ttl catalog at session startup, then relevant modules and their declared dependencies; follow relevant sources and verify current files. Validate catalog and modules separately and check local source links." ;
     mp:source <../.agents/skills/semantic-knowledge-graph-codex/SKILL.md>,
         <../AGENTS.md>,
         <../dev/maintenance.md> ;
@@ -67,7 +67,7 @@ mp:static-checks a mp:Practice ;
 
 mp:vendored-update a mp:Practice ;
     rdfs:label "vendored update" ;
-    rdfs:comment "Maintenance guidance requires reviewing complete upstream package changes, preserving MIT licensing, removing obsolete files, recording revision and refreshing dependencies. The installed package matches upstream revision 17b408442b77686ac6872ef3ad9ff2db6845920b (package metadata version 0.4.0), recorded in dev/maintenance.md." ;
+    rdfs:comment "Maintenance guidance requires reviewing complete upstream package changes, preserving MIT licensing, removing obsolete files, recording revision and refreshing dependencies. The installed package matches upstream revision 8fbe5bf160dbf909631ceea13472bdebc3817b79 (package metadata version 0.4.0), recorded in dev/maintenance.md." ;
     mp:source <../dev/maintenance.md> .
 
 mp:live-checks a mp:Practice ;

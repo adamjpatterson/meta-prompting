@@ -1,13 +1,14 @@
 # Session startup
 
-At the start of each new session, read `KNOWLEDGE.ttl` before substantive repository work. Use its source links to consult relevant files and verify details against the current repository.
+At the start of each new session, read the `KNOWLEDGE.ttl` catalog before substantive repository work. Then read the modules in `knowledge/` relevant to the task, along with their declared dependencies. Use their source links to consult relevant files and verify details against the current repository.
 
 # Project layout
 
 This repository develops client-specific meta-prompting skills.
 
 - `README.md`: shared introduction and links to client guides.
-- `KNOWLEDGE.ttl`: source-linked repository map loaded at session startup.
+- `KNOWLEDGE.ttl`: catalog of the source-linked repository graph, read at session startup.
+- `knowledge/`: repository graph modules described by the catalog.
 - `docs/codex.md`, `docs/opencode.md`, and `docs/claude.md`: client installation and usage guides.
 - `dev/`: agent-managed maintenance instructions, isolated development dependencies, and client validation records.
 - `skills/meta-prompting-codex/`, `skills/meta-prompting-opencode/`, and `skills/meta-prompting-claude/`: independently installable instructions, licenses, and references.
