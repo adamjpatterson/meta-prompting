@@ -2,9 +2,11 @@
 
 This package uses `codex queue` to deliver a prompt, end the current turn, and continue after arrival in the same conversation.
 
-These instructions target `main`. Version `0.2.0` introduced the client-specific package names; earlier releases use `meta-prompting`. Skills share the repository version, currently `0.3.1`.
+These instructions target `main` as an installation source.
 
 ## Installation
+
+Choose user-account or project-local installation to avoid duplicate entries.
 
 ### User-account installation
 
@@ -28,29 +30,6 @@ The skill will be installed to `<your-project>/.agents/skills/meta-prompting-cod
 
 The assistant reports the installation location. If the skill does not appear in `/skills`, restart Codex. For an existing copy, see [Updating](#updating).
 
-### Manual installation
-
-If the skill installer is unavailable or you prefer a project-local copy, install the package by copying one folder:
-
-1. Clone [adamjpatterson/meta-prompting](https://github.com/adamjpatterson/meta-prompting) and check out `main`.
-2. In the project where you want to use the skill, create `.agents/skills/` if it does not already exist.
-3. Copy `skills/meta-prompting-codex/` from this repository into that directory. Copy the whole folder; the result should look like this:
-
-   ```text
-   your-project/
-     .agents/
-       skills/
-         meta-prompting-codex/
-           SKILL.md
-           LICENSE
-           agents/
-           references/
-   ```
-
-4. Open Codex in the destination project and look for `meta-prompting-codex` in `/skills`, or type `$meta-prompting-codex`. Restart Codex if it does not appear.
-
-To make the skill available across your projects instead, copy the same folder to `~/.agents/skills/meta-prompting-codex/`. Choose either a project installation or a personal installation to avoid duplicate entries.
-
 ### Updating
 
 To update, ask Codex:
@@ -58,8 +37,6 @@ To update, ask Codex:
 ```text
 Update my installed meta-prompting-codex skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-codex. Keep its current installation location and preserve any local edits. Reread the updated SKILL.md when finished.
 ```
-
-For a manual installation, replace the skill folder with the latest copy after preserving any local edits. If you installed using a symbolic link to a Git checkout, update that checkout instead.
 
 ### Try it
 

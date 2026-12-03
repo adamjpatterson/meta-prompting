@@ -2,35 +2,39 @@
 
 This package uses `opencode run -s` to submit a self-generated prompt to the active session. The call waits for a response; the calling agent then decides whether to continue.
 
-These instructions target the `main` branch of this repository.
+These instructions target `main` as an installation source.
 
 ## Installation
 
-OpenCode discovers skills in its native [skill locations](https://opencode.ai/docs/skills/). Install the package by copying one folder:
+Choose user-account or project-local installation to avoid duplicate entries.
 
-1. Clone [adamjpatterson/meta-prompting](https://github.com/adamjpatterson/meta-prompting) and check out `main`.
-2. Choose one installation scope:
-   - Project: `<your-project>/.opencode/skills/meta-prompting-opencode/`, for use in that project.
-   - User account: `~/.config/opencode/skills/meta-prompting-opencode/`, available across your projects.
-3. Copy `skills/meta-prompting-opencode/` from this repository into that location. Copy the whole folder, including its license and references; a project installation should look like this:
+### User-account installation
 
-   ```text
-   your-project/
-     .opencode/
-       skills/
-         meta-prompting-opencode/
-           SKILL.md
-           LICENSE
-           references/
-   ```
+Enter this in OpenCode for use across projects:
 
-4. Open OpenCode in the destination project and ask it to load `meta-prompting-opencode` using its skill tool and confirm the installation path. This checks discovery. To run the first inquiry, use the example under [Try it](#try-it). If the skill cannot be found, see [Troubleshooting](#skill-is-not-found).
+```text
+Install the meta-prompting-opencode skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-opencode, into ~/.config/opencode/skills/meta-prompting-opencode/. Copy the complete skill folder, including its license and references. Preserve any existing local edits and confirm the installed path.
+```
 
-Choose one installation scope to avoid duplicate entries.
+### Project-local installation
+
+Open OpenCode in the destination project and enter:
+
+```text
+Install the meta-prompting-opencode skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-opencode, into this project's .opencode/skills directory as meta-prompting-opencode/. Copy the complete skill folder, including its license and references. Preserve any existing local edits and confirm the installed path.
+```
+
+### After installation
+
+Ask OpenCode to load `meta-prompting-opencode` using its skill tool and confirm the installation path. This checks discovery; use [Try it](#try-it) to check the first inquiry. If the skill cannot be found, see [Troubleshooting](#skill-is-not-found).
 
 ### Updating
 
-Replace the installed folder with the current package from the same branch after preserving local edits. Ask the agent to reread its `SKILL.md`. Keep the installation in its existing scope.
+Ask OpenCode:
+
+```text
+Update my installed meta-prompting-opencode skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-opencode. Keep its current installation location and preserve any local edits. Reread the updated SKILL.md when finished.
+```
 
 ### Try it
 

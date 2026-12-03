@@ -39,7 +39,7 @@ mp:opencode a mp:Package ;
 
 mp:claude-installation a mp:Practice ;
     rdfs:label "claude installation" ;
-    rdfs:comment "Copy the whole package into project .claude/skills or personal ~/.claude/skills; verify discovery separately from invocation." ;
+    rdfs:comment "Ask Claude Code to install the complete package from GitHub main into project .claude/skills or personal ~/.claude/skills, preserving local edits; verify discovery separately from invocation." ;
     mp:source <../docs/claude.md> .
 
 mp:claude-recovery a mp:Practice ;
@@ -65,7 +65,7 @@ mp:codex-recovery a mp:Practice ;
 
 mp:opencode-installation a mp:Practice ;
     rdfs:label "opencode installation" ;
-    rdfs:comment "Copy the whole package into a supported OpenCode skill directory; choose one scope and verify discovery." ;
+    rdfs:comment "Ask OpenCode to install the complete package from GitHub main into project .opencode/skills or user ~/.config/opencode/skills, preserving local edits; choose one scope and verify discovery." ;
     mp:source <../docs/opencode.md> .
 
 mp:asynchronous-arrival a mp:Concept ;

@@ -2,35 +2,39 @@
 
 This package uses Claude Code's built-in `CronCreate` tool to schedule a prompt for the current session, end the current turn, and continue after arrival in the same conversation.
 
-These instructions target `main`. Version `0.3.0` added this package alongside the Codex and OpenCode packages; `0.3.1` schedules each prompt for the next minute.
+These instructions target `main` as an installation source.
 
 ## Installation
 
-Claude Code discovers skills in its native [skill locations](https://code.claude.com/docs/en/skills). Install the package by copying one folder:
+Choose user-account or project-local installation to avoid duplicate entries.
 
-1. Clone [adamjpatterson/meta-prompting](https://github.com/adamjpatterson/meta-prompting) and check out `main`.
-2. Choose one installation scope:
-   - Project: `<your-project>/.claude/skills/meta-prompting-claude/`. Commit it to share with collaborators.
-   - User account: `~/.claude/skills/meta-prompting-claude/`, available across your projects.
-3. Copy `skills/meta-prompting-claude/` from this repository into that location. Copy the whole folder; the result should look like this:
+### User-account installation
 
-   ```text
-   your-project/
-     .claude/
-       skills/
-         meta-prompting-claude/
-           SKILL.md
-           LICENSE
-           references/
-   ```
+Enter this in Claude Code for use across projects:
 
-4. Open Claude Code in the destination project, type `/`, and look for `meta-prompting-claude` in the menu without submitting it. This checks discovery. To run the first inquiry, use the example under [Try it](#try-it) below. Claude Code watches its skill directories, so no restart should be needed; run `/reload-skills` if the skill does not appear. During development in the VS Code extension, a skill added through a symbolic link appeared only after a window reload, so reload the window or restart the session as a fallback.
+```text
+Install the meta-prompting-claude skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-claude, into ~/.claude/skills/meta-prompting-claude/. Copy the complete skill folder, including its license and references. Preserve any existing local edits and confirm the installed path.
+```
 
-Use one installation scope to avoid duplicate entries. Do not install the Codex or OpenCode package for Claude Code sessions.
+### Project-local installation
+
+Open Claude Code in the destination project and enter:
+
+```text
+Install the meta-prompting-claude skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-claude, into this project's .claude/skills directory as meta-prompting-claude/. Copy the complete skill folder, including its license and references. Preserve any existing local edits and confirm the installed path.
+```
+
+### After installation
+
+Type `/` and look for `meta-prompting-claude` in the menu without submitting it. This checks discovery; use [Try it](#try-it) to check the first inquiry. Run `/reload-skills` if the skill does not appear, then reload the VS Code window or restart the session if needed. A development symlink required a window reload in one recorded check.
 
 ### Updating
 
-Replace the installed folder with the current package from the same branch after preserving any local edits. Ask the assistant to reread its `SKILL.md`. If you installed using a symbolic link to a Git checkout, update that checkout instead.
+Ask Claude Code:
+
+```text
+Update my installed meta-prompting-claude skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-claude. Keep its current installation location and preserve any local edits. Reread the updated SKILL.md when finished.
+```
 
 ### Try it
 
