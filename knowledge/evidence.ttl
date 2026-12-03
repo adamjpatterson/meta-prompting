@@ -9,25 +9,25 @@ mp:opencode mp:supportedBy mp:opencode-evidence .
 
 mp:claude-evidence a mp:Evidence ;
     rdfs:label "claude evidence" ;
-    rdfs:comment "Recorded Claude Code checks observed same-session delivery, adaptation and stopping in VS Code. Early completion, user interruption and restart persistence remain untested; environment and details are in the source record." ;
+    rdfs:comment "Recorded VS Code delivery, adaptation, stopping, and scheduling checks, with remaining tests identified." ;
     mp:relatedTo mp:validation-limits ;
     mp:source <../dev/validation/claude.md> .
 
 mp:codex-evidence a mp:Evidence ;
     rdfs:label "codex evidence" ;
-    rdfs:comment "Recorded Codex checks observed same-conversation delivery, adaptive follow-ups, early completion and handling a real user stop. Automatic activation reliability and long inquiries remain unverified." ;
+    rdfs:comment "Recorded delivery, adaptation, and bounded stopping checks, including user-supplied installation evidence." ;
     mp:relatedTo mp:validation-limits ;
     mp:source <../dev/validation/codex.md> .
 
 mp:opencode-evidence a mp:Evidence ;
     rdfs:label "opencode evidence" ;
-    rdfs:comment "A reported OpenCode check observed one synchronous prompt/reply and stopping. It was not independently reproduced; current caller-owned multi-prompt continuation remains unverified." ;
+    rdfs:comment "Reported one-prompt check predating the package split; not independently reproduced by the Codex maintainer." ;
     mp:relatedTo mp:validation-limits ;
     mp:source <../dev/validation/opencode.md> .
 
 mp:validation-limits a mp:Evidence ;
     rdfs:label "validation limits" ;
-    rdfs:comment "Counts and stopping rely on conversation state; metadata validation and dry runs do not demonstrate delivery, instruction authority, or automatic activation reliability." ;
+    rdfs:comment "Limits of observed behavior, conversation-managed controls, and static or simulated checks." ;
     mp:constrains mp:priority-hypothesis ;
     mp:source <../README.md>,
         <../dev/maintenance.md>,

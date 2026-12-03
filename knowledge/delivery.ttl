@@ -3,7 +3,7 @@
 
 mp:claude a mp:Package ;
     rdfs:label "claude" ;
-    rdfs:comment "Requires interactive Claude Code and CronCreate; checks local time and schedules a nonrecurring prompt for the next minute with pinned minute, hour, day, and month. Ends the turn and waits for arrival while idle." ;
+    rdfs:comment "Claude Code inquiry through same-session one-shot scheduling with CronCreate." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
         mp:claude-recovery,
@@ -15,7 +15,7 @@ mp:claude a mp:Package ;
 
 mp:codex a mp:Package ;
     rdfs:label "codex" ;
-    rdfs:comment "Uses a shell, codex queue, and the host CODEX_THREAD_ID; queue acceptance is followed by ending the turn and observing arrival before responding." ;
+    rdfs:comment "Codex inquiry through codex queue targeting the active conversation." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
         mp:codex-recovery,
@@ -26,7 +26,7 @@ mp:codex a mp:Package ;
 
 mp:opencode a mp:Package ;
     rdfs:label "opencode" ;
-    rdfs:comment "Verifies the active session using opencode session list and matching opencode export history; opencode run -s synchronously returns the response. The caller owns follow-up decisions and tells the receiving execution not to submit another prompt." ;
+    rdfs:comment "OpenCode inquiry through synchronous opencode run -s with caller-owned continuation." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
         mp:uncertain-delivery ;
@@ -36,35 +36,35 @@ mp:opencode a mp:Package ;
 
 mp:claude-recovery a mp:Practice ;
     rdfs:label "claude recovery" ;
-    rdfs:comment "After confirmed rejection, resolve host configuration and retry once; use CronList for uncertain arrival and delete pending jobs only after user stop. Do not substitute shell resumption, messaging sockets, or another session." ;
+    rdfs:comment "Recovery for rejected schedules, pending jobs, and uncertain Claude delivery." ;
     mp:source <../skills/meta-prompting-claude/references/schedule-recovery.md> .
 
 mp:claude-visibility a mp:Concept ;
     rdfs:label "claude visibility" ;
-    rdfs:comment "Handoff states the scheduled prompt verbatim and count; response opens with an arrival note because scheduled prompts were hidden in the VS Code extension." ;
+    rdfs:comment "Prompt handoffs and arrival notes compensate for hidden scheduled messages in VS Code." ;
     mp:source <../dev/validation/claude.md>,
         <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:codex-recovery a mp:Practice ;
     rdfs:label "codex recovery" ;
-    rdfs:comment "After an explicit app-server startup failure before submission, resolve through normal host permissions and retry once without consuming allowance; do not change thread or Codex home." ;
+    rdfs:comment "Recovery for app-server startup failures and uncertain queue acceptance." ;
     mp:source <../skills/meta-prompting-codex/references/queue-recovery.md> .
 
 mp:asynchronous-arrival a mp:Concept ;
     rdfs:label "asynchronous arrival" ;
-    rdfs:comment "Acceptance and actual user-input arrival are separate events for Codex and Claude; one pending prompt is retained across the turn boundary." ;
+    rdfs:comment "Prompt acceptance and arrival occur separately across a turn boundary." ;
     mp:contrastsWith mp:synchronous-return ;
     mp:source <../skills/meta-prompting-claude/SKILL.md>,
         <../skills/meta-prompting-codex/SKILL.md> .
 
 mp:synchronous-return a mp:Concept ;
     rdfs:label "synchronous return" ;
-    rdfs:comment "OpenCode submission blocks until a reply; count before invoking, use the returned answer once, and do not resubmit after timeout or hang." ;
+    rdfs:comment "Submission returns the prompt response within the same call." ;
     mp:source <../skills/meta-prompting-opencode/SKILL.md> .
 
 mp:uncertain-delivery a mp:Practice ;
     rdfs:label "uncertain delivery" ;
-    rdfs:comment "Inspect delivery evidence before resending after uncertain acceptance; absence of a success message alone does not establish non-submission." ;
+    rdfs:comment "Delivery evidence and duplicate prevention when submission status is unclear." ;
     mp:source <../skills/meta-prompting-claude/references/schedule-recovery.md>,
         <../skills/meta-prompting-codex/references/queue-recovery.md>,
         <../skills/meta-prompting-opencode/SKILL.md> .
@@ -73,12 +73,12 @@ mp:repository mp:contains mp:codex, mp:opencode, mp:claude .
 
 mp:package-contract a mp:Practice ;
     rdfs:label "Independent package installation" ;
-    rdfs:comment "Each host has a self-contained instruction package implementing the shared inquiry. Installation paths and prompts are in the client guides; development dependencies are separate." ;
+    rdfs:comment "Self-contained client packages with installation instructions in the client guides." ;
     mp:source <../dev/maintenance.md>, <../docs/codex.md>, <../docs/opencode.md>, <../docs/claude.md> .
 
 mp:safe-quoting a mp:Practice ;
     rdfs:label "Preserve exact shell prompt text" ;
-    rdfs:comment "Pass prompt text as one safely quoted shell argument without shell expansion. Codex delivery must use the active CODEX_THREAD_ID and must not use --resume; OpenCode must use the verified active session." ;
+    rdfs:comment "Preserving exact prompt text when submitting through a shell." ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>, <../skills/meta-prompting-opencode/SKILL.md> .
 
 mp:codex mp:requires mp:package-contract, mp:safe-quoting .

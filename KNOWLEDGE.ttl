@@ -3,23 +3,23 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 mp:Catalog a rdfs:Class ;
-    rdfs:comment "Entry point describing selectively loaded repository modules." ;
+    rdfs:comment "Entry point for selectively loading graph modules." ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:Module a rdfs:Class ;
-    rdfs:comment "A connected Turtle graph with a conceptual subject." ;
+    rdfs:comment "A connected graph about one repository topic." ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:complements a rdf:Property ;
-    rdfs:comment "Provides related context without requiring automatic loading." ;
+    rdfs:comment "Offers related context without a loading dependency." ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:dependsOn a rdf:Property ;
-    rdfs:comment "Supplies definitions required to interpret this module." ;
+    rdfs:comment "Identifies a module supplying required definitions." ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:file a rdf:Property ;
-    rdfs:comment "Relative Turtle file link resolved from this catalog." ;
+    rdfs:comment "Links to a module relative to this catalog." ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:module a rdf:Property ;
@@ -27,30 +27,30 @@ mp:module a rdf:Property ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:maintenance-module a mp:Module ;
-    rdfs:comment "Package maintenance, isolated development, graph upkeep, and the distinction between static and live verification." ;
-    mp:dependsOn mp:inquiry-module ;
+    rdfs:comment "Development environment, validation, graph upkeep, and releases." ;
+    mp:dependsOn mp:inquiry-module, mp:delivery-module ;
     mp:complements mp:delivery-module, mp:evidence-module ;
     mp:file <knowledge/maintenance.ttl> .
 
 mp:delivery-module a mp:Module ;
-    rdfs:comment "Host-specific delivery, continuation, recovery, visibility and package installation." ;
+    rdfs:comment "Client delivery mechanisms, recovery, visibility, and installation." ;
     mp:complements mp:evidence-module ;
     mp:dependsOn mp:inquiry-module ;
     mp:file <knowledge/delivery.ttl> .
 
 mp:evidence-module a mp:Module ;
-    rdfs:comment "Source-qualified observed tests and limitations; distinguishes reported results from independent reproduction." ;
+    rdfs:comment "Client validation records, provenance, and testing limits." ;
     mp:dependsOn mp:delivery-module,
         mp:inquiry-module ;
     mp:file <knowledge/evidence.ttl> .
 
 mp:inquiry-module a mp:Module ;
-    rdfs:comment "Shared vocabulary, repository purpose, bounded inquiry state, stopping and the unverified priority hypothesis." ;
+    rdfs:comment "Shared vocabulary, inquiry controls, and research hypotheses." ;
     mp:file <knowledge/inquiry.ttl> .
 
 mp:catalog a mp:Catalog ;
     rdfs:label "Meta-prompting repository knowledge catalog" ;
-    rdfs:comment "Client-specific delivery implements shared bounded inquiry. Evidence records observed behavior; maintenance separates development checks from runtime behavior." ;
+    rdfs:comment "Source map for inquiry concepts, client delivery, evidence, and maintenance." ;
     mp:module mp:delivery-module,
         mp:evidence-module,
         mp:inquiry-module,

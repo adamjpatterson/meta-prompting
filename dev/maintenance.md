@@ -29,6 +29,8 @@ The requirements file pins the [Agent Skills reference validator](https://github
 
 Keep each package independently installable and specific to its host. Preserve freely composed prompts and bounded inquiries; packages share the repository version. Update the corresponding user guide when behavior changes.
 
+Follow [Versioning and releases](versioning.md) when deciding whether a change requires a package version bump or preparing a release. Repository-only maintenance does not require a release.
+
 Project-local `.agents/skills/meta-prompting-codex` and `.claude/skills/meta-prompting-claude` may link to their source packages for discovery during development. Check the actual local setup rather than assuming those links exist in a fresh checkout. These paths identify host-specific packages, not which agent may maintain them.
 
 ## Repository graph maintenance
@@ -51,9 +53,19 @@ The validator does not load module dependencies automatically. The optional `--n
 
 Graph descriptions link to sources rather than embedding their contents. Review them against current files; structural validation does not establish factual accuracy. Request visualization separately from construction, following the vendored skill’s references.
 
+Use the graph as a source map: give each node one short sentence describing its purpose, express dependencies and connections as relationships, and link to authoritative files for procedures and details. Keep only qualifications needed to avoid misleading interpretation, such as unverified hypotheses or reported evidence. Apply this convention to the catalog and all modules; do not duplicate commands, release steps, test histories, or implementation details in comments.
+
 ## Static verification
 
-Validate the three meta-prompting packages and the vendored development skill after edits:
+After setting up or refreshing `dev/.venv`, run all static checks with one command from the repository root:
+
+```bash
+dev/.venv/bin/python dev/check.py
+```
+
+The [check script](check.py) validates all four skill packages, the graph catalog and every module, local Markdown file targets, graph file/source targets, package link containment, and staged and unstaged whitespace. It exits nonzero if a check fails. Markdown links and images are parsed, including reference links; URL schemes and remote targets are skipped, and heading fragments are not validated. Checks read the current working tree, including new Markdown files; they do not certify a separate committed revision. No hooks or background services are required. These checks do not exercise live client behavior.
+
+The individual package commands remain available for targeted checks of the three meta-prompting packages and the vendored development skill:
 
 ```bash
 dev/.venv/bin/skills-ref validate skills/meta-prompting-codex
