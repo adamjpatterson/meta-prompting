@@ -2,7 +2,7 @@
 
 This package uses Claude Code's built-in `CronCreate` tool to schedule a prompt for the current session, end the current turn, and continue after arrival in the same conversation.
 
-These instructions target `main`. Version `0.3.0` adds this package alongside the Codex and OpenCode packages.
+These instructions target `main`. Version `0.3.0` added this package alongside the Codex and OpenCode packages; `0.3.1` schedules each prompt for the next minute.
 
 ## Installation
 

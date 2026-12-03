@@ -101,7 +101,7 @@ mp:inquiry a mp:Concept ;
 
 mp:repository a mp:Concept ;
     rdfs:label "repository" ;
-    rdfs:comment "Experimental client-specific meta-prompting skills, licensed MIT; packages currently share version 0.3.0." ;
+    rdfs:comment "Experimental client-specific meta-prompting skills, licensed MIT; packages currently share version 0.3.1." ;
     mp:contains mp:inquiry,
         mp:priority-hypothesis ;
     mp:source <../LICENSE>,
