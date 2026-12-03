@@ -67,7 +67,7 @@ mp:static-checks a mp:Practice ;
 
 mp:vendored-update a mp:Practice ;
     rdfs:label "vendored update" ;
-    rdfs:comment "Maintenance guidance requires reviewing complete upstream package changes, preserving MIT licensing, removing obsolete files, recording revision and refreshing dependencies. The installed package matches upstream revision 8fbe5bf160dbf909631ceea13472bdebc3817b79 (package metadata version 0.4.0), recorded in dev/maintenance.md." ;
+    rdfs:comment "Maintenance guidance requires reviewing complete upstream package changes, preserving MIT licensing, removing obsolete files and refreshing dependencies." ;
     mp:source <../dev/maintenance.md> .
 
 mp:live-checks a mp:Practice ;

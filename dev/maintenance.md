@@ -35,9 +35,9 @@ Project-local `.agents/skills/meta-prompting-codex` and `.claude/skills/meta-pro
 
 The project-local `.agents/skills/semantic-knowledge-graph-codex/` is a vendored development dependency for creating, revising, validating, and visualizing the repository graph. [`KNOWLEDGE.ttl`](../KNOWLEDGE.ttl) is the catalog; the connected modules live in [`knowledge/`](../knowledge/). Read the catalog first, then select relevant modules and load their declared dependencies before following source links. Shared concepts use the `urn:meta-prompting:` namespace. Other agents can read the vendored skill's `SKILL.md` directly. It is not included in the installable meta-prompting packages and does not share their version.
 
-Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`, revision `8fbe5bf160dbf909631ceea13472bdebc3817b79` (package metadata version `0.4.0`). Preserve its MIT license and keep the vendored implementation unmodified; propose fixes upstream rather than creating a local fork.
+Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`. Preserve its MIT license and keep the vendored implementation unmodified; propose fixes upstream rather than creating a local fork.
 
-For an update, obtain the complete package from a known upstream revision in a temporary location and review its differences before replacing the tracked copy. Remove obsolete package files as part of replacement. Update the recorded revision here and in `knowledge/maintenance.ttl` together, then refresh development dependencies and validate the package and graph. Updating this dependency does not change the meta-prompting package versions.
+For an update, obtain the complete package from upstream in a temporary location and review its differences before replacing the tracked copy. Remove obsolete package files as part of replacement, then refresh development dependencies and validate the package and graph. Updating this dependency does not change the meta-prompting package versions.
 
 After changing the repository graph, validate the catalog and every module separately, then check that catalog file links and module source links resolve relative to their containing files:
 
