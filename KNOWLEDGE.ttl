@@ -1,6 +1,6 @@
 # Repository map, constructed December 2, 2026 from the current working files.
 # Relative source links resolve from this file. Source contents are not embedded.
-# Scope excludes local environments, installed third-party skills, and Git internals.
+# Scope includes the vendored development skill; local environments and Git internals are excluded.
 @prefix mp: <urn:meta-prompting:> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -259,9 +259,9 @@ mp:OpenCodeLiveCheck a mp:Workflow ; rdfs:label "Check synchronous continuation 
 mp:AgentMaintenance a mp:Workflow ; rdfs:label "Client-neutral maintenance in dev/" ;
     rdfs:comment "AGENTS.md instructs new sessions to read KNOWLEDGE.ttl before substantive work and routes maintenance to dev/README.md and dev/maintenance.md. Keep user guides focused on installation/use, preserve other work and historical records, and use a local ignored environment rather than the user's active environment." ;
     dct:source <AGENTS.md>, <dev/README.md>, <dev/maintenance.md> ;
-    mp:uses mp:DevelopmentEnvironment, mp:StaticValidation, mp:LiveValidation, mp:PackageContract, mp:CommitAttribution .
+    mp:uses mp:DevelopmentEnvironment, mp:StaticValidation, mp:LiveValidation, mp:PackageContract, mp:CommitAttribution, mp:GraphMaintenance .
 mp:DevelopmentEnvironment a mp:Interface ; rdfs:label "Isolated dev/.venv and pinned reference validator" ;
-    rdfs:comment "Python 3.11+ and Git install the validator from the pinned upstream commit in dev/requirements.txt. Invoke dev/.venv directly; Windows uses Scripts executables. This environment is not shipped with skills." ;
+    rdfs:comment "Python 3.11+ and Git install the pinned reference validator and the vendored graph skill’s RDFLib requirement from dev/requirements.txt. Invoke dev/.venv directly; Windows uses Scripts executables. This environment is not shipped with skills." ;
     dct:source <dev/requirements.txt>, <dev/maintenance.md>, <.gitignore> ; mp:provides mp:ReferenceValidator .
 mp:ReferenceValidator a mp:Interface ; rdfs:label "skills-ref validate" ;
     rdfs:comment "Development-only Agent Skills reference validator; checks package metadata rather than delivery, visibility, stopping, or reasoning outcomes." ;
@@ -272,6 +272,19 @@ mp:StaticValidation a mp:Workflow ; rdfs:label "Validate metadata and local docu
 mp:CommitAttribution a mp:Rule ; rdfs:label "Preserve configured author and credit substantive contributors" ;
     rdfs:comment "Keep the user's Git author and established co-author identities for substantive contributions. Review, testing, or committing alone does not establish co-authorship. Preserve existing trailers; do not invent attribution email addresses." ;
     dct:source <AGENTS.md> .
+
+mp:GraphMaintenance a mp:Workflow ; rdfs:label "Maintain the repository knowledge graph" ;
+    rdfs:comment "Read and revise KNOWLEDGE.ttl against current source files. The vendored graph skill supports construction, structural validation, and separate visualization tasks; it is a development dependency, not a meta-prompting runtime component." ;
+    dct:source <dev/maintenance.md>, <.agents/skills/semantic-knowledge-graph-codex/SKILL.md> ;
+    mp:uses mp:VendoredGraphSkill, mp:RepositoryMap, mp:DevelopmentEnvironment .
+mp:VendoredGraphSkill a mp:Package ; rdfs:label "Vendored semantic-knowledge-graph-codex" ;
+    rdfs:comment "Unmodified development copy from adamjpatterson/semantic-knowledge-graph, package skills/semantic-knowledge-graph-codex, revision 2d89812b87957eff8f90486344e63be81e164a88; metadata version 0.4.0. Preserve its MIT license and update deliberately from upstream rather than maintaining a separate implementation here. Its version is independent of the meta-prompting packages." ;
+    dct:source <.agents/skills/semantic-knowledge-graph-codex/SKILL.md>, <dev/maintenance.md> ;
+    dct:license <.agents/skills/semantic-knowledge-graph-codex/LICENSE> ;
+    mp:uses mp:RepositoryMap .
+mp:RepositoryMap a mp:Concept ; rdfs:label "KNOWLEDGE.ttl repository map" ;
+    rdfs:comment "Source-linked concepts, workflows, rules, scoped observations, and embedded RDF Schema definitions. AGENTS.md directs new sessions to read it before substantive work; consult current source files for details." ;
+    dct:source <AGENTS.md>, <dev/maintenance.md> ; mp:uses mp:Repository .
 
 # Embedded RDF Schema dictionary for vocabulary that emerged from this repository.
 mp:Concept a rdfs:Class ; rdfs:label "Concept" ; rdfs:comment "An interpretable repository idea, mechanism, or artifact." .

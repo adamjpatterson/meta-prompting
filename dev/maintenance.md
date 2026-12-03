@@ -13,7 +13,7 @@ dev/.venv/bin/python -m pip install -r dev/requirements.txt
 
 Invoke the environment directly; activation is unnecessary. On Windows, substitute `dev/.venv/Scripts/python.exe` for Python and `dev/.venv/Scripts/skills-ref.exe` for the validator. Do not install development requirements into the user's active environment or copy the environment between machines.
 
-The requirements file pins the [Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) to an upstream commit. These development dependencies are not part of skill installation.
+The requirements file pins the [Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) to an upstream commit. It also includes the vendored graph skill’s RDFLib requirement. These development dependencies are not part of meta-prompting skill installation.
 
 ## Package sources
 
@@ -29,14 +29,29 @@ Keep each package independently installable and specific to its host. Preserve f
 
 Project-local `.agents/skills/meta-prompting-codex` and `.claude/skills/meta-prompting-claude` may link to their source packages for discovery during development. Check the actual local setup rather than assuming those links exist in a fresh checkout. These paths identify host-specific packages, not which agent may maintain them.
 
+## Repository graph maintenance
+
+The project-local `.agents/skills/semantic-knowledge-graph-codex/` is a vendored development dependency for creating, revising, validating, and visualizing `KNOWLEDGE.ttl`. Other agents can read its `SKILL.md` directly. It is not included in the installable meta-prompting packages and does not share their version.
+
+Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`, revision `2d89812b87957eff8f90486344e63be81e164a88` (package metadata version `0.4.0`). Preserve its MIT license. Make implementation changes upstream; update this copy deliberately, record the new revision here, and refresh the development environment when its requirements change.
+
+After changing the repository graph, validate it and check its local source links:
+
+```bash
+dev/.venv/bin/python .agents/skills/semantic-knowledge-graph-codex/scripts/validate_graph.py KNOWLEDGE.ttl --namespace urn:meta-prompting:
+```
+
+Graph descriptions link to sources rather than embedding their contents. Review them against current files; structural validation does not establish factual accuracy. Request visualization separately from construction, following the vendored skill’s references.
+
 ## Static verification
 
-Validate all three packages after edits:
+Validate the three meta-prompting packages and the vendored development skill after edits:
 
 ```bash
 dev/.venv/bin/skills-ref validate skills/meta-prompting-codex
 dev/.venv/bin/skills-ref validate skills/meta-prompting-opencode
 dev/.venv/bin/skills-ref validate skills/meta-prompting-claude
+dev/.venv/bin/skills-ref validate .agents/skills/semantic-knowledge-graph-codex
 ```
 
 Check local Markdown links across the root README, client guides, development records, and package references. Resolve relative links from each Markdown file’s directory and ensure package links stay inside that package; installed copies must not depend on files elsewhere in this repository. Preserve paragraph formatting and run `git diff --check`.
