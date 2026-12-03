@@ -32,4 +32,4 @@ Developed by Adam Patterson in collaboration with OpenAI Codex. Codex contribute
 
 ## License
 
-[MIT](LICENSE).
+This project is licensed under the [MIT License](LICENSE).
