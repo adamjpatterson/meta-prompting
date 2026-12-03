@@ -33,7 +33,9 @@ Project-local `.agents/skills/meta-prompting-codex` and `.claude/skills/meta-pro
 
 The project-local `.agents/skills/semantic-knowledge-graph-codex/` is a vendored development dependency for creating, revising, validating, and visualizing `KNOWLEDGE.ttl`. Other agents can read its `SKILL.md` directly. It is not included in the installable meta-prompting packages and does not share their version.
 
-Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`, revision `2d89812b87957eff8f90486344e63be81e164a88` (package metadata version `0.4.0`). Preserve its MIT license. Make implementation changes upstream; update this copy deliberately, record the new revision here, and refresh the development environment when its requirements change.
+Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`, revision `2d89812b87957eff8f90486344e63be81e164a88` (package metadata version `0.4.0`). Preserve its MIT license and keep the vendored implementation unmodified; propose fixes upstream rather than creating a local fork.
+
+For an update, obtain the complete package from a known upstream revision in a temporary location and review its differences before replacing the tracked copy. Remove obsolete package files as part of replacement. Update the recorded revision here and in `KNOWLEDGE.ttl` together, then refresh development dependencies and validate the package and graph. Updating this dependency does not change the meta-prompting package versions.
 
 After changing the repository graph, validate it and check its local source links:
 

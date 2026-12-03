@@ -4,5 +4,5 @@ All content in this directory is managed by agents/LLMs and is intended for agen
 
 If entering here directly, read the repository’s `AGENTS.md` first. No particular development agent or prior conversation is required.
 
-- [Maintenance](maintenance.md): environment, package checks, client behavior, and handoff.
+- [Maintenance](maintenance.md): environment, package checks, repository graph and vendored dependency maintenance, client behavior, and handoff.
 - [Validation records](validation/): existing observations for each client, preserved separately from installable packages.

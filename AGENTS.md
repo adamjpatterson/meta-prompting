@@ -7,11 +7,13 @@ At the start of each new session, read `KNOWLEDGE.ttl` before substantive reposi
 This repository develops client-specific meta-prompting skills.
 
 - `README.md`: shared introduction and links to client guides.
+- `KNOWLEDGE.ttl`: source-linked repository map loaded at session startup.
 - `docs/codex.md`, `docs/opencode.md`, and `docs/claude.md`: client installation and usage guides.
 - `dev/`: agent-managed maintenance instructions, isolated development dependencies, and client validation records.
 - `skills/meta-prompting-codex/`, `skills/meta-prompting-opencode/`, and `skills/meta-prompting-claude/`: independently installable instructions, licenses, and references.
 - `skills/meta-prompting-codex/agents/openai.yaml`: Codex display and invocation metadata.
 - `.agents/skills/meta-prompting-codex`: relative symlink for project-local Codex discovery.
+- `.agents/skills/semantic-knowledge-graph-codex/`: vendored upstream skill for maintaining this repository’s graph, separate from the meta-prompting packages.
 - `.claude/skills/meta-prompting-claude`: relative symlink for project-local Claude Code discovery.
 
 # Development
