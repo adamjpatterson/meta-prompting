@@ -1,3 +1,6 @@
+# Resource: .
+# Scope: Inquiry concepts, client packages and guides, validation evidence, and development conventions; include additions and removals in these areas, with vendored graph tooling represented only as a development dependency.
+
 @prefix mp: <urn:meta-prompting:> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -29,7 +32,7 @@ mp:module a rdf:Property ;
 mp:maintenance-module a mp:Module ;
     rdfs:comment "Development environment, validation, graph upkeep, and releases." ;
     mp:dependsOn mp:inquiry-module, mp:delivery-module ;
-    mp:complements mp:delivery-module, mp:evidence-module ;
+    mp:complements mp:evidence-module ;
     mp:file <knowledge/maintenance.ttl> .
 
 mp:delivery-module a mp:Module ;

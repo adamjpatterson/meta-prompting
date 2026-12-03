@@ -82,5 +82,11 @@ mp:safe-quoting a mp:Practice ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>, <../skills/meta-prompting-opencode/SKILL.md> .
 
 mp:codex mp:requires mp:package-contract, mp:safe-quoting .
+mp:codex mp:uses mp:codex-metadata .
 mp:opencode mp:requires mp:package-contract, mp:safe-quoting .
 mp:claude mp:requires mp:package-contract .
+
+mp:codex-metadata a mp:Concept ;
+    rdfs:label "Codex display and invocation metadata" ;
+    rdfs:comment "Codex selector presentation and implicit invocation policy, distinct from demonstrated activation reliability." ;
+    mp:source <../skills/meta-prompting-codex/agents/openai.yaml>, <../dev/validation/codex.md> .

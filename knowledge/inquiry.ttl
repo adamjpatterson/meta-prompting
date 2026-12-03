@@ -81,17 +81,23 @@ mp:priority-hypothesis a mp:Concept ;
 mp:reframing a mp:Concept ;
     rdfs:label "reframing" ;
     rdfs:comment "Conditions for initiating inquiry to reconsider the current approach." ;
-    mp:source <../skills/meta-prompting-codex/SKILL.md> .
+    mp:source <../skills/meta-prompting-codex/SKILL.md>,
+        <../skills/meta-prompting-opencode/SKILL.md>,
+        <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:stopping a mp:Practice ;
     rdfs:label "stopping" ;
     rdfs:comment "Inquiry completion criteria and return to the original task." ;
-    mp:source <../skills/meta-prompting-codex/SKILL.md> .
+    mp:source <../skills/meta-prompting-codex/SKILL.md>,
+        <../skills/meta-prompting-opencode/SKILL.md>,
+        <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:user-redirection a mp:Practice ;
     rdfs:label "user redirection" ;
     rdfs:comment "Handling newer user directions and delayed prompts from stopped inquiries." ;
-    mp:source <../skills/meta-prompting-codex/SKILL.md> .
+    mp:source <../skills/meta-prompting-codex/SKILL.md>,
+        <../skills/meta-prompting-opencode/SKILL.md>,
+        <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:inquiry a mp:Concept ;
     rdfs:label "inquiry" ;

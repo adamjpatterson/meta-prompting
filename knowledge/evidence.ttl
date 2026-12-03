@@ -28,7 +28,8 @@ mp:opencode-evidence a mp:Evidence ;
 mp:validation-limits a mp:Evidence ;
     rdfs:label "validation limits" ;
     rdfs:comment "Limits of observed behavior, conversation-managed controls, and static or simulated checks." ;
-    mp:constrains mp:priority-hypothesis ;
+    mp:constrains mp:priority-hypothesis, mp:reframing-benefit ;
+    mp:relatedTo mp:bounded-state ;
     mp:source <../README.md>,
         <../dev/maintenance.md>,
         <../dev/validation/codex.md> .

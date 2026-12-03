@@ -34,7 +34,10 @@ mp:graph-upkeep a mp:Practice ;
     rdfs:label "Catalog-guided context and graph upkeep" ;
     rdfs:comment "Catalog-guided source discovery, concise graph maintenance, and validation." ;
     mp:uses mp:graph-skill ;
-    mp:source <../AGENTS.md>, <../dev/maintenance.md> .
+    mp:source <../AGENTS.md>, <../dev/maintenance.md>,
+        <../.agents/skills/semantic-knowledge-graph-codex/references/update-graph.md>,
+        <../.agents/skills/semantic-knowledge-graph-codex/references/construction-template.md>,
+        <../.agents/skills/semantic-knowledge-graph-codex/references/modular-graphs.md> .
 
 mp:static-checks a mp:Practice ;
     rdfs:label "Package and documentation checks" ;
