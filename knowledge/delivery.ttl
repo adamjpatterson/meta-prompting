@@ -6,7 +6,6 @@ mp:claude a mp:Package ;
     rdfs:comment "Requires interactive Claude Code and CronCreate; checks local time and schedules a nonrecurring prompt for the next minute with pinned minute, hour, day, and month. Ends the turn and waits for arrival while idle." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
-        mp:claude-installation,
         mp:claude-recovery,
         mp:claude-visibility,
         mp:uncertain-delivery ;
@@ -19,7 +18,6 @@ mp:codex a mp:Package ;
     rdfs:comment "Uses a shell, codex queue, and the host CODEX_THREAD_ID; queue acceptance is followed by ending the turn and observing arrival before responding." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
-        mp:codex-installation,
         mp:codex-recovery,
         mp:uncertain-delivery ;
     mp:source <../docs/codex.md>,
@@ -31,16 +29,10 @@ mp:opencode a mp:Package ;
     rdfs:comment "Verifies the active session using opencode session list and matching opencode export history; opencode run -s synchronously returns the response. The caller owns follow-up decisions and tells the receiving execution not to submit another prompt." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
-        mp:opencode-installation,
         mp:uncertain-delivery ;
     mp:source <../docs/opencode.md>,
         <../skills/meta-prompting-opencode/SKILL.md> ;
     mp:uses mp:synchronous-return .
-
-mp:claude-installation a mp:Practice ;
-    rdfs:label "claude installation" ;
-    rdfs:comment "Ask Claude Code to install the complete package from GitHub main into project .claude/skills or personal ~/.claude/skills, preserving local edits; verify discovery separately from invocation." ;
-    mp:source <../docs/claude.md> .
 
 mp:claude-recovery a mp:Practice ;
     rdfs:label "claude recovery" ;
@@ -53,20 +45,10 @@ mp:claude-visibility a mp:Concept ;
     mp:source <../dev/validation/claude.md>,
         <../skills/meta-prompting-claude/SKILL.md> .
 
-mp:codex-installation a mp:Practice ;
-    rdfs:label "codex installation" ;
-    rdfs:comment "Install the complete package using skill-installer with --ref main and --dest into project .agents/skills or personal ~/.agents/skills; choose one scope." ;
-    mp:source <../docs/codex.md> .
-
 mp:codex-recovery a mp:Practice ;
     rdfs:label "codex recovery" ;
     rdfs:comment "After an explicit app-server startup failure before submission, resolve through normal host permissions and retry once without consuming allowance; do not change thread or Codex home." ;
     mp:source <../skills/meta-prompting-codex/references/queue-recovery.md> .
-
-mp:opencode-installation a mp:Practice ;
-    rdfs:label "opencode installation" ;
-    rdfs:comment "Ask OpenCode to install the complete package from GitHub main into project .opencode/skills or user ~/.config/opencode/skills, preserving local edits; choose one scope and verify discovery." ;
-    mp:source <../docs/opencode.md> .
 
 mp:asynchronous-arrival a mp:Concept ;
     rdfs:label "asynchronous arrival" ;
@@ -91,7 +73,7 @@ mp:repository mp:contains mp:codex, mp:opencode, mp:claude .
 
 mp:package-contract a mp:Practice ;
     rdfs:label "Independent package installation" ;
-    rdfs:comment "Install the complete client-specific folder, including SKILL.md, MIT license, references and any client metadata. Package-relative links must stay within that folder; development tools are not runtime dependencies." ;
+    rdfs:comment "Each host has a self-contained instruction package implementing the shared inquiry. Installation paths and prompts are in the client guides; development dependencies are separate." ;
     mp:source <../dev/maintenance.md>, <../docs/codex.md>, <../docs/opencode.md>, <../docs/claude.md> .
 
 mp:safe-quoting a mp:Practice ;
@@ -99,12 +81,6 @@ mp:safe-quoting a mp:Practice ;
     rdfs:comment "Pass prompt text as one safely quoted shell argument without shell expansion. Codex delivery must use the active CODEX_THREAD_ID and must not use --resume; OpenCode must use the verified active session." ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>, <../skills/meta-prompting-opencode/SKILL.md> .
 
-mp:illustrative-examples a mp:Concept ;
-    rdfs:label "Illustrative adaptive inquiries" ;
-    rdfs:comment "Authored examples show deriving a second prompt from the first response and stopping at two prompts; these illustrate intended behavior and are not live validation evidence." ;
-    mp:documents mp:inquiry ;
-    mp:source <../skills/meta-prompting-codex/references/example.md>, <../skills/meta-prompting-opencode/references/example.md>, <../skills/meta-prompting-claude/references/example.md> .
-
-mp:codex mp:requires mp:package-contract, mp:safe-quoting ; mp:relatedTo mp:illustrative-examples .
-mp:opencode mp:requires mp:package-contract, mp:safe-quoting ; mp:relatedTo mp:illustrative-examples .
-mp:claude mp:requires mp:package-contract ; mp:relatedTo mp:illustrative-examples .
+mp:codex mp:requires mp:package-contract, mp:safe-quoting .
+mp:opencode mp:requires mp:package-contract, mp:safe-quoting .
+mp:claude mp:requires mp:package-contract .

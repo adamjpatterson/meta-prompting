@@ -1,80 +1,40 @@
 @prefix mp: <urn:meta-prompting:> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-mp:repository mp:contains mp:attribution,
-        mp:development-environment,
-        mp:discovery,
-        mp:graph-skill,
-        mp:graph-upkeep,
-        mp:live-checks,
-        mp:maintenance,
-        mp:static-checks,
-        mp:vendored-update .
-
-mp:discovery a mp:Practice ;
-    rdfs:label "discovery" ;
-    rdfs:comment "Development uses relative symlinks from .agents/skills/meta-prompting-codex and .claude/skills/meta-prompting-claude to source packages; Codex metadata permits implicit invocation." ;
-    mp:source <../AGENTS.md>,
-        <../dev/maintenance.md>,
-        <../skills/meta-prompting-codex/agents/openai.yaml> .
+mp:repository mp:contains mp:maintenance .
 
 mp:maintenance a mp:Practice ;
-    rdfs:label "maintenance" ;
-    rdfs:comment "Agent-managed instructions belong in dev; keep user documentation about installation and usage, preserve historical research, keep prose paragraphs unwrapped." ;
-    mp:requires mp:attribution,
-        mp:development-environment,
-        mp:graph-upkeep,
-        mp:static-checks,
-        mp:vendored-update ;
+    rdfs:label "Agent-managed maintenance" ;
+    rdfs:comment "Keep client packages independently installable. User guides describe use; development procedures and validation records belong in dev/. Follow AGENTS.md for repository conventions and attribution." ;
+    mp:requires mp:development-environment, mp:graph-upkeep, mp:static-checks ;
     mp:documents mp:live-checks ;
-    mp:source <../AGENTS.md>,
-        <../dev/README.md>,
-        <../dev/maintenance.md> .
-
-mp:attribution a mp:Practice ;
-    rdfs:label "attribution" ;
-    rdfs:comment "Keep configured Git author; substantive contributing agents add established Co-authored-by trailers, including Codex <noreply@openai.com>; review, testing or committing alone does not establish co-authorship." ;
-    mp:source <../AGENTS.md> .
+    mp:source <../AGENTS.md>, <../dev/maintenance.md> .
 
 mp:development-environment a mp:Practice ;
-    rdfs:label "development environment" ;
-    rdfs:comment "Use Python 3.11+ and Git with a pinned skills-ref revision and a bounded RDFLib version range installed in ignored dev/.venv; do not install development dependencies into the active user environment." ;
-    mp:source <../dev/maintenance.md>,
-        <../dev/requirements.txt> .
+    rdfs:label "Isolated development environment" ;
+    rdfs:comment "Development dependencies belong in ignored dev/.venv, separate from the user's active environment and the installed skill packages." ;
+    mp:source <../dev/maintenance.md>, <../dev/requirements.txt> .
 
 mp:graph-skill a mp:Dependency ;
-    rdfs:label "graph skill" ;
-    rdfs:comment "Vendored semantic-knowledge-graph-codex from adamjpatterson/semantic-knowledge-graph, separate from installable meta-prompting packages; supports construction, structural validation and separate visualization." ;
-    mp:source <../.agents/skills/semantic-knowledge-graph-codex/SKILL.md>,
-        <../.agents/skills/semantic-knowledge-graph-codex/references/modular-graphs.md> .
+    rdfs:label "Vendored graph maintenance skill" ;
+    rdfs:comment "Upstream semantic-knowledge-graph-codex maintains this repository's graph; it is separate from the meta-prompting runtime packages." ;
+    mp:source <../.agents/skills/semantic-knowledge-graph-codex/SKILL.md>, <../dev/maintenance.md> .
 
 mp:graph-upkeep a mp:Practice ;
-    rdfs:label "graph upkeep" ;
-    rdfs:comment "Read the KNOWLEDGE.ttl catalog at session startup, then relevant modules and their declared dependencies; follow relevant sources and verify current files. Validate catalog and modules separately and check local source links." ;
-    mp:source <../.agents/skills/semantic-knowledge-graph-codex/SKILL.md>,
-        <../AGENTS.md>,
-        <../dev/maintenance.md> ;
-    mp:uses mp:graph-skill .
+    rdfs:label "Catalog-guided context and graph upkeep" ;
+    rdfs:comment "Read the catalog, selected modules and required dependencies. Verify details against linked sources; validate graph files and local links after changes." ;
+    mp:uses mp:graph-skill ;
+    mp:source <../AGENTS.md>, <../dev/maintenance.md> .
 
 mp:static-checks a mp:Practice ;
-    rdfs:label "static checks" ;
-    rdfs:comment "Validate all three skill packages and the vendored graph skill with skills-ref; check local Markdown links and package isolation, and run git diff --check. Metadata checks do not establish live behavior." ;
-    mp:constrains mp:claude,
-        mp:codex,
-        mp:opencode ;
+    rdfs:label "Package and documentation checks" ;
+    rdfs:comment "Metadata, local links and package isolation can be checked without running a live inquiry. These checks do not demonstrate delivery or reasoning benefits." ;
+    mp:constrains mp:codex, mp:opencode, mp:claude ;
     mp:contrastsWith mp:live-checks ;
     mp:source <../dev/maintenance.md> .
 
-mp:vendored-update a mp:Practice ;
-    rdfs:label "vendored update" ;
-    rdfs:comment "Maintenance guidance requires reviewing complete upstream package changes, preserving MIT licensing, removing obsolete files and refreshing dependencies." ;
-    mp:source <../dev/maintenance.md> .
-
 mp:live-checks a mp:Practice ;
-    rdfs:label "live checks" ;
-    rdfs:comment "When delivery changes require a live check, use the affected client and current instructions, begin with one prompt, distinguish acceptance from arrival, derive adaptive follow-ups, and use real user interruption. Record environment, observations, and untested behavior." ;
-    mp:documents mp:claude-evidence,
-        mp:codex-evidence,
-        mp:opencode-evidence,
-        mp:validation-limits ;
+    rdfs:label "Bounded checks in the affected client" ;
+    rdfs:comment "Test the actual client's workflow, distinguish acceptance from arrival, and verify adaptation and stopping. Another client or model is not a substitute. Procedures and observations are in dev/." ;
+    mp:relatedTo mp:inquiry ;
     mp:source <../dev/maintenance.md> .

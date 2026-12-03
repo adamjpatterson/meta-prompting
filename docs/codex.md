@@ -38,14 +38,6 @@ To update, ask Codex:
 Update my installed meta-prompting-codex skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-codex. Keep its current installation location and preserve any local edits. Reread the updated SKILL.md when finished.
 ```
 
-### Try it
-
-Ask the assistant to check that `codex queue --help` works in its execution environment, then try:
-
-> Use $meta-prompting-codex for a one-prompt delivery check. Queue the question “What is the purpose of this skill?” to this conversation, respond when it arrives, then stop without queueing another prompt.
-
-You should see the question arrive as a new user-input message in the same conversation, followed by the assistant's response. The inquiry should end there.
-
 ## Usage
 
 The skill instructs the assistant to initiate an inquiry when work repeats without progress, relies on an untested premise, accumulates complexity, or drifts from the goal. It can reconsider the approach while preserving your objective. You can also request it directly:
@@ -119,10 +111,6 @@ The skill instructs the assistant to keep the goal, prompt allowance, and pendin
 
 If sending fails with an uncertain outcome, the skill instructs the assistant to inspect delivery evidence before deciding how to recover, rather than resend automatically: the prompt may already have been accepted. It also instructs the assistant to respect new user directions, including a request to stop while a prompt is pending.
 
-## Compatibility and validation
-
-The original development checks used Codex CLI **0.169.0** on Linux with Bash and an active Codex conversation. See the [validation notes](../dev/validation/codex.md) for the checks performed and their results.
-
 ## Troubleshooting
 
 ### Skill is missing from the selector
@@ -131,6 +119,6 @@ Restart Codex if the skill does not appear in `/skills`. Check which installatio
 
 ### Queue startup fails
 
-`codex queue` needs to communicate with the local Codex app server. A restricted execution environment may block access to the server's local files or connection. In our development environment, the command worked when run with broader host permissions. An explicit error such as `failed to start embedded app server: Read-only file system` occurs during startup, before message submission. The skill instructs the assistant to use the host's normal permission process to resolve that failure and retry the same prompt once. The error need not identify the exact write path to distinguish this startup failure from an uncertain send.
+`codex queue` needs to communicate with the local Codex app server. A restricted execution environment may block access to the server's local files or connection. An explicit error such as `failed to start embedded app server: Read-only file system` occurs during startup, before message submission. The skill instructs the assistant to use the host's normal permission process to resolve that failure and retry the same prompt once. The error need not identify the exact write path to distinguish this startup failure from an uncertain send.
 
 A timeout or lost connection can leave submission uncertain. In that case, the assistant should inspect delivery evidence rather than automatically resending. If the host cannot grant the needed access, the assistant reports the blocker.

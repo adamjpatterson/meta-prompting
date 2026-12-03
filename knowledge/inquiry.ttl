@@ -69,7 +69,7 @@ mp:bounded-state a mp:Practice ;
 
 mp:priority-hypothesis a mp:Concept ;
     rdfs:label "priority hypothesis" ;
-    rdfs:comment "README hypothesizes higher instructional priority for self-generated prompts delivered under the user role; the increase is not independently verified and may reinforce mistaken framing." ;
+    rdfs:comment "User-role delivery is hypothesized to give self-generated prompts higher instructional priority; the increase is host-dependent and not independently verified." ;
     mp:relatedTo mp:inquiry ;
     mp:source <../README.md> .
 
@@ -101,7 +101,7 @@ mp:inquiry a mp:Concept ;
 
 mp:repository a mp:Concept ;
     rdfs:label "repository" ;
-    rdfs:comment "Experimental client-specific meta-prompting skills, licensed MIT; packages currently share version 0.3.1." ;
+    rdfs:comment "Experimental client-specific skills for self-generated inquiry in the active conversation; licensed MIT." ;
     mp:contains mp:inquiry,
         mp:priority-hypothesis ;
     mp:source <../LICENSE>,
@@ -110,7 +110,7 @@ mp:repository a mp:Concept ;
 
 mp:reframing-benefit a mp:Concept ;
     rdfs:label "Reframing benefit hypothesis" ;
-    rdfs:comment "The README proposes that meta-prompting may correct unproductive trajectories; this is an experimental hypothesis rather than demonstrated reasoning improvement, and self-generated prompts can reinforce mistaken framing." ;
+    rdfs:comment "Self-generated inquiry may correct an unproductive trajectory or reinforce a mistaken framing. A reasoning benefit has not been established." ;
     mp:relatedTo mp:inquiry, mp:priority-hypothesis ;
     mp:source <../README.md> .
 

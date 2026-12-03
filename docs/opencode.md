@@ -26,7 +26,7 @@ Install the meta-prompting-opencode skill from https://github.com/adamjpatterson
 
 ### After installation
 
-Ask OpenCode to load `meta-prompting-opencode` using its skill tool and confirm the installation path. This checks discovery; use [Try it](#try-it) to check the first inquiry. If the skill cannot be found, see [Troubleshooting](#skill-is-not-found).
+Ask OpenCode to load `meta-prompting-opencode` using its skill tool and confirm the installation path. This checks discovery. See [Usage](#usage) to start an inquiry. If the skill cannot be found, see [Troubleshooting](#skill-is-not-found).
 
 ### Updating
 
@@ -35,14 +35,6 @@ Ask OpenCode:
 ```text
 Update my installed meta-prompting-opencode skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-opencode. Keep its current installation location and preserve any local edits. Reread the updated SKILL.md when finished.
 ```
-
-### Try it
-
-Ask the assistant to check that `opencode run --help` works in its execution environment, then enter:
-
-> Use the meta-prompting-opencode skill for a one-prompt delivery check. Submit the question “What is the purpose of this skill?” to this conversation, report when its response returns, and stop without submitting another prompt.
-
-The submitted question and its answer should appear in the same session's history. The command returns the answer, and the assistant reports completion without another submission. You can ask it to inspect the session history to confirm that the question and answer each appear once.
 
 ## Usage
 
@@ -111,10 +103,6 @@ OpenCode's [permission settings](https://opencode.ai/docs/permissions/) govern w
 The skill instructs the assistant to keep the goal, prompt allowance, and pending prompt in the conversation. It calls for one pending prompt at a time and stopping when the goal is met, another prompt would not help, or the allowance is exhausted. The assistant tracks the allowance itself.
 
 The assistant that starts the inquiry manages subsequent submissions after each command returns. The skill also instructs it to respect newer user directions, including a request to stop, and to leave a stopped inquiry closed when a delayed response arrives.
-
-## Compatibility and validation
-
-A reported one-prompt check used **OpenCode 1.19.6** on Linux with Bash and an active OpenCode session. See the [validation notes](../dev/validation/opencode.md) for its results and the checks still pending for this package.
 
 ## Troubleshooting
 

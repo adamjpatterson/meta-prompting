@@ -26,7 +26,7 @@ Install the meta-prompting-claude skill from https://github.com/adamjpatterson/m
 
 ### After installation
 
-Type `/` and look for `meta-prompting-claude` in the menu without submitting it. This checks discovery; use [Try it](#try-it) to check the first inquiry. Run `/reload-skills` if the skill does not appear, then reload the VS Code window or restart the session if needed. A development symlink required a window reload in one recorded check.
+Type `/` and look for `meta-prompting-claude` in the menu without submitting it. This checks discovery. See [Usage](#usage) to start an inquiry. Run `/reload-skills` if the skill does not appear, then reload the VS Code window or restart the session if needed.
 
 ### Updating
 
@@ -35,14 +35,6 @@ Ask Claude Code:
 ```text
 Update my installed meta-prompting-claude skill from https://github.com/adamjpatterson/meta-prompting, branch main, path skills/meta-prompting-claude. Keep its current installation location and preserve any local edits. Reread the updated SKILL.md when finished.
 ```
-
-### Try it
-
-Ask the assistant to confirm that the `CronCreate` tool is available in its session, then try:
-
-> Use /meta-prompting-claude for a one-prompt delivery check. Schedule the question “What is the purpose of this skill?” for this conversation, respond when it arrives, then stop without scheduling another prompt.
-
-The assistant schedules the prompt for the next minute and ends its turn with a handoff that states the question and the count. Within about a minute, the assistant should respond again in the same conversation, opening with a note that the prompt arrived, followed by its answer. The inquiry should end there. In the VS Code extension, the scheduled prompt itself is not displayed as a message, unlike on Codex and OpenCode; see [Visibility](#visibility).
 
 ## Usage
 
@@ -113,15 +105,11 @@ The skill instructs the assistant to keep the goal, prompt allowance, and pendin
 
 If a call is rejected before scheduling, the prompt was never submitted and the attempt does not consume the allowance. If a call was accepted but the prompt has not arrived, the skill instructs the assistant to check `CronList` before deciding how to recover, rather than scheduling a duplicate. It also instructs the assistant to respect new user directions, including a request to stop while a prompt is pending.
 
-## Compatibility and validation
-
-The original development check used Claude Code **2.1.287** in the VS Code extension on Linux with an active interactive conversation. See the [validation notes](../dev/validation/claude.md) for the checks performed, including a two-prompt adaptive inquiry, their results, and the checks that remain untested.
-
 ## Troubleshooting
 
 ### Skill is missing from the selector
 
-Run `/reload-skills` if the skill does not appear after installation. If it still does not appear, reload the window in the VS Code extension or restart the session; that was needed once during development. Check which installation location was used and avoid keeping both an outdated personal copy and a project copy. You can also ask the assistant to read the installed `SKILL.md` directly.
+Run `/reload-skills` if the skill does not appear after installation. If it still does not appear, reload the window in the VS Code extension or restart the session. Check which installation location was used and avoid keeping both an outdated personal copy and a project copy. You can also ask the assistant to read the installed `SKILL.md` directly.
 
 ### Scheduling is rejected
 

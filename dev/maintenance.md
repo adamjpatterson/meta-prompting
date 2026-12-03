@@ -78,7 +78,7 @@ When exercising a skill, first read its current `SKILL.md`. Track the test goal,
 
 For delivery changes, use a bounded live check in the affected client when needed. Do not invoke a separate model or another client's workflow as a substitute. If the required client is unavailable, report that limitation rather than claiming live validation.
 
-Start with a one-prompt delivery check. When testing adaptation, choose the next prompt from the previous response. Verify stopping at the goal or allowance and inspect delivery evidence for duplicate submissions. For interruption tests, use an actual user stop or redirection rather than assistant-authored imitation.
+Before a live check, confirm `codex queue --help` or `opencode run --help` in the affected client’s shell, or confirm that Claude Code exposes `CronCreate`. Start with a one-prompt delivery check. When testing adaptation, choose the next prompt from the previous response. Verify stopping at the goal or allowance and inspect delivery evidence for duplicate submissions. For interruption tests, use an actual user stop or redirection rather than assistant-authored imitation.
 
 Record environment, observations, and untested behavior in the appropriate validation file. Preserve historical results and distinguish user-reported observations from independently reproduced behavior. Documentation moves alone do not require sending prompts or scheduling jobs.
 

@@ -15,7 +15,7 @@ mp:complements a rdf:Property ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:dependsOn a rdf:Property ;
-    rdfs:comment "Load this module for shared definitions or referenced concepts." ;
+    rdfs:comment "Supplies definitions required to interpret this module." ;
     rdfs:isDefinedBy mp:catalog .
 
 mp:file a rdf:Property ;
@@ -26,40 +26,31 @@ mp:module a rdf:Property ;
     rdfs:comment "Includes a separately loaded module." ;
     rdfs:isDefinedBy mp:catalog .
 
-mp:subject a rdf:Property ;
-    rdfs:comment "Conceptual topic covered by the module." ;
-    rdfs:isDefinedBy mp:catalog .
-
 mp:maintenance-module a mp:Module ;
-    rdfs:comment "Development environment, verification, discovery, attribution and graph dependency upkeep." ;
-    mp:dependsOn mp:delivery-module,
-        mp:evidence-module,
-        mp:inquiry-module ;
-    mp:file <knowledge/maintenance.ttl> ;
-    mp:subject "maintenance" .
+    rdfs:comment "Package maintenance, isolated development, graph upkeep, and the distinction between static and live verification." ;
+    mp:dependsOn mp:inquiry-module ;
+    mp:complements mp:delivery-module, mp:evidence-module ;
+    mp:file <knowledge/maintenance.ttl> .
 
 mp:delivery-module a mp:Module ;
-    rdfs:comment "Client packages, installation, synchronous and asynchronous delivery, recovery and visibility." ;
+    rdfs:comment "Host-specific delivery, continuation, recovery, visibility and package installation." ;
     mp:complements mp:evidence-module ;
     mp:dependsOn mp:inquiry-module ;
-    mp:file <knowledge/delivery.ttl> ;
-    mp:subject "delivery" .
+    mp:file <knowledge/delivery.ttl> .
 
 mp:evidence-module a mp:Module ;
     rdfs:comment "Source-qualified observed tests and limitations; distinguishes reported results from independent reproduction." ;
     mp:dependsOn mp:delivery-module,
         mp:inquiry-module ;
-    mp:file <knowledge/evidence.ttl> ;
-    mp:subject "evidence" .
+    mp:file <knowledge/evidence.ttl> .
 
 mp:inquiry-module a mp:Module ;
     rdfs:comment "Shared vocabulary, repository purpose, bounded inquiry state, stopping and the unverified priority hypothesis." ;
-    mp:file <knowledge/inquiry.ttl> ;
-    mp:subject "inquiry" .
+    mp:file <knowledge/inquiry.ttl> .
 
 mp:catalog a mp:Catalog ;
     rdfs:label "Meta-prompting repository knowledge catalog" ;
-    rdfs:comment "Read this catalog first, select relevant modules, then load their dependencies and follow source links. Modules share urn:meta-prompting: identifiers. Structural validation does not certify facts." ;
+    rdfs:comment "Client-specific delivery implements shared bounded inquiry. Evidence records observed behavior; maintenance separates development checks from runtime behavior." ;
     mp:module mp:delivery-module,
         mp:evidence-module,
         mp:inquiry-module,
