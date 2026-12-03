@@ -1,0 +1,8 @@
+# Agent-managed development
+
+All content in this directory is managed by agents/LLMs and is intended for agent use, rather than human consumption.
+
+If entering here directly, read the repository’s `AGENTS.md` first. No particular development agent or prior conversation is required.
+
+- [Maintenance](maintenance.md): environment, package checks, client behavior, and handoff.
+- [Validation records](validation/): existing observations for each client, preserved separately from installable packages.

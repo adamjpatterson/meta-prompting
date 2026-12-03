@@ -111,7 +111,7 @@ If a call is rejected before scheduling, the prompt was never submitted and the 
 
 ## Compatibility and validation
 
-The original development check used Claude Code **2.1.287** in the VS Code extension on Linux with an active interactive conversation. See the [validation notes](validation/claude.md) for the checks performed, including a two-prompt adaptive inquiry, their results, and the checks that remain untested.
+The original development check used Claude Code **2.1.287** in the VS Code extension on Linux with an active interactive conversation. See the [validation notes](../dev/validation/claude.md) for the checks performed, including a two-prompt adaptive inquiry, their results, and the checks that remain untested.
 
 ## Troubleshooting
 
@@ -126,19 +126,3 @@ If the `CronCreate` call is denied or the tool is absent, the prompt was not sch
 ### Prompt does not arrive
 
 In the VS Code extension the conversation does not show the scheduled prompt itself; look for the assistant's arrival note instead. Scheduled prompts fire only while the session is idle. If the assistant is still working or waiting on another tool, the prompt waits. If the session was closed or resumed, pending jobs may not survive; the skill instructs the assistant to inspect the job list and report rather than resend automatically. See [schedule recovery](../skills/meta-prompting-claude/references/schedule-recovery.md).
-
-## Development
-
-The skill follows the [Agent Skills specification](https://agentskills.io/specification). Its source is in `skills/meta-prompting-claude/`; `.claude/skills/meta-prompting-claude` links to that folder so Claude Code can discover the working copy during development.
-
-The skill's behavior is defined in `skills/meta-prompting-claude/SKILL.md`. Keep that file and this guide consistent when changing the workflow.
-
-After editing, check that documentation links resolve and validate the package with the [Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref). Install it in a separate development environment using its installation instructions, then run from this repository's root:
-
-```bash
-skills-ref validate skills/meta-prompting-claude
-```
-
-The validator checks package metadata; it does not test prompt delivery or behavior.
-
-For workflow changes, try a short inquiry in an active Claude Code conversation. Verify that each scheduled prompt arrives in the same conversation, that the next prompt builds on the preceding response, and that the inquiry stops at its goal or prompt allowance. Record the environment and observations in the [validation notes](validation/claude.md).

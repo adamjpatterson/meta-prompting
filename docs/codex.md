@@ -144,7 +144,7 @@ If sending fails with an uncertain outcome, the skill instructs the assistant to
 
 ## Compatibility and validation
 
-The original development checks used Codex CLI **0.169.0** on Linux with Bash and an active Codex conversation. See the [validation notes](validation/codex.md) for the checks performed and their results.
+The original development checks used Codex CLI **0.169.0** on Linux with Bash and an active Codex conversation. See the [validation notes](../dev/validation/codex.md) for the checks performed and their results.
 
 ## Troubleshooting
 
@@ -157,20 +157,3 @@ Restart Codex if the skill does not appear in `/skills`. Check which installatio
 `codex queue` needs to communicate with the local Codex app server. A restricted execution environment may block access to the server's local files or connection. In our development environment, the command worked when run with broader host permissions. An explicit error such as `failed to start embedded app server: Read-only file system` occurs during startup, before message submission. The skill instructs the assistant to use the host's normal permission process to resolve that failure and retry the same prompt once. The error need not identify the exact write path to distinguish this startup failure from an uncertain send.
 
 A timeout or lost connection can leave submission uncertain. In that case, the assistant should inspect delivery evidence rather than automatically resending. If the host cannot grant the needed access, the assistant reports the blocker.
-
-## Development
-
-The skill follows the [Agent Skills specification](https://agentskills.io/specification). Its source is in `skills/meta-prompting-codex/`; `.agents/skills/meta-prompting-codex` links to that folder so Codex can discover the working copy during development.
-
-The skill's behavior is defined in `skills/meta-prompting-codex/SKILL.md`. Keep that file and the client guide consistent when changing the workflow.
-
-After editing, check that documentation links resolve and validate the package with the [Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref). Install it in a separate development environment using its installation instructions, then run from this repository's root:
-
-```bash
-skills-ref validate skills/meta-prompting-codex
-```
-
-The validator checks package metadata; it does not test prompt delivery or behavior.
-
-For workflow changes, try a short inquiry in an active Codex conversation. Verify that each queued prompt arrives in the same conversation, that the next prompt builds on the preceding response, and that the inquiry stops at its goal or prompt allowance. Record the environment and observations in the [validation notes](validation/codex.md).
-

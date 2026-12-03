@@ -12,9 +12,7 @@ The hypothesis is that meta-prompting may allow the agent to correct unproductiv
 
 [^1]: The presumed increase in instructional priority has not been independently verified and depends on how the host presents queued messages to the model. Whether the host also displays the self-generated prompt to the user varies by client; each guide describes what you will see.
 
-## Implementations
-
-Choose the package for your client:
+## Choose your agent
 
 - [Codex installation and usage](docs/codex.md)
 - [OpenCode installation and usage](docs/opencode.md)
@@ -23,6 +21,10 @@ Choose the package for your client:
 ### Agent Skills specification
 
 All three skills follow the [Agent Skills specification](https://agentskills.io/specification), with client-specific instructions for Codex, OpenCode, and Claude Code.
+
+## Development
+
+This project is maintained by agents. Development tools and instructions are in [dev/](dev/).
 
 ## Credits
 
