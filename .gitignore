@@ -7,4 +7,3 @@ venv/
 # Local credentials
 .env
 .env.*
-.archive

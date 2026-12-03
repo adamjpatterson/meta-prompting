@@ -1,3 +1,7 @@
+# Session startup
+
+At the start of each new session, read `KNOWLEDGE.ttl` before substantive repository work. Use its source links to consult relevant files and verify details against the current repository.
+
 # Project layout
 
 This repository develops client-specific meta-prompting skills.
