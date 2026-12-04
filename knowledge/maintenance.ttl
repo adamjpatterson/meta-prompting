@@ -35,8 +35,8 @@ mp:graph-upkeep a mp:Practice ;
         <../.agents/skills/semantic-knowledge-graph-codex/references/modular-graphs.md> .
 
 mp:static-checks a mp:Practice ;
-    rdfs:label "Package and documentation checks" ;
-    rdfs:comment "Package, graph, link, and whitespace checks; no live behavior verification." ;
+    rdfs:label "Package, catalog, link, license, and whitespace checks" ;
+    rdfs:comment "Structural checks do not establish live client behavior." ;
     mp:uses mp:local-validation ;
     mp:constrains mp:codex, mp:opencode, mp:claude ;
     mp:contrastsWith mp:live-checks ;
@@ -46,7 +46,13 @@ mp:local-validation a mp:Practice ;
     rdfs:label "Working-tree validation command in dev/check.py" ;
     mp:requires mp:development-environment ;
     mp:uses mp:reference-validator, mp:markdown-parser, mp:rdf-library ;
+    mp:relatedTo mp:validation-regressions ;
     mp:source <../dev/check.py>, <../dev/README.md>, <../dev/maintenance.md> .
+
+mp:validation-regressions a mp:Practice ;
+    rdfs:label "Local validator regression tests" ;
+    rdfs:comment "Tests use disposable fixtures rather than live clients." ;
+    mp:source <../dev/tests/test_check.py>, <../dev/maintenance.md> .
 
 mp:reference-validator a mp:Dependency ;
     rdfs:label "Pinned skills-ref metadata validator" ;

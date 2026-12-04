@@ -48,3 +48,7 @@ The transcript recorded the arrival with role `user`, `isMeta: true`, `promptSou
 ## Limits
 
 Multi-prompt continuation was tested once, with two prompts; longer inquiries are untested. Counts and stopping conditions are maintained in conversation context, not independently enforced. Scheduled jobs fire only while the session is idle and have one-minute granularity, so delivery is slower than the Codex queue, though a job due mid-turn fires as soon as the turn ends. Whether pending jobs survive a session resume was not checked. Scheduled prompts are hidden from the chat in the VS Code extension; rendering in the terminal interface has not been checked.
+
+## User-reported general use — December 4, 2026
+
+The maintainer reports that the skill appears to generally work well across all supported agents, including this client, and will continue testing as time permits. This is user-reported evidence, not an independently reproduced check. Client versions, installed package revisions, scenarios, prompt counts, and edge-case coverage were not supplied; the report does not establish that every behavior listed as untested above has been exercised.

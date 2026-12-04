@@ -29,9 +29,11 @@ mp:opencode a mp:Package ;
     rdfs:comment "OpenCode inquiry through synchronous opencode run -s with caller-owned continuation." ;
     mp:implements mp:inquiry ;
     mp:requires mp:bounded-state,
+        mp:opencode-recovery,
         mp:uncertain-delivery ;
     mp:source <../docs/opencode.md>,
-        <../skills/meta-prompting-opencode/SKILL.md> ;
+        <../skills/meta-prompting-opencode/SKILL.md>,
+        <../dev/client-delivery.md> ;
     mp:uses mp:synchronous-return .
 
 mp:claude-recovery a mp:Practice ;
@@ -47,6 +49,10 @@ mp:claude-visibility a mp:Concept ;
 mp:codex-recovery a mp:Practice ;
     rdfs:label "Codex startup and uncertain-queue recovery" ;
     mp:source <../skills/meta-prompting-codex/references/queue-recovery.md> .
+
+mp:opencode-recovery a mp:Practice ;
+    rdfs:label "OpenCode blocked-run and uncertain-submission recovery" ;
+    mp:source <../skills/meta-prompting-opencode/references/run-recovery.md> .
 
 mp:asynchronous-arrival a mp:Concept ;
     rdfs:label "asynchronous arrival" ;
@@ -64,7 +70,7 @@ mp:uncertain-delivery a mp:Practice ;
     rdfs:label "Uncertain submission evidence and duplicate prevention" ;
     mp:source <../skills/meta-prompting-claude/references/schedule-recovery.md>,
         <../skills/meta-prompting-codex/references/queue-recovery.md>,
-        <../skills/meta-prompting-opencode/SKILL.md> .
+        <../skills/meta-prompting-opencode/references/run-recovery.md> .
 
 mp:repository mp:contains mp:codex, mp:opencode, mp:claude .
 

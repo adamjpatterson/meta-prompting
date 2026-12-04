@@ -58,3 +58,7 @@ This checks the documented GitHub installation, discovery, startup recovery, and
 ## Limits
 
 Counts and stopping conditions are maintained in conversation context, not independently enforced. Context loss, ambiguous delivery, or different host behavior can prevent continuation. Cross-host compatibility, long inquiries, and automatic-selection reliability have not been systematically evaluated.
+
+## User-reported general use — December 4, 2026
+
+The maintainer reports that the skill appears to generally work well across all supported agents, including this client, and will continue testing as time permits. This is user-reported evidence, not an independently reproduced check. Client versions, installed package revisions, scenarios, prompt counts, and edge-case coverage were not supplied; the report does not establish that every behavior listed as untested above has been exercised.

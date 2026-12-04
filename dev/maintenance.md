@@ -53,7 +53,7 @@ The validator does not load module dependencies automatically. The optional `--n
 
 Graph descriptions link to sources rather than embedding their contents. Review them against current files; structural validation does not establish factual accuracy. Request visualization separately from construction, following the vendored skill’s references.
 
-Use the graph as a source map: give each node one short sentence describing its purpose, express dependencies and connections as relationships, and link to authoritative files for procedures and details. Keep only qualifications needed to avoid misleading interpretation, such as unverified hypotheses or reported evidence. Apply this convention to the catalog and all modules; do not duplicate commands, release steps, test histories, or implementation details in comments.
+Use the graph as a source map: use descriptive labels and explicit relationships to carry meaning, and link to authoritative files for procedures and details. Add comments only for conditions, exceptions, or distinctions not already expressed, such as unverified hypotheses or reported evidence. Apply this convention to the catalog and all modules; do not duplicate commands, release steps, test histories, or implementation details in comments.
 
 ## Static verification
 
@@ -63,7 +63,15 @@ After setting up or refreshing `dev/.venv`, run all static checks with one comma
 dev/.venv/bin/python dev/check.py
 ```
 
-The [check script](check.py) validates all four skill packages, the graph catalog and every module, local Markdown file targets, graph file/source targets, package link containment, and staged and unstaged whitespace. It exits nonzero if a check fails. Markdown links and images are parsed, including reference links; URL schemes and remote targets are skipped, and heading fragments are not validated. Checks read the current working tree, including new Markdown files; they do not certify a separate committed revision. No hooks or background services are required. These checks do not exercise live client behavior.
+The [check script](check.py) validates all four skill packages, graph structure and local targets, catalog coverage and module definition dependencies, Markdown links, package link containment, the three meta-prompting package licenses, and staged and unstaged whitespace. Catalog entries must identify unique Turtle files in `knowledge/`, cover every module, and supply definitions through their declared dependencies. Both required and optional module relationships must reference catalog entries; optional relationships do not supply definitions. It exits nonzero if a check fails. Markdown links and images are parsed, including reference links; remote URLs are skipped, and heading fragments are not validated. Package `file:` URLs and absolute filesystem paths are rejected because installed copies must be portable; repository documentation's local file URLs and absolute paths are checked for existence. Package licenses must match the repository license. Checks read the current working tree, including new Markdown files; they do not certify a separate committed revision. No hooks or background services are required. These checks do not exercise live client behavior.
+
+Run validation regression tests after changing the check script:
+
+```bash
+dev/.venv/bin/python -m unittest discover -s dev/tests -v
+```
+
+The tests use temporary repositories and fixtures to check successful validation and failure detection. They run separately from `dev/check.py`.
 
 The individual package commands remain available for targeted checks of the three meta-prompting packages and the vendored development skill:
 

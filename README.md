@@ -6,7 +6,7 @@ Skills for constructing useful context through self-generated prompts in the act
 
 This is an experimental skill aimed at exploring how instruction hierarchy influences context. Each message in the conversation is associated with a particular role (system, developer, user, assistant, tool, and so on). These roles carry different levels of authority within the model's instruction hierarchy.
 
-This skill lets the agent submit its self-generated prompts under the user role rather than the assistant role. This gives those prompts greater instructional priority than they would have as ordinary assistant messages.[^1]
+This skill lets the agent submit its self-generated prompts under the user role rather than the assistant role. The hypothesis is that this may give those prompts greater instructional priority than ordinary assistant messages.[^1]
 
 The hypothesis is that meta-prompting may allow the agent to correct unproductive trajectories. However, self-generated prompts may also reinforce a mistaken framing.
 
@@ -18,17 +18,25 @@ The hypothesis is that meta-prompting may allow the agent to correct unproductiv
 - [OpenCode installation and usage](docs/opencode.md)
 - [Claude Code installation and usage](docs/claude.md)
 
-### Agent Skills specification
+All packages follow the [Agent Skills specification](https://agentskills.io/specification), with client-specific instructions for Codex, OpenCode, and Claude Code.
 
-All three skills follow the [Agent Skills specification](https://agentskills.io/specification), with client-specific instructions for Codex, OpenCode, and Claude Code.
+### What's included
+
+The skill packages contain these components:
+
+| Component | Purpose | Included in |
+| --- | --- | --- |
+| `SKILL.md` | Client-specific instructions for composing, delivering, and stopping an inquiry | All packages |
+| `references/example.md` | An illustrative inquiry showing how responses inform subsequent prompts | All packages |
+| `LICENSE` | License for the skill package | All packages |
+| `agents/openai.yaml` | Display and invocation metadata | Codex |
+| `references/queue-recovery.md` | Recovery from queue delivery failures | Codex |
+| `references/schedule-recovery.md` | Recovery from scheduling failures | Claude Code |
+| `references/run-recovery.md` | Recovery from blocked or uncertain synchronous submissions | OpenCode |
 
 ## Development
 
 This is an agent-managed project. Development tools and instructions are in [dev/](dev/).
-
-## Credits
-
-Developed by Adam Patterson in collaboration with OpenAI Codex. Codex contributed the original implementation, the Codex and OpenCode packages, documentation, validation, and release preparation. Claude Code (Fable 5.1) contributed the Claude Code package, with review from Codex. Mistral contributed to the OpenCode delivery research and testing.
 
 ## License
 

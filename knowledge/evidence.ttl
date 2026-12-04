@@ -7,6 +7,16 @@ mp:codex mp:supportedBy mp:codex-evidence .
 
 mp:opencode mp:supportedBy mp:opencode-evidence .
 
+mp:codex mp:supportedBy mp:general-usage-report .
+mp:claude mp:supportedBy mp:general-usage-report .
+mp:opencode mp:supportedBy mp:general-usage-report .
+
+mp:general-usage-report a mp:Evidence ;
+    rdfs:label "Maintainer-reported successful use across supported agents" ;
+    rdfs:comment "Versions, scenarios, and edge-case coverage unspecified; not independently reproduced." ;
+    mp:relatedTo mp:validation-limits ;
+    mp:source <../dev/validation/codex.md>, <../dev/validation/claude.md>, <../dev/validation/opencode.md> .
+
 mp:claude-evidence a mp:Evidence ;
     rdfs:label "claude evidence" ;
     rdfs:comment "Recorded VS Code delivery, adaptation, stopping, and scheduling checks, with remaining tests identified." ;

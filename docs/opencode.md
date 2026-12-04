@@ -69,6 +69,8 @@ The assistant submits each self-generated prompt to this conversation and waits 
 
 OpenCode needs shell access, the `opencode` command, and access to the current session. The skill uses your existing OpenCode configuration.
 
+Session export differs by version: v1 uses `opencode export`, while v2 uses `opencode session export`. The assistant checks the installed version and command help before using exported history to verify the active session or inspect uncertain delivery.
+
 ## Troubleshooting
 
 ### Skill is not found

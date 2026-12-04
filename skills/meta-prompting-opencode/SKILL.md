@@ -4,7 +4,7 @@ license: MIT
 description: In OpenCode, proactively reframe work when attempts repeat without progress, an untested premise drives the approach, complexity grows without clarifying the goal, or the conversation drifts. Construct useful context through self-generated prompts in the active conversation. Also use for explicit meta-prompting or recursive self-prompting requests.
 compatibility: Requires OpenCode, shell access, opencode run, and a verified active session ID.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Meta-prompting for OpenCode
@@ -19,7 +19,9 @@ Briefly state what the inquiry should clarify and choose a finite prompt allowan
 
 Requires a shell tool and an active OpenCode session ID. If either is unavailable, explain what is missing; do not substitute another session.
 
-Identify the session with `opencode session list`, corroborated by `opencode export <session-id>` matching this conversation.
+Check `opencode --version` and CLI help before choosing the export command: OpenCode v1 uses `opencode export <session-id>`; v2 uses `opencode session export <session-id>`. Confirm that help describes session export, rather than relying on exit status alone. If neither form is available, stop and report the missing capability.
+
+Identify the session with `opencode session list`, corroborated by exported history matching this conversation using the verified command.
 
 Replace the placeholders with the verified session ID and your prompt, and run in Bash:
 
@@ -33,7 +35,7 @@ Pass the exact prompt as one safely quoted argument; avoid shell expansion.
 
 The calling agent owns continuation. In every submitted prompt, instruct the receiving execution to answer without submitting another prompt. After the call returns, use its response to decide whether to continue; do not answer that prompt a second time. Compose any next prompt from the returned response and call `opencode run -s` again on the same session, keeping one prompt pending at a time and counting each call once.
 
-Respect newer user directions; a delayed prompt must not restart a stopped inquiry. If the pending prompt, goal, or count is unclear, stop and explain the uncertainty. If submission is uncertain, inspect delivery evidence rather than automatically resending.
+Respect newer user directions; a delayed prompt must not restart a stopped inquiry. If the pending prompt, goal, or count is unclear, stop and explain the uncertainty. If submission is uncertain, inspect delivery evidence rather than automatically resending. For unavailable commands, blocked access, and uncertain submission, see [run recovery](references/run-recovery.md).
 
 ## Completion
 

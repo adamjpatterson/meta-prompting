@@ -68,7 +68,7 @@ OpenCode supplies model execution and message delivery. The assistant that start
 
 ### Prompt delivery
 
-The assistant operates the command; you do not need to paste its prompts. It verifies the current session using `opencode session list` and matching conversation history from `opencode export <session-id>`. For example, it can submit a prompt using Bash:
+The assistant operates the command; you do not need to paste its prompts. It checks the installed version and verifies export help: v1 uses `opencode export <session-id>`, while v2 uses `opencode session export <session-id>`. It verifies the current session using `opencode session list` and matching exported conversation history. A successful help exit alone is insufficient because an unknown command may display top-level help. For example, it can submit a prompt using Bash:
 
 ```bash
 opencode run -s '<active-session-id>' \

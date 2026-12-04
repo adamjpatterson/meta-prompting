@@ -4,7 +4,7 @@ license: MIT
 description: In Claude Code, proactively reframe work when attempts repeat without progress, an untested premise drives the approach, complexity grows without clarifying the goal, or the conversation drifts. Construct useful context through self-generated prompts in the active conversation. Also use for explicit meta-prompting or recursive self-prompting requests.
 compatibility: Requires Claude Code in an interactive session with the CronCreate scheduling tool available.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Meta-prompting for Claude Code
