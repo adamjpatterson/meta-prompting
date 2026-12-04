@@ -1,5 +1,5 @@
 # Resource: .
-# Scope: Inquiry concepts, client packages and guides, validation evidence, and development conventions; include additions and removals in these areas, with vendored graph tooling represented only as a development dependency.
+# Scope: Inquiry concepts, client packages and guides, validation evidence, and development conventions; include additions and removals in these areas, with vendored graph tooling represented only as a development dependency; exclude Git-ignored untracked sources unless explicitly requested.
 
 @prefix mp: <urn:meta-prompting:> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

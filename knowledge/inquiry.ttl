@@ -79,29 +79,25 @@ mp:priority-hypothesis a mp:Concept ;
     mp:source <../README.md> .
 
 mp:reframing a mp:Concept ;
-    rdfs:label "reframing" ;
-    rdfs:comment "Conditions for initiating inquiry to reconsider the current approach." ;
+    rdfs:label "Inquiry activation conditions" ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>,
         <../skills/meta-prompting-opencode/SKILL.md>,
         <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:stopping a mp:Practice ;
-    rdfs:label "stopping" ;
-    rdfs:comment "Inquiry completion criteria and return to the original task." ;
+    rdfs:label "Inquiry completion and return to task" ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>,
         <../skills/meta-prompting-opencode/SKILL.md>,
         <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:user-redirection a mp:Practice ;
-    rdfs:label "user redirection" ;
-    rdfs:comment "Handling newer user directions and delayed prompts from stopped inquiries." ;
+    rdfs:label "User redirection and delayed-prompt handling" ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>,
         <../skills/meta-prompting-opencode/SKILL.md>,
         <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:inquiry a mp:Concept ;
-    rdfs:label "inquiry" ;
-    rdfs:comment "Context-building through adaptive self-generated prompts in the active conversation." ;
+    rdfs:label "Adaptive self-generated inquiry in the active conversation" ;
     mp:relatedTo mp:reframing ;
     mp:requires mp:bounded-state,
         mp:stopping,
@@ -111,8 +107,7 @@ mp:inquiry a mp:Concept ;
         <../skills/meta-prompting-opencode/SKILL.md> .
 
 mp:repository a mp:Concept ;
-    rdfs:label "repository" ;
-    rdfs:comment "Experimental, MIT-licensed inquiry skills for three clients." ;
+    rdfs:label "Experimental MIT-licensed meta-prompting skills" ;
     mp:contains mp:inquiry,
         mp:priority-hypothesis ;
     mp:source <../LICENSE>,

@@ -4,20 +4,17 @@
 mp:repository mp:contains mp:maintenance .
 
 mp:maintenance a mp:Practice ;
-    rdfs:label "Agent-managed maintenance" ;
-    rdfs:comment "Agent-managed repository conventions, development procedures, and attribution." ;
+    rdfs:label "Agent-managed development conventions and attribution" ;
     mp:requires mp:development-environment, mp:graph-upkeep, mp:static-checks, mp:versioning ;
     mp:documents mp:live-checks ;
     mp:source <../AGENTS.md>, <../dev/maintenance.md>, <../dev/client-delivery.md> .
 
 mp:development-environment a mp:Practice ;
-    rdfs:label "Isolated development environment" ;
-    rdfs:comment "Isolated development dependencies in ignored dev/.venv." ;
+    rdfs:label "Isolated development environment in dev/.venv" ;
     mp:source <../dev/maintenance.md>, <../dev/requirements.txt> .
 
 mp:versioning a mp:Practice ;
-    rdfs:label "Shared package versioning and releases" ;
-    rdfs:comment "Shared package versioning, release preparation, and GitHub publication." ;
+    rdfs:label "Shared package versioning and GitHub publication" ;
     mp:requires mp:static-checks ;
     mp:relatedTo mp:live-checks, mp:package-contract ;
     mp:source <../dev/versioning.md>, <../dev/maintenance.md>,
@@ -26,13 +23,11 @@ mp:versioning a mp:Practice ;
         <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:graph-skill a mp:Dependency ;
-    rdfs:label "Vendored graph maintenance skill" ;
-    rdfs:comment "Vendored upstream graph instructions and tools, separate from the installable packages." ;
+    rdfs:label "Vendored upstream graph maintenance skill" ;
     mp:source <../.agents/skills/semantic-knowledge-graph-codex/SKILL.md>, <../dev/maintenance.md> .
 
 mp:graph-upkeep a mp:Practice ;
-    rdfs:label "Catalog-guided context and graph upkeep" ;
-    rdfs:comment "Catalog-guided source discovery, concise graph maintenance, and validation." ;
+    rdfs:label "Catalog-guided discovery and graph maintenance" ;
     mp:uses mp:graph-skill ;
     mp:source <../AGENTS.md>, <../dev/maintenance.md>,
         <../.agents/skills/semantic-knowledge-graph-codex/references/update-graph.md>,
@@ -48,29 +43,24 @@ mp:static-checks a mp:Practice ;
     mp:source <../dev/maintenance.md>, <../dev/check.py> .
 
 mp:local-validation a mp:Practice ;
-    rdfs:label "Single local validation command" ;
-    rdfs:comment "Single working-tree validation command implemented in dev/check.py." ;
+    rdfs:label "Working-tree validation command in dev/check.py" ;
     mp:requires mp:development-environment ;
     mp:uses mp:reference-validator, mp:markdown-parser, mp:rdf-library ;
     mp:source <../dev/check.py>, <../dev/README.md>, <../dev/maintenance.md> .
 
 mp:reference-validator a mp:Dependency ;
-    rdfs:label "Agent Skills reference validator" ;
-    rdfs:comment "Pinned skills-ref dependency for package metadata validation." ;
+    rdfs:label "Pinned skills-ref metadata validator" ;
     mp:source <../dev/requirements.txt>, <../dev/maintenance.md>, <../dev/check.py> .
 
 mp:markdown-parser a mp:Dependency ;
-    rdfs:label "Markdown link parser" ;
-    rdfs:comment "Pinned markdown-it-py dependency for local Markdown link parsing." ;
+    rdfs:label "Pinned markdown-it-py link parser" ;
     mp:source <../dev/requirements.txt>, <../dev/check.py> .
 
 mp:rdf-library a mp:Dependency ;
-    rdfs:label "RDFLib graph parsing" ;
-    rdfs:comment "RDFLib dependency for graph parsing and local source-link checks." ;
+    rdfs:label "RDFLib graph and source-link parsing" ;
     mp:source <../dev/requirements.txt>, <../.agents/skills/semantic-knowledge-graph-codex/requirements.txt>, <../dev/check.py> .
 
 mp:live-checks a mp:Practice ;
     rdfs:label "Bounded checks in the affected client" ;
-    rdfs:comment "Bounded delivery and inquiry checks in the affected client." ;
     mp:relatedTo mp:inquiry ;
     mp:source <../dev/maintenance.md> .

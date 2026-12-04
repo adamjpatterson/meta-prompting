@@ -35,8 +35,7 @@ mp:opencode a mp:Package ;
     mp:uses mp:synchronous-return .
 
 mp:claude-recovery a mp:Practice ;
-    rdfs:label "claude recovery" ;
-    rdfs:comment "Recovery for rejected schedules, pending jobs, and uncertain Claude delivery." ;
+    rdfs:label "Claude rejected-schedule and pending-job recovery" ;
     mp:source <../skills/meta-prompting-claude/references/schedule-recovery.md> .
 
 mp:claude-visibility a mp:Concept ;
@@ -46,8 +45,7 @@ mp:claude-visibility a mp:Concept ;
         <../skills/meta-prompting-claude/SKILL.md> .
 
 mp:codex-recovery a mp:Practice ;
-    rdfs:label "codex recovery" ;
-    rdfs:comment "Recovery for app-server startup failures and uncertain queue acceptance." ;
+    rdfs:label "Codex startup and uncertain-queue recovery" ;
     mp:source <../skills/meta-prompting-codex/references/queue-recovery.md> .
 
 mp:asynchronous-arrival a mp:Concept ;
@@ -63,8 +61,7 @@ mp:synchronous-return a mp:Concept ;
     mp:source <../skills/meta-prompting-opencode/SKILL.md> .
 
 mp:uncertain-delivery a mp:Practice ;
-    rdfs:label "uncertain delivery" ;
-    rdfs:comment "Delivery evidence and duplicate prevention when submission status is unclear." ;
+    rdfs:label "Uncertain submission evidence and duplicate prevention" ;
     mp:source <../skills/meta-prompting-claude/references/schedule-recovery.md>,
         <../skills/meta-prompting-codex/references/queue-recovery.md>,
         <../skills/meta-prompting-opencode/SKILL.md> .
@@ -72,13 +69,11 @@ mp:uncertain-delivery a mp:Practice ;
 mp:repository mp:contains mp:codex, mp:opencode, mp:claude .
 
 mp:package-contract a mp:Practice ;
-    rdfs:label "Independent package installation" ;
-    rdfs:comment "Self-contained client packages with installation instructions in the client guides." ;
+    rdfs:label "Self-contained client package installation" ;
     mp:source <../dev/maintenance.md>, <../docs/codex.md>, <../docs/opencode.md>, <../docs/claude.md> .
 
 mp:safe-quoting a mp:Practice ;
     rdfs:label "Preserve exact shell prompt text" ;
-    rdfs:comment "Preserving exact prompt text when submitting through a shell." ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>, <../skills/meta-prompting-opencode/SKILL.md> .
 
 mp:codex mp:requires mp:package-contract, mp:safe-quoting .
