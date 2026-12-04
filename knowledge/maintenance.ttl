@@ -14,7 +14,7 @@ mp:development-environment a mp:Practice ;
     mp:source <../dev/maintenance.md>, <../dev/requirements.txt> .
 
 mp:versioning a mp:Practice ;
-    rdfs:label "Shared package versioning and GitHub publication" ;
+    rdfs:label "Shared package versioning and tag-only release publication" ;
     mp:requires mp:static-checks ;
     mp:relatedTo mp:live-checks, mp:package-contract ;
     mp:source <../dev/versioning.md>, <../dev/maintenance.md>,

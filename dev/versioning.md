@@ -32,19 +32,18 @@ Keep versions at the last release during ordinary development. Bump once when pr
 3. Run `dev/.venv/bin/python dev/check.py` and separately confirm that the three version fields match the intended tag. The current check command does not enforce version equality or version-to-tag agreement. For changes to delivery, continuation, counting, or stopping, perform bounded live checks in each affected client as described in [Maintenance](maintenance.md). Record observations and unavailable checks honestly; package validation alone is not live validation. Repository-only changes and version-field updates do not require live prompts.
 4. Review the final diff and validation results. When committing the release is authorized, use `Release X.Y.Z` as the release commit subject, preserve the configured author, and include substantive co-author trailers according to `AGENTS.md`. Include the release summary and validation limitations in the commit body so they remain available without a hosting service.
 5. Before tagging, verify the release commit contains the intended changes and matching versions, and that the tracked working tree and index are clean. Create an annotated `vX.Y.Z` tag on that commit with the release summary. Never move or overwrite an existing published release tag; correct a published release with a new version.
-6. When publishing is authorized, follow the GitHub procedure below to push the release commit and its specific tag, publish a GitHub Release, and verify the published result. Report the version, commit, tag, release URL, checks performed, and any incomplete publication steps.
+6. When publishing is authorized, follow the GitHub procedure below to push the release commit and its specific tag and verify the published result. Report the version, commit, tag, checks performed, and any incomplete publication steps.
 
 Writing or updating this convention does not itself authorize creating a release, committing, tagging, or pushing. Follow the user's requested scope; a request to make and publish a release authorizes the corresponding steps without a separate confirmation for each one.
 
 ## Publishing to GitHub
 
-Publish releases to `adamjpatterson/meta-prompting` using Git and the GitHub CLI (`gh`). A release consists of the release commit on `main`, an annotated version tag, and a published GitHub Release with notes. Routine repository-only changes can be pushed without creating a version tag or GitHub Release.
+Publish releases to `adamjpatterson/meta-prompting` using Git. A release consists of the release commit on `main` and an annotated version tag carrying the release notes. Do not create GitHub Release pages or upload archives: the maintainer publishes releases as tags only, from v0.3.4 onward; earlier GitHub Release pages remain as published. Routine repository-only changes can be pushed without creating a version tag.
 
-Run each stage separately and inspect its result before continuing. The commands below are Bash examples; replace `X.Y.Z` with the chosen version. Start after the release preparation and commit steps above, with the release commit checked out on `main`. Verify that `origin` identifies this repository and `gh` is authenticated to the intended GitHub account with repository write access:
+Run each stage separately and inspect its result before continuing. The commands below are Bash examples; replace `X.Y.Z` with the chosen version. Start after the release preparation and commit steps above, with the release commit checked out on `main`. Verify that `origin` identifies this repository and that you can push to it:
 
 ```bash
 git remote -v
-gh auth status
 git fetch origin --tags
 git status --short
 git log --oneline origin/main..HEAD
@@ -52,7 +51,7 @@ git log --oneline origin/main..HEAD
 
 Review every commit that would be published, not just the release commit. Confirm that the branch includes current `origin/main`; reconcile divergence without force-pushing, then repeat validation if the release content changes. If branch protection requires a pull request, merge the release preparation through that process first, check out the resulting `main` commit, and validate that snapshot before tagging. Include unexpected untracked files in the review even though Git's whitespace checks do not inspect them.
 
-Prepare a UTF-8 Markdown notes file outside the tracked repository containing the changes since the previous release, affected clients, migration steps if any, checks performed, and known limitations or unavailable live checks. Use the same release summary in the commit, annotated tag, and GitHub Release; retain commit attribution separately. Set `release_notes` to that file's absolute path. These notes are curated; do not use generated commit lists as a substitute for describing behavior.
+Prepare a UTF-8 Markdown notes file outside the tracked repository containing the changes since the previous release, affected clients, migration steps if any, checks performed, and known limitations or unavailable live checks. Use the same release summary in the commit and annotated tag; retain commit attribution separately. Set `release_notes` to that file's absolute path. These notes are curated; do not use generated commit lists as a substitute for describing behavior.
 
 ```bash
 release_version=X.Y.Z
@@ -71,25 +70,7 @@ After the push succeeds, compare the remote branch and peeled annotated tag comm
 git ls-remote origin refs/heads/main "refs/tags/${release_tag}" "refs/tags/${release_tag}^{}"
 ```
 
-Both `refs/heads/main` and the tag's `^{}` entry should identify the release commit immediately after publishing. If `main` has subsequently advanced, verify that the tagged commit remains in its history. Then publish the GitHub Release using the existing remote tag:
-
-```bash
-gh release create "$release_tag" \
-  --repo adamjpatterson/meta-prompting \
-  --verify-tag \
-  --title "Release ${release_version}" \
-  --notes-file "$release_notes" \
-  --latest
-gh release view "$release_tag" \
-  --repo adamjpatterson/meta-prompting \
-  --json tagName,name,isDraft,isPrerelease,publishedAt,url,body
-```
-
-Use `--latest` for the newest normal release; when deliberately publishing an older maintenance release, use `--latest=false`. Version-zero releases are normal releases under this convention, not automatically GitHub prereleases. Confirm the displayed tag, notes, publication time, and URL, with `isDraft` and `isPrerelease` both false. No custom binary assets or package archives are required for these instruction packages.
-
-`--verify-tag` prevents GitHub CLI from creating a missing remote tag automatically. If release creation times out or fails after the push, inspect `gh release view` before retrying: the release may already exist. Leave the published commit and tag intact, report the incomplete step, and resume from the missing release-page operation. Correct notes on an existing release if needed, but fix released package content through a new version.
-
-Command reference: [GitHub CLI release creation](https://cli.github.com/manual/gh_release_create) and [release inspection](https://cli.github.com/manual/gh_release_view).
+Both `refs/heads/main` and the tag's `^{}` entry should identify the release commit immediately after publishing. If `main` has subsequently advanced, verify that the tagged commit remains in its history. Fix released package content through a new version rather than moving the tag.
 
 ## Installation source
 
