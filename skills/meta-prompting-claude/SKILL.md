@@ -2,9 +2,9 @@
 name: meta-prompting-claude
 license: MIT
 description: In Claude Code, proactively reframe work when attempts repeat without progress, an untested premise drives the approach, complexity grows without clarifying the goal, or the conversation drifts. Construct useful context through self-generated prompts in the active conversation. Also use for explicit meta-prompting or recursive self-prompting requests.
-compatibility: Requires Claude Code in an interactive session with the CronCreate scheduling tool available.
+compatibility: Requires Claude Code in an interactive session with CronCreate, CronList, and CronDelete scheduling tools available.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Meta-prompting for Claude Code
@@ -17,7 +17,7 @@ Briefly state what the inquiry should clarify and choose a finite prompt allowan
 
 ## Delivery
 
-Requires the `CronCreate` tool in an interactive Claude Code session. If the tool is unavailable or scheduling is disabled, explain what is missing; do not substitute another session, resume this session from a shell, or post to the session's messaging socket.
+Requires `CronCreate`, `CronList`, and `CronDelete` in an interactive Claude Code session for scheduling, inspection, and cancellation. If a required tool is unavailable or scheduling is disabled, explain what is missing; do not substitute another session, resume this session from a shell, or post to the session's messaging socket.
 
 Check the current local time, then call `CronCreate` with your prompt, `recurring` set to `false`, and a cron expression pinned to the next minute: minute, hour, day-of-month, and month set to that time, day-of-week `*`. A job that comes due before the turn ends fires once the session is idle, so no extra margin is needed. For example, at 2:16 pm on November 21:
 

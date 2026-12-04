@@ -67,7 +67,7 @@ In the VS Code extension, scheduled prompts may be hidden. The assistant repeats
 
 ## Requirements
 
-Use an interactive Claude Code session with scheduling enabled. The skill uses your existing session and needs no separate model or API key.
+Use an interactive Claude Code session with scheduling enabled and `CronCreate`, `CronList`, and `CronDelete` available. The skill uses your existing session and needs no separate model or API key.
 
 ## Troubleshooting
 

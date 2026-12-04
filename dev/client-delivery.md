@@ -2,6 +2,9 @@
 
 Agent-managed reference for delivery mechanics moved out of the user guides. The installable packages remain authoritative for operating instructions; validation observations remain in [validation/](validation/).
 
+## Shared allowance rule
+
+Confirmed failures before submission do not consume the allowance; uncertain submissions remain counted and must not be resent automatically. Codex and Claude update counts after acceptance. OpenCode reserves a prompt before its synchronous call and releases that reservation only when non-submission is confirmed.
 
 ## Codex
 

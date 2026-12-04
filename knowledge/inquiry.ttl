@@ -64,12 +64,14 @@ mp:uses a rdf:Property ;
 
 mp:bounded-state a mp:Practice ;
     rdfs:label "bounded state" ;
-    rdfs:comment "Conversation-managed inquiry goal, prompt allowance, count, and pending prompt; counting rules differ by client." ;
+    rdfs:comment "Conversation-managed goal, allowance, count, and pending prompt; counting timing differs by client." ;
     mp:source <../skills/meta-prompting-codex/SKILL.md>,
         <../skills/meta-prompting-claude/SKILL.md>,
         <../skills/meta-prompting-opencode/SKILL.md>,
         <../skills/meta-prompting-codex/references/queue-recovery.md>,
         <../skills/meta-prompting-claude/references/schedule-recovery.md>,
+        <../skills/meta-prompting-opencode/references/run-recovery.md>,
+        <../dev/client-delivery.md>,
         <../dev/validation/codex.md>, <../dev/validation/claude.md> .
 
 mp:priority-hypothesis a mp:Concept ;
