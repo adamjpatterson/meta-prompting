@@ -2,6 +2,12 @@
 
 Agent-managed reference for delivery mechanics moved out of the user guides. The installable packages remain authoritative for operating instructions; validation observations remain in [validation/](validation/).
 
+## Delivery requirement
+
+The experiment tests the README's priority hypothesis: self-generated prompts delivered under the user role rather than the assistant role. Every delivery mechanism must therefore (1) carry text written by the assistant and (2) place it in the active conversation as a user-role message whose content is that text, as far as can be established. Treat any change that wraps the text, adds framing the host presents to the model, or moves delivery to another role or session as breaking the experiment, even when it improves convenience. Verify a mechanism by the stored message role and content and by the assistant's account of its input, and say which evidence was used.
+
+Keep provenance intact: do not make self-generated turns indistinguishable from typed user input in host records or bypass host scheduling to do so. Actual user directions still take precedence over a pending prompt. Questions about measured effects belong to test planning, not to the delivery mechanism.
+
 ## Shared allowance rule
 
 Confirmed failures before submission do not consume the allowance; uncertain submissions remain counted and must not be resent automatically. Codex and Claude update counts after acceptance. OpenCode reserves a prompt before its synchronous call and releases that reservation only when non-submission is confirmed.
@@ -113,26 +119,34 @@ Claude Code supplies model execution and message delivery. The skill guides the 
 
 ### Prompt delivery
 
-The assistant operates the scheduler; you do not need to paste its prompts. It checks the local time and calls `CronCreate` with the prompt, a cron expression pinned to the next minute, and `recurring` set to `false`. Claude Code enqueues the prompt when that minute arrives and the session is idle, waiting for the current turn to end if necessary, and the prompt starts a new turn as user input.
+The assistant operates the scheduler; you do not need to paste its prompts. It calls `CronCreate` with the prompt, the wildcard cron expression `* * * * *`, and `recurring` set to `false`; a one-shot job fires once at the next matching minute and then deletes itself, so no clock reading or pinned date is needed. Claude Code enqueues the prompt when that minute arrives and the session is idle, waiting for the current turn to end if necessary, and the prompt starts a new turn as user input.
 
 The assistant then ends its turn. A successful tool result establishes acceptance and reports the next run time; the skill specifies that the assistant must observe actual arrival in the conversation before continuing.
 
-Delivery is slower than a direct queue: scheduling has one-minute granularity, and jobs fire only between turns. Jobs on round minutes may fire up to about ninety seconds early.
+Delivery is slower than a direct queue: scheduling has one-minute granularity, and jobs fire only between turns. One-shot jobs due at :00 or :30 may fire up to about ninety seconds early.
+
+### Mechanism choice
+
+`CronCreate` is the only Claude Code tool found that enqueues assistant-written text as a user-role turn in the same session. Alternatives considered, based on their tool descriptions: `ScheduleWakeup` works only in `/loop` dynamic mode; `Monitor` streams command output as task notifications rather than delivering a composed prompt; `SendMessage` addresses other agents or sessions and arrives with a peer origin. Resuming the session from a shell, posting to its messaging socket, or automating the editor's input box are excluded because they act outside the active session or disguise provenance.
+
+`CronCreate` accepts only `cron`, `prompt`, `recurring`, and an ineffective `durable`; the client adds `isMeta`, `promptSource`, `turnOrigin`, and related fields when the job fires, and the assistant cannot suppress them. Recheck the stored role and content after client updates, and reconsider the mechanism if a supported tool for same-session user-role delivery appears.
+
+Open questions before effect testing: capture of the raw API request (would require a logging proxy around a separate interactive session and handling of credentials, so only with user approval); which runs first when the user types while a scheduled prompt is due; and an actual user stop while a prompt is pending.
 
 ### Visibility
 
-Claude Code stores a scheduled prompt in the session transcript as a user-role message, but marks it as a meta message with a scheduled origin, and the VS Code extension does not render such messages in the chat. The model receives the prompt as user input; you do not see it. Codex and OpenCode display the self-generated prompt as an ordinary user message. To keep the inquiry readable, the skill instructs the assistant to state each scheduled prompt verbatim in its handoff and to open the next response with an arrival note. Rendering in the terminal interface has not been checked.
+Claude Code delivers a scheduled prompt as a user-role message whose content is exactly the assistant-written prompt text, with no wrapper or prefix; this is the user-role delivery the priority hypothesis depends on. The client records bookkeeping fields alongside the message (`isMeta: true`, `promptSource: "system"`, `turnOrigin: "scheduled"`) that are not part of its content, and the VS Code extension does not render meta messages in the chat, so you do not see the prompt. The stored message and the assistant's account of its input agree; the raw API request has not been captured, so recheck after client updates that could forward the metadata or wrap the text. Codex and OpenCode display the self-generated prompt as an ordinary user message. To keep the inquiry readable, the skill instructs the assistant to state each scheduled prompt verbatim in its handoff and to open the next response with an arrival note. Rendering in the terminal interface has not been checked.
 
 ## Requirements
 
-The host must provide the `CronCreate`, `CronList`, and `CronDelete` tools in an interactive Claude Code session. The skill uses the existing session; it needs no shell command, session identifier, separate model, or API key.
+The host must provide the `CronCreate`, `CronList`, and `CronDelete` tools in an interactive Claude Code session. The skill uses the existing session; it needs no shell command, clock reading, session identifier, separate model, or API key.
 
 ### Execution permissions
 
-`CronCreate` is a built-in tool, so the host's permission mode governs whether the call needs approval. Scheduling can be disabled host-wide with the `CLAUDE_CODE_DISABLE_CRON` environment variable; in that case the skill reports the blocker rather than using another delivery path. Scheduled jobs live in the session and fire only while Claude Code is running and idle.
+`CronCreate` is a built-in tool, so the host's permission mode governs whether the call needs approval. Scheduling can be disabled host-wide with the `CLAUDE_CODE_DISABLE_CRON` environment variable; in that case the skill reports the blocker rather than using another delivery path. Scheduled jobs are held in the session's memory, fire only while Claude Code is running and idle, and do not survive an exit.
 
 ## State and stopping
 
-The skill instructs the assistant to keep the goal, prompt allowance, and pending prompt in the conversation. It calls for one pending prompt at a time and stopping when the goal is met or the allowance is exhausted. The assistant tracks the allowance itself.
+The skill instructs the assistant to keep the goal, prompt allowance, and pending prompt in the conversation. It calls for one pending prompt at a time and stopping when the goal is met, another prompt would not help, or the allowance is exhausted. The assistant tracks the allowance itself.
 
-If a call is rejected before scheduling, the prompt was never submitted and the attempt does not consume the allowance. If a call was accepted but the prompt has not arrived, the skill instructs the assistant to check `CronList` before deciding how to recover, rather than scheduling a duplicate. It also instructs the assistant to respect new user directions, including a request to stop while a prompt is pending.
+If a call is rejected before scheduling, the prompt was never submitted and the attempt does not consume the allowance. If a call was accepted but the prompt has not arrived, the skill instructs the assistant to check `CronList` before deciding how to recover, rather than scheduling a duplicate. If the user stops or redirects the inquiry while a prompt is pending, the skill instructs the assistant to delete the job with `CronDelete` and not to answer a delayed arrival.

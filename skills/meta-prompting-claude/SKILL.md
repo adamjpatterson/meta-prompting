@@ -19,18 +19,18 @@ Briefly state what the inquiry should clarify and choose a finite prompt allowan
 
 Requires `CronCreate`, `CronList`, and `CronDelete` in an interactive Claude Code session for scheduling, inspection, and cancellation. If a required tool is unavailable or scheduling is disabled, explain what is missing; do not substitute another session, resume this session from a shell, or post to the session's messaging socket.
 
-Check the current local time, then call `CronCreate` with your prompt, `recurring` set to `false`, and a cron expression pinned to the next minute: minute, hour, day-of-month, and month set to that time, day-of-week `*`. A job that comes due before the turn ends fires once the session is idle, so no extra margin is needed. For example, at 2:16 pm on November 21:
+Call `CronCreate` with your prompt, `recurring` set to `false`, and the cron expression `* * * * *`. A one-shot job fires once at the next minute and then deletes itself, so no clock reading is needed. A job that comes due before the turn ends fires once the session is idle, so no extra margin is needed either:
 
 ```text
 CronCreate
   prompt: "Your prompt text"
-  cron: "17 14 21 11 *"
+  cron: "* * * * *"
   recurring: false
 ```
 
-The tool result confirms acceptance and reports the next run time. Scheduled prompts fire only while the session is idle, at one-minute granularity. After acceptance, update the count and end the turn with a brief handoff that states the scheduled prompt verbatim and the count, because the host may not display scheduled prompts in the conversation (observed in the VS Code extension). Wait for arrival as user input before responding; acceptance is not arrival. Open the response with a one-line arrival note naming the prompt number, answer as appropriate, then decide whether another prompt would help.
+The tool result confirms acceptance and reports the next run time; if that time is not within about a minute, delete the job with `CronDelete` and schedule again, counting the prompt once. Scheduled prompts fire only while the session is idle, at one-minute granularity. After acceptance, update the count and end the turn with a brief handoff that states the scheduled prompt verbatim and the count, because the host may not display scheduled prompts in the conversation (observed in the VS Code extension). Wait for arrival as user input before responding; acceptance is not arrival. Open the response with a one-line arrival note naming the prompt number, answer as appropriate, then decide whether another prompt would help.
 
-Keep one prompt pending at a time and count each accepted prompt once. Respect newer user directions; a delayed prompt must not restart a stopped inquiry. If the pending prompt, goal, or count is unclear, stop and explain the uncertainty. If submission is uncertain, inspect `CronList` rather than automatically resending. For rejected calls and missing arrivals, see [schedule recovery](references/schedule-recovery.md).
+Keep one prompt pending at a time and count each accepted prompt once. Respect newer user directions: if the user stops or redirects the inquiry while a prompt is pending, delete it with `CronDelete`, and if a delayed prompt still arrives, acknowledge it without answering it or restarting the inquiry. If the pending prompt, goal, or count is unclear, stop and explain the uncertainty. If submission is uncertain, inspect `CronList` rather than automatically resending. For rejected calls and missing arrivals, see [schedule recovery](references/schedule-recovery.md).
 
 ## Completion
 

@@ -78,7 +78,7 @@ mp:priority-hypothesis a mp:Concept ;
     rdfs:label "priority hypothesis" ;
     rdfs:comment "Unverified, host-dependent hypothesis that user-role delivery increases instructional priority." ;
     mp:relatedTo mp:inquiry ;
-    mp:source <../README.md> .
+    mp:source <../README.md>, <../dev/client-delivery.md> .
 
 mp:reframing a mp:Concept ;
     rdfs:label "Inquiry activation conditions" ;

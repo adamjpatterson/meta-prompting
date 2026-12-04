@@ -20,8 +20,10 @@ This Claude Code test record describes development checks of the `CronCreate` de
 | One-prompt allowance | Responded to the sole prompt and stopped without another schedule |
 | Two-prompt adaptive inquiry | Observed both arrivals; second prompt derived from the first response; stopped at two |
 | Next-minute scheduling while the turn is running | December 2, 2026: scheduled at 22:01:05 for 22:02; the job remained pending past its minute while the turn continued and arrived 0.9 s after the turn ended |
+| Wildcard one-shot (`* * * * *`, `recurring: false`) | December 4, 2026: scheduled at 18:34:12 with no clock-derived fields; tool reported next run 18:35; turn ended at 18:34:21 and the prompt arrived at 18:35:00.95; `CronList` then showed no jobs. Repeated mid-turn: scheduled at 18:35:12 for 18:36, still pending at 18:36:07 while the turn continued, arrived 0.05 s after the turn ended (18:36:18.97), no jobs remained |
+| Pending-job cancellation | December 4, 2026: a one-shot job pinned to the next morning was deleted with `CronDelete`; `CronList` no longer listed it. Mechanism only; no user stop was involved |
 | Early completion before allowance | Not yet tested |
-| Newer user direction interrupts inquiry | Not yet tested |
+| Newer user direction interrupts inquiry | Not yet tested with an actual user stop; cancellation mechanism checked separately |
 | Uncertain-send handling | Instructions reviewed: inspect `CronList` and do not retry automatically; not fault-injected |
 | Disabled scheduling recovery | Not yet tested |
 | Handoff states prompt; response opens with arrival note | Observed in the installed-package check: handoff stated the prompt and count; response opened with an arrival note |
@@ -45,9 +47,17 @@ Claude Code in the VS Code extension, Linux, interactive session. The skill prev
 
 The transcript recorded the arrival with role `user`, `isMeta: true`, `promptSource: "system"`, and `turnOrigin: "scheduled"`. The assistant reported that the prompt appeared to it as an ordinary user message with no visible scheduled or system marker; this is the assistant's account of its input, not an inspection of the request sent to the model.
 
+## Wildcard one-shot observation — December 4, 2026
+
+Claude Code VS Code extension 2.1.334 (running process), Linux, interactive session. A review of the package found that pinning minute, hour, day-of-month, and month needs a clock reading (in practice a shell `date` call) and that a call landing after the pinned minute would schedule the next match a year later. Two one-prompt checks scheduled `* * * * *` with `recurring: false` instead. Both tool results reported a next run at the following minute. The first was scheduled at 18:34:12 and the turn ended at once; the prompt arrived at 18:35:00.95. The second was scheduled at 18:35:12 and the turn deliberately continued with editing and validation work; `CronList` still listed the job at 18:36:07, and the prompt arrived at 18:36:18.97, 0.05 s after the final assistant entry. After each arrival `CronList` reported no jobs, so the one-shot job fired once and deleted itself. Both transcript entries had `isMeta: true`, `turnOrigin: "scheduled"`, and `promptSource: "system"`. Each handoff stated the prompt and count, and each response opened with an arrival note. The skill now uses the wildcard expression and no longer reads the clock.
+
+In the same session, a one-shot job pinned to the next morning was deleted with `CronDelete`, and `CronList` then listed only the pending inquiry job. This checks the cancellation mechanism the skill now uses when a user stops or redirects an inquiry; it is not an interruption test, because no user stop occurred.
+
+For the priority hypothesis, both transcript entries stored `message.role` as `user` and `message.content` as exactly the scheduled prompt text, with no wrapper or prefix; the bookkeeping fields above sit outside the message. Both prompts also appeared to the assistant as ordinary user turns without a wrapper or visible marker. The raw API request was not captured. A string search of the running client (VS Code extension 2.1.334) shows that Claude Code classifies turn origins separately (`human`, `scheduled`, `system`, and others) and assigns meta messages the source `system` rather than `typed`; this classification is internal to the client, and whether any of it reaches the model was not determined. The client also has `now`, `next`, and `later` queue priorities for queued input; which one a scheduled prompt uses, and whether it runs before or after a message the user types while it is due, was not determined.
+
 ## Limits
 
-Multi-prompt continuation was tested once, with two prompts; longer inquiries are untested. Counts and stopping conditions are maintained in conversation context, not independently enforced. Scheduled jobs fire only while the session is idle and have one-minute granularity, so delivery is slower than the Codex queue, though a job due mid-turn fires as soon as the turn ends. Whether pending jobs survive a session resume was not checked. Scheduled prompts are hidden from the chat in the VS Code extension; rendering in the terminal interface has not been checked.
+Multi-prompt continuation was tested once, with two prompts; longer inquiries are untested. Counts and stopping conditions are maintained in conversation context, not independently enforced. Scheduled jobs fire only while the session is idle and have one-minute granularity, so delivery is slower than the Codex queue, though a job due mid-turn fires as soon as the turn ends. Whether pending jobs survive a session resume was not checked; the tool describes jobs as in-memory and lost when Claude Code exits. Scheduled prompts are hidden from the chat in the VS Code extension; rendering in the terminal interface has not been checked.
 
 ## User-reported general use — December 4, 2026
 

@@ -98,7 +98,7 @@ The reference validator checks metadata, not message delivery or behavior. Repor
 
 When exercising a skill, first read its current `SKILL.md`. Track the test goal, pending prompt, and finite allowance in the conversation. Keep one prompt pending at a time and distinguish submission acceptance from observed arrival. These are live-test mechanics, not instructions to initiate an inquiry during routine maintenance.
 
-For delivery changes, use a bounded live check in the affected client when needed. Do not invoke a separate model or another client's workflow as a substitute. If the required client is unavailable, report that limitation rather than claiming live validation.
+Delivery changes must preserve the [delivery requirement](client-delivery.md#delivery-requirement): assistant-written text arriving as a user-role message in the active conversation. For delivery changes, use a bounded live check in the affected client when needed. Do not invoke a separate model or another client's workflow as a substitute. If the required client is unavailable, report that limitation rather than claiming live validation.
 
 Before a live check, confirm `codex queue --help` or `opencode run --help` in the affected client’s shell, or confirm that Claude Code exposes `CronCreate`. Start with a one-prompt delivery check. When testing adaptation, choose the next prompt from the previous response. Verify stopping at the goal or allowance and inspect delivery evidence for duplicate submissions. For interruption tests, use an actual user stop or redirection rather than assistant-authored imitation.
 

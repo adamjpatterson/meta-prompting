@@ -63,7 +63,7 @@ For a concrete first task, open a project with a README and enter this in Claude
 
 The assistant schedules each self-generated prompt for the next minute, then responds when it arrives. Delivery waits until the current turn finishes, so there may be a short pause between responses.
 
-In the VS Code extension, scheduled prompts may be hidden. The assistant repeats the prompt before waiting and identifies its arrival when responding. It uses each response to decide whether another prompt would help, up to the allowance. You can stop or redirect the inquiry at any time.
+In the VS Code extension, scheduled prompts may be hidden. The assistant repeats the prompt before waiting and identifies its arrival when responding. It uses each response to decide whether another prompt would help, up to the allowance. You can stop or redirect the inquiry at any time; the assistant cancels any pending prompt.
 
 ## Requirements
 
@@ -81,4 +81,4 @@ Ask the assistant to identify the blocker. Check the host's permissions and whet
 
 ### Prompt does not arrive
 
-In the VS Code extension, look for the assistant's arrival note rather than a separate prompt message. Delivery waits while the assistant is working or waiting on another tool. If the session was closed or resumed, ask the assistant to check pending jobs before trying again.
+In the VS Code extension, look for the assistant's arrival note rather than a separate prompt message. Delivery waits while the assistant is working or waiting on another tool. Scheduled prompts belong to the running session and are lost when Claude Code exits. If the session was closed or resumed, ask the assistant to check pending jobs before trying again.
