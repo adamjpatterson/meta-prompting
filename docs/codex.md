@@ -2,8 +2,6 @@
 
 This package uses `codex queue` to deliver a prompt, end the current turn, and continue after arrival in the same conversation.
 
-These instructions target `main` as an installation source.
-
 ## Installation
 
 Choose user-account or project-local installation to avoid duplicate entries.

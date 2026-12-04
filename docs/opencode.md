@@ -2,8 +2,6 @@
 
 This package uses `opencode run -s` to submit a self-generated prompt to the active session. The call waits for a response; the calling agent then decides whether to continue.
 
-These instructions target `main` as an installation source.
-
 ## Installation
 
 Choose user-account or project-local installation to avoid duplicate entries.
