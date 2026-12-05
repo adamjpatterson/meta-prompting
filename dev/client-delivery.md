@@ -131,7 +131,9 @@ Delivery is slower than a direct queue: scheduling has one-minute granularity, a
 
 `CronCreate` accepts only `cron`, `prompt`, `recurring`, and an ineffective `durable`; the client adds `isMeta`, `promptSource`, `turnOrigin`, and related fields when the job fires, and the assistant cannot suppress them. Recheck the stored role and content after client updates, and reconsider the mechanism if a supported tool for same-session user-role delivery appears.
 
-Open questions before effect testing: capture of the raw API request (would require a logging proxy around a separate interactive session and handling of credentials, so only with user approval); which runs first when the user types while a scheduled prompt is due; and an actual user stop while a prompt is pending.
+The documentation also states that the scheduler checks for due jobs every second and enqueues them at low priority, so input the user types while a prompt is due is expected to run first; this queue ordering is separate from the message role and has not been observed directly. A job deleted after it has been enqueued may still arrive, which is why the skill stops and reports rather than rescheduling after an unexpected run time.
+
+Open questions before effect testing: capture of the raw API request (would require a logging proxy around a separate interactive session and handling of credentials, so only with user approval); observed ordering when the user types while a scheduled prompt is due; and an actual user stop while a prompt is pending.
 
 ### Visibility
 
@@ -143,7 +145,7 @@ The host must provide the `CronCreate`, `CronList`, and `CronDelete` tools in an
 
 ### Execution permissions
 
-`CronCreate` is a built-in tool, so the host's permission mode governs whether the call needs approval. Scheduling can be disabled host-wide with the `CLAUDE_CODE_DISABLE_CRON` environment variable; in that case the skill reports the blocker rather than using another delivery path. Scheduled jobs are held in the session's memory, fire only while Claude Code is running and idle, and do not survive an exit.
+`CronCreate` is a built-in tool, so the host's permission mode governs whether the call needs approval. Scheduling can be disabled host-wide with the `CLAUDE_CODE_DISABLE_CRON` environment variable; in that case the skill reports the blocker rather than using another delivery path. Scheduled jobs fire only while Claude Code is running and idle. The official [scheduled tasks documentation](https://code.claude.com/docs/en/scheduled-tasks) says `--resume` and `--continue` restore unexpired jobs except one-shot jobs whose time has passed; the tool description in the December 4, 2026 test session (VS Code extension 2.1.334) instead described jobs as session-only and lost on exit. Either way, a next-minute prompt is normally expired by the time a session is resumed.
 
 ## State and stopping
 

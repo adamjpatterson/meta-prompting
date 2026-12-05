@@ -57,7 +57,7 @@ For the priority hypothesis, both transcript entries stored `message.role` as `u
 
 ## Limits
 
-Multi-prompt continuation was tested once, with two prompts; longer inquiries are untested. Counts and stopping conditions are maintained in conversation context, not independently enforced. Scheduled jobs fire only while the session is idle and have one-minute granularity, so delivery is slower than the Codex queue, though a job due mid-turn fires as soon as the turn ends. Whether pending jobs survive a session resume was not checked; the tool describes jobs as in-memory and lost when Claude Code exits. Scheduled prompts are hidden from the chat in the VS Code extension; rendering in the terminal interface has not been checked.
+Multi-prompt continuation was tested once, with two prompts; longer inquiries are untested. Counts and stopping conditions are maintained in conversation context, not independently enforced. Scheduled jobs fire only while the session is idle and have one-minute granularity, so delivery is slower than the Codex queue, though a job due mid-turn fires as soon as the turn ends. Whether pending jobs survive a session resume was not checked. The tool description in the December 4 session called jobs session-only and lost on exit, while the official documentation describes restoration on `--resume` or `--continue` except for one-shot jobs whose time has passed; the difference may reflect version or environment and was identified in a Codex review. Scheduled prompts are hidden from the chat in the VS Code extension; rendering in the terminal interface has not been checked.
 
 ## User-reported general use — December 4, 2026
 

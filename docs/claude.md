@@ -81,4 +81,4 @@ Ask the assistant to identify the blocker. Check the host's permissions and whet
 
 ### Prompt does not arrive
 
-In the VS Code extension, look for the assistant's arrival note rather than a separate prompt message. Delivery waits while the assistant is working or waiting on another tool. Scheduled prompts belong to the running session and are lost when Claude Code exits. If the session was closed or resumed, ask the assistant to check pending jobs before trying again.
+In the VS Code extension, look for the assistant's arrival note rather than a separate prompt message. Delivery waits while the assistant is working or waiting on another tool. Scheduled prompts belong to the running session and stop firing when Claude Code exits; a pending prompt whose time has passed is not restored on resume. If the session was closed or resumed, ask the assistant to check pending jobs before trying again.
