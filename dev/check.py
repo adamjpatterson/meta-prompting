@@ -46,7 +46,7 @@ def check_graph_catalog(graph_type, uri_type):
         return uri_type(namespace + name)
 
     errors, graphs = [], {}
-    paths = [ROOT / "KNOWLEDGE.ttl", *sorted((ROOT / "knowledge").glob("*.ttl"))]
+    paths = [ROOT / "KNOWLEDGE.ttl", *sorted((ROOT / ".knowledge").glob("*.ttl"))]
     for path in paths:
         try:
             graphs[path.resolve()] = graph_type().parse(path, format="turtle")
@@ -69,8 +69,8 @@ def check_graph_catalog(graph_type, uri_type):
             errors.append(f"{entry}: expected a local module file IRI")
             continue
         path = Path(url2pathname(url.path)).resolve()
-        if path.parent != (ROOT / "knowledge").resolve() or path.suffix != ".ttl":
-            errors.append(f"{entry}: module target must be a Turtle file in knowledge/")
+        if path.parent != (ROOT / ".knowledge").resolve() or path.suffix != ".ttl":
+            errors.append(f"{entry}: module target must be a Turtle file in .knowledge/")
             continue
         if path in module_paths.values():
             errors.append(f"{entry}: module file is listed more than once: {path.name}")
@@ -81,14 +81,15 @@ def check_graph_catalog(graph_type, uri_type):
     for path in paths[1:]:
         if path.resolve() not in listed:
             errors.append(f"Uncataloged module: {path.relative_to(ROOT)}")
-    for relationship in ("dependsOn", "complements"):
+    for relationship in ("dependsOn", "relatesTo"):
         for subject, target in catalog.subject_objects(term(relationship)):
             if subject not in entries or target not in entries:
                 errors.append(f"Unknown module in {relationship}: {subject} -> {target}")
     for entry, path in module_paths.items():
         if path not in graphs:
             continue
-        pending, loaded, definitions = [entry], set(), set()
+        pending, loaded = [entry], set()
+        definitions = {subject for subject in catalog.subjects() if subject not in entries}
         while pending:
             dependency = pending.pop()
             if dependency in loaded:
@@ -134,7 +135,7 @@ def check_links(markdown, graph_type, uri_type):
                     if error:
                         errors.append(error)
 
-    for source in [ROOT / "KNOWLEDGE.ttl", *sorted((ROOT / "knowledge").glob("*.ttl"))]:
+    for source in [ROOT / "KNOWLEDGE.ttl", *sorted((ROOT / ".knowledge").glob("*.ttl"))]:
         try:
             graph = graph_type().parse(source, format="turtle")
         except Exception as exc:
@@ -169,7 +170,7 @@ def main():
     commands = [[str(validator), "validate", str(package.relative_to(ROOT))]
                 for package in [*PACKAGES, VENDORED]]
     commands += [[sys.executable, str(VENDORED / "scripts/validate_graph.py"), str(graph.relative_to(ROOT))]
-                 for graph in [ROOT / "KNOWLEDGE.ttl", *sorted((ROOT / "knowledge").glob("*.ttl"))]]
+                 for graph in [ROOT / "KNOWLEDGE.ttl", *sorted((ROOT / ".knowledge").glob("*.ttl"))]]
     # Check staged and unstaged whitespace separately so neither hides the other.
     commands += [["git", "diff", "--check"], ["git", "diff", "--cached", "--check"]]
     passed = True

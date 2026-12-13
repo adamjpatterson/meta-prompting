@@ -1,60 +1,24 @@
 # Resource: .
-# Scope: Inquiry concepts, client packages and guides, validation evidence, and development conventions; include additions and removals in these areas, with vendored graph tooling represented only as a development dependency; exclude Git-ignored untracked sources unless explicitly requested.
-
-@prefix mp: <urn:meta-prompting:> .
+# Scope: Source-grounded concepts, delivery mechanisms, validation evidence, and maintenance practices for this repository; exclude ignored transient files and implementation inventories unless they carry repository meaning.
+@prefix eo: <urn:meta-prompting:> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
-mp:Catalog a rdfs:Class ;
-    rdfs:comment "Entry point for selectively loading graph modules." ;
-    rdfs:isDefinedBy mp:catalog .
-
-mp:Module a rdfs:Class ;
-    rdfs:comment "A connected graph about one repository topic." ;
-    rdfs:isDefinedBy mp:catalog .
-
-mp:complements a rdf:Property ;
-    rdfs:comment "Offers related context without a loading dependency." ;
-    rdfs:isDefinedBy mp:catalog .
-
-mp:dependsOn a rdf:Property ;
-    rdfs:comment "Identifies a module supplying required definitions." ;
-    rdfs:isDefinedBy mp:catalog .
-
-mp:file a rdf:Property ;
-    rdfs:comment "Links to a module relative to this catalog." ;
-    rdfs:isDefinedBy mp:catalog .
-
-mp:module a rdf:Property ;
-    rdfs:comment "Includes a separately loaded module." ;
-    rdfs:isDefinedBy mp:catalog .
-
-mp:maintenance-module a mp:Module ;
-    rdfs:comment "Development environment, validation, graph upkeep, and releases." ;
-    mp:dependsOn mp:inquiry-module, mp:delivery-module ;
-    mp:complements mp:evidence-module ;
-    mp:file <knowledge/maintenance.ttl> .
-
-mp:delivery-module a mp:Module ;
-    rdfs:comment "Client delivery mechanisms, recovery, visibility, and installation." ;
-    mp:complements mp:evidence-module ;
-    mp:dependsOn mp:inquiry-module ;
-    mp:file <knowledge/delivery.ttl> .
-
-mp:evidence-module a mp:Module ;
-    rdfs:comment "Client validation records, provenance, and testing limits." ;
-    mp:dependsOn mp:delivery-module,
-        mp:inquiry-module ;
-    mp:file <knowledge/evidence.ttl> .
-
-mp:inquiry-module a mp:Module ;
-    rdfs:comment "Shared vocabulary, inquiry controls, and research hypotheses." ;
-    mp:file <knowledge/inquiry.ttl> .
-
-mp:catalog a mp:Catalog ;
-    rdfs:label "Meta-prompting repository knowledge catalog" ;
-    rdfs:comment "Source map for inquiry concepts, client delivery, evidence, and maintenance." ;
-    mp:module mp:delivery-module,
-        mp:evidence-module,
-        mp:inquiry-module,
-        mp:maintenance-module .
+eo:Graph a rdfs:Class ; rdfs:comment "A connected source-grounded graph or graph component." .
+eo:Concept a rdfs:Class ; rdfs:comment "A meaningful idea, mechanism, hypothesis, or distinction." .
+eo:Practice a rdfs:Class ; rdfs:comment "A prescribed workflow, control, or convention." .
+eo:Evidence a rdfs:Class ; rdfs:comment "A source-qualified observation or limitation." .
+eo:Package a rdfs:Class ; rdfs:comment "An independently installable client skill package." .
+eo:Dependency a rdfs:Class ; rdfs:comment "A development dependency supporting maintenance." .
+eo:contains a rdf:Property ; rdfs:comment "Includes the referenced graph component or resource." ; rdfs:isDefinedBy eo:catalog .
+eo:module a rdf:Property ; rdfs:comment "Lists a graph module in the catalog." ; rdfs:isDefinedBy eo:catalog .
+eo:dependsOn a rdf:Property ; rdfs:comment "Requires the referenced component for interpretation or use." ; rdfs:isDefinedBy eo:catalog .
+eo:relatesTo a rdf:Property ; rdfs:comment "Connects meaningful related resources without asserting dependency." ; rdfs:isDefinedBy eo:catalog .
+eo:source a rdf:Property ; rdfs:comment "Links to a supporting repository file or URL." ; rdfs:isDefinedBy eo:catalog .
+eo:file a rdf:Property ; rdfs:comment "Identifies a component file relative to this catalog." ; rdfs:isDefinedBy eo:catalog .
+eo:implements a rdf:Property ; rdfs:comment "Identifies the shared inquiry implemented by a client package." ; rdfs:isDefinedBy eo:catalog .
+eo:supports a rdf:Property ; rdfs:comment "Links evidence to the package or claim it records." ; rdfs:isDefinedBy eo:catalog .
+eo:catalog a eo:Graph ; rdfs:label "Meta-prompting repository knowledge catalog" ; eo:module eo:inquiry-module, eo:delivery-module, eo:evidence-module, eo:maintenance-module ; eo:contains eo:inquiry-module, eo:delivery-module, eo:evidence-module, eo:maintenance-module ; eo:source <README.md>, <AGENTS.md> .
+eo:inquiry-module a eo:Graph ; rdfs:label "Inquiry and reasoning" ; rdfs:comment "Purpose, controls, and hypotheses behind self-generated prompts." ; eo:file <.knowledge/inquiry.ttl> .
+eo:delivery-module a eo:Graph ; rdfs:label "Client delivery" ; rdfs:comment "How each client submits and continues a bounded inquiry." ; eo:file <.knowledge/delivery.ttl> ; eo:dependsOn eo:inquiry-module .
+eo:evidence-module a eo:Graph ; rdfs:label "Evidence and limits" ; rdfs:comment "Client observations, provenance, and validation boundaries." ; eo:file <.knowledge/evidence.ttl> ; eo:dependsOn eo:inquiry-module, eo:delivery-module .
+eo:maintenance-module a eo:Graph ; rdfs:label "Maintenance and release" ; rdfs:comment "Development, graph upkeep, validation, and release conventions." ; eo:file <.knowledge/maintenance.ttl> ; eo:dependsOn eo:inquiry-module, eo:delivery-module ; eo:relatesTo eo:evidence-module .

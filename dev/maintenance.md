@@ -35,7 +35,7 @@ Project-local `.agents/skills/meta-prompting-codex` and `.claude/skills/meta-pro
 
 ## Repository graph maintenance
 
-The project-local `.agents/skills/semantic-knowledge-graph-codex/` is a vendored development dependency for creating, revising, validating, and visualizing the repository graph. [`KNOWLEDGE.ttl`](../KNOWLEDGE.ttl) is the catalog; the connected modules live in [`knowledge/`](../knowledge/). Read the catalog first, then select relevant modules and load their declared dependencies before following source links. Shared concepts use the `urn:meta-prompting:` namespace. Other agents can read the vendored skill's `SKILL.md` directly. It is not included in the installable meta-prompting packages and does not share their version.
+The project-local `.agents/skills/semantic-knowledge-graph-codex/` is a vendored development dependency for creating, revising, validating, and visualizing the repository graph. [`KNOWLEDGE.ttl`](../KNOWLEDGE.ttl) is the catalog; the connected modules live in [`.knowledge/`](../.knowledge/). Read the catalog first, then select relevant modules and load their declared dependencies before following source links. Shared concepts use the `urn:meta-prompting:` namespace. Other agents can read the vendored skill's `SKILL.md` directly. It is not included in the installable meta-prompting packages and does not share their version.
 
 Upstream: `adamjpatterson/semantic-knowledge-graph`, package `skills/semantic-knowledge-graph-codex`. Preserve its MIT license and keep the vendored implementation unmodified; propose fixes upstream rather than creating a local fork.
 
@@ -44,7 +44,7 @@ For an update, obtain the complete package from upstream in a temporary location
 After changing the repository graph, validate the catalog and every module separately, then check that catalog file links and module source links resolve relative to their containing files:
 
 ```bash
-for graph_path in KNOWLEDGE.ttl knowledge/*.ttl; do
+for graph_path in KNOWLEDGE.ttl .knowledge/*.ttl; do
   dev/.venv/bin/python .agents/skills/semantic-knowledge-graph-codex/scripts/validate_graph.py "$graph_path" || exit
 done
 ```
@@ -63,7 +63,7 @@ After setting up or refreshing `dev/.venv`, run all static checks with one comma
 dev/.venv/bin/python dev/check.py
 ```
 
-The [check script](check.py) validates all four skill packages, graph structure and local targets, catalog coverage and module definition dependencies, Markdown links, package link containment, the three meta-prompting package licenses, and staged and unstaged whitespace. Catalog entries must identify unique Turtle files in `knowledge/`, cover every module, and supply definitions through their declared dependencies. Both required and optional module relationships must reference catalog entries; optional relationships do not supply definitions. It exits nonzero if a check fails. Markdown links and images are parsed, including reference links; remote URLs are skipped, and heading fragments are not validated. Package `file:` URLs and absolute filesystem paths are rejected because installed copies must be portable; repository documentation's local file URLs and absolute paths are checked for existence. Package licenses must match the repository license. Checks read the current working tree, including new Markdown files; they do not certify a separate committed revision. No hooks or background services are required. These checks do not exercise live client behavior.
+The [check script](check.py) validates all four skill packages, graph structure and local targets, catalog coverage and module definition dependencies, Markdown links, package link containment, the three meta-prompting package licenses, and staged and unstaged whitespace. Catalog entries must identify unique Turtle files in `.knowledge/`, cover every module, and supply definitions through their declared dependencies. Both required and optional module relationships must reference catalog entries; optional relationships do not supply definitions. It exits nonzero if a check fails. Markdown links and images are parsed, including reference links; remote URLs are skipped, and heading fragments are not validated. Package `file:` URLs and absolute filesystem paths are rejected because installed copies must be portable; repository documentation's local file URLs and absolute paths are checked for existence. Package licenses must match the repository license. Checks read the current working tree, including new Markdown files; they do not certify a separate committed revision. No hooks or background services are required. These checks do not exercise live client behavior.
 
 Run validation regression tests after changing the check script:
 

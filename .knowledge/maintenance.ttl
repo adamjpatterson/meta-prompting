@@ -1,0 +1,8 @@
+@prefix eo: <urn:meta-prompting:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+eo:maintenance a eo:Practice ; rdfs:label "Agent-managed maintenance" ; rdfs:comment "Repository upkeep preserving package contracts, graph provenance, validation, and attribution." ; eo:dependsOn eo:isolated-environment, eo:local-validation, eo:graph-upkeep ; eo:source <../AGENTS.md>, <../dev/maintenance.md> .
+eo:isolated-environment a eo:Practice ; rdfs:label "Isolated development environment" ; rdfs:comment "Development dependencies belong in the ignored dev/.venv." ; eo:source <../dev/maintenance.md>, <../dev/requirements.txt> .
+eo:local-validation a eo:Practice ; rdfs:label "Repository validation" ; rdfs:comment "Checks package metadata, graph structure, local links, licenses, and whitespace; it does not exercise live clients." ; eo:dependsOn eo:validator ; eo:source <../dev/check.py>, <../dev/maintenance.md> .
+eo:validator a eo:Dependency ; rdfs:label "Pinned validation dependencies" ; rdfs:comment "Reference skill validator, Markdown parser, and RDF library used by local checks." ; eo:source <../dev/requirements.txt>, <../dev/check.py> .
+eo:graph-upkeep a eo:Practice ; rdfs:label "Catalog-guided graph upkeep" ; rdfs:comment "Read the catalog first, then relevant modules and their declared dependencies; keep source links current." ; eo:source <../AGENTS.md>, <../dev/maintenance.md>, <../.agents/skills/emergent-ontology-codex/SKILL.md> .
+eo:package-contract a eo:Practice ; rdfs:label "Self-contained package contract" ; rdfs:comment "Each client package remains independently installable with its required references and license." ; eo:source <../dev/maintenance.md>, <../docs/codex.md>, <../docs/opencode.md>, <../docs/claude.md> .

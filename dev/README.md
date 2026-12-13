@@ -12,4 +12,4 @@ If entering here directly, read the repository’s `AGENTS.md` first. No particu
 - [Priority experiment plan](experiment-plan.md): draft design for testing user-role prompt priority; deferred, not yet approved.
 - [Validation records](validation/): existing observations for each client, preserved separately from installable packages.
 
-The [repository graph catalog](../KNOWLEDGE.ttl) indexes the inquiry, delivery, evidence, and maintenance modules in [knowledge/](../knowledge/). Load the relevant modules and their declared dependencies before consulting their source links.
+The [repository graph catalog](../KNOWLEDGE.ttl) indexes the inquiry, delivery, evidence, and maintenance modules in [.knowledge/](../.knowledge/). Load the relevant modules and their declared dependencies before consulting their source links.

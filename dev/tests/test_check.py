@@ -24,7 +24,7 @@ class RepositoryChecks(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copy(REPOSITORY / "KNOWLEDGE.ttl", self.root)
-        shutil.copytree(REPOSITORY / "knowledge", self.root / "knowledge")
+        shutil.copytree(REPOSITORY / ".knowledge", self.root / ".knowledge")
         shutil.copy(REPOSITORY / "LICENSE", self.root)
         self.packages = [self.root / "skills" / p.name for p in check.PACKAGES]
         for package in self.packages:
@@ -48,57 +48,59 @@ class RepositoryChecks(unittest.TestCase):
 
     def test_catalog_cannot_target_an_existing_markdown_file(self):
         (self.root / "README.md").write_text("existing", encoding="utf-8")
-        self.edit("KNOWLEDGE.ttl", "<knowledge/maintenance.ttl>", "<README.md>")
+        self.edit("KNOWLEDGE.ttl", "<.knowledge/maintenance.ttl>", "<README.md>")
         self.assertTrue(any("module target" in error for error in self.catalog_errors()))
 
     def test_missing_definition_dependency_fails(self):
-        self.edit("KNOWLEDGE.ttl", "mp:inquiry-module, mp:delivery-module ;", "mp:inquiry-module ;")
+        self.edit("KNOWLEDGE.ttl", "eo:file <.knowledge/delivery.ttl> ; eo:dependsOn eo:inquiry-module .",
+                  "eo:file <.knowledge/delivery.ttl> .")
         self.assertTrue(any("no definition" in error for error in self.catalog_errors()))
 
     def test_transitive_definition_dependency_passes(self):
-        self.edit("KNOWLEDGE.ttl", "mp:inquiry-module, mp:delivery-module ;", "mp:evidence-module ;")
+        self.edit("KNOWLEDGE.ttl", "eo:inquiry-module, eo:delivery-module ;", "eo:evidence-module ;")
         self.assertEqual(self.catalog_errors(), [])
 
     def test_missing_module_file_fails(self):
-        (self.root / "knowledge/delivery.ttl").unlink()
+        (self.root / ".knowledge/delivery.ttl").unlink()
         self.assertTrue(any("missing or invalid" in error for error in self.catalog_errors()))
 
     def test_uncataloged_module_fails(self):
-        shutil.copy(self.root / "knowledge/delivery.ttl", self.root / "knowledge/extra.ttl")
+        shutil.copy(self.root / ".knowledge/delivery.ttl", self.root / ".knowledge/extra.ttl")
         self.assertTrue(any("Uncataloged" in error for error in self.catalog_errors()))
 
     def test_unknown_dependency_fails(self):
-        self.edit("KNOWLEDGE.ttl", "mp:inquiry-module, mp:delivery-module ;", "mp:nonexistent-module ;")
+        self.edit("KNOWLEDGE.ttl", "eo:inquiry-module, eo:delivery-module ;", "eo:nonexistent-module ;")
         self.assertTrue(any("Unknown module" in error for error in self.catalog_errors()))
 
     def test_unknown_optional_module_endpoints_fail(self):
         catalog = self.root / "KNOWLEDGE.ttl"
         original = catalog.read_text(encoding="utf-8")
-        for triple in ("mp:maintenance-module mp:complements mp:missing-module .",
-                       "mp:missing-module mp:complements mp:evidence-module ."):
+        for triple in ("eo:maintenance-module eo:relatesTo eo:missing-module .",
+                       "eo:missing-module eo:relatesTo eo:evidence-module ."):
             with self.subTest(triple=triple):
                 catalog.write_text(original + "\n" + triple, encoding="utf-8")
-                self.assertTrue(any("Unknown module in complements" in error for error in self.catalog_errors()))
+                self.assertTrue(any("Unknown module in relatesTo" in error for error in self.catalog_errors()))
 
     def test_valid_optional_relationship_does_not_supply_definitions(self):
-        self.edit("KNOWLEDGE.ttl", "mp:inquiry-module, mp:delivery-module ;", "mp:inquiry-module ;")
+        self.edit("KNOWLEDGE.ttl", "eo:file <.knowledge/delivery.ttl> ; eo:dependsOn eo:inquiry-module .",
+                  "eo:file <.knowledge/delivery.ttl> .")
         with (self.root / "KNOWLEDGE.ttl").open("a", encoding="utf-8") as stream:
-            stream.write("\nmp:maintenance-module mp:complements mp:delivery-module .\n")
+            stream.write("\neo:maintenance-module eo:relatesTo eo:delivery-module .\n")
         errors = self.catalog_errors()
         self.assertTrue(any("no definition" in error for error in errors))
         self.assertFalse(any("Unknown module" in error for error in errors))
 
     def test_invalid_module_turtle_fails(self):
-        (self.root / "knowledge/delivery.ttl").write_text("not turtle", encoding="utf-8")
+        (self.root / ".knowledge/delivery.ttl").write_text("not turtle", encoding="utf-8")
         self.assertTrue(self.catalog_errors())
 
     def test_multiple_files_for_one_module_fail(self):
-        self.edit("KNOWLEDGE.ttl", "mp:file <knowledge/maintenance.ttl>",
-                  "mp:file <knowledge/maintenance.ttl>, <knowledge/delivery.ttl>")
+        self.edit("KNOWLEDGE.ttl", "eo:file <.knowledge/maintenance.ttl>",
+                  "eo:file <.knowledge/maintenance.ttl>, <.knowledge/delivery.ttl>")
         self.assertTrue(any("exactly one" in error for error in self.catalog_errors()))
 
     def test_duplicate_module_target_fails(self):
-        self.edit("KNOWLEDGE.ttl", "<knowledge/maintenance.ttl>", "<knowledge/delivery.ttl>")
+        self.edit("KNOWLEDGE.ttl", "<.knowledge/maintenance.ttl>", "<.knowledge/delivery.ttl>")
         self.assertTrue(any("more than once" in error for error in self.catalog_errors()))
 
     def test_missing_or_changed_license_fails(self):
@@ -151,6 +153,12 @@ class RepositoryChecks(unittest.TestCase):
 
 class CommandChecks(unittest.TestCase):
     def test_command_exit_status_tracks_catalog_and_license_failures(self):
+        validator = Path(sys.executable).parent / "skills-ref"
+        if not validator.is_file():
+            self.skipTest("skills-ref is unavailable")
+        interpreter = validator.read_text(encoding="utf-8").splitlines()[0][2:]
+        if interpreter and not Path(interpreter).exists():
+            self.skipTest("skills-ref interpreter is unavailable")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             names = subprocess.check_output(
@@ -161,8 +169,13 @@ class CommandChecks(unittest.TestCase):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if source.is_symlink():
                     target.symlink_to(source.readlink())
+                elif not source.exists():
+                    continue
                 else:
                     shutil.copy(source, target)
+            validator = root / "dev/.venv/bin/skills-ref"
+            validator.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(REPOSITORY / "dev/.venv/bin/skills-ref", validator)
             subprocess.run(["git", "init", "-q", str(root)], check=True)
             for failure in (None, "catalog", "license"):
                 with self.subTest(failure=failure):
@@ -171,7 +184,7 @@ class CommandChecks(unittest.TestCase):
                     original = path.read_bytes()
                     try:
                         if failure == "catalog":
-                            path.write_bytes(original.replace(b"<knowledge/maintenance.ttl>", b"<README.md>"))
+                            path.write_bytes(original.replace(b"<.knowledge/maintenance.ttl>", b"<README.md>"))
                         elif failure == "license":
                             path.unlink()
                         result = subprocess.run([sys.executable, "dev/check.py"], cwd=root,

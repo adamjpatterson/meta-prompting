@@ -1,0 +1,7 @@
+@prefix eo: <urn:meta-prompting:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+eo:codex-evidence a eo:Evidence ; rdfs:label "Codex validation record" ; rdfs:comment "Recorded delivery, adaptation, bounded stopping, and user-reported installation observations." ; eo:supports eo:codex ; eo:source <../dev/validation/codex.md> .
+eo:claude-evidence a eo:Evidence ; rdfs:label "Claude Code validation record" ; rdfs:comment "Recorded delivery, adaptation, stopping, and scheduling observations, with remaining tests identified." ; eo:supports eo:claude ; eo:source <../dev/validation/claude.md> .
+eo:opencode-evidence a eo:Evidence ; rdfs:label "OpenCode validation record" ; rdfs:comment "A reported one-prompt check predating the package split; not independently reproduced by the Codex maintainer." ; eo:supports eo:opencode ; eo:source <../dev/validation/opencode.md> .
+eo:validation-limits a eo:Evidence ; rdfs:label "Validation limits" ; rdfs:comment "Static checks and bounded observations do not establish live behavior or prove the priority hypothesis." ; eo:source <../README.md>, <../dev/maintenance.md> .

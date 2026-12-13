@@ -1,0 +1,7 @@
+@prefix eo: <urn:meta-prompting:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+eo:codex a eo:Package ; rdfs:label "Codex" ; rdfs:comment "Queues a prompt to the active conversation and continues after asynchronous arrival." ; eo:implements eo:inquiry ; eo:dependsOn eo:bounded-state, eo:uncertain-delivery ; eo:source <../docs/codex.md>, <../skills/meta-prompting-codex/SKILL.md> .
+eo:opencode a eo:Package ; rdfs:label "OpenCode" ; rdfs:comment "Submits a prompt synchronously to the verified active session; the caller owns continuation." ; eo:implements eo:inquiry ; eo:dependsOn eo:bounded-state, eo:uncertain-delivery ; eo:source <../docs/opencode.md>, <../skills/meta-prompting-opencode/SKILL.md> .
+eo:claude a eo:Package ; rdfs:label "Claude Code" ; rdfs:comment "Schedules a one-shot prompt in the active session and continues after asynchronous arrival." ; eo:implements eo:inquiry ; eo:dependsOn eo:bounded-state, eo:uncertain-delivery ; eo:source <../docs/claude.md>, <../skills/meta-prompting-claude/SKILL.md> .
+eo:uncertain-delivery a eo:Practice ; rdfs:label "Uncertain submission recovery" ; rdfs:comment "Inspect delivery evidence before retrying so accepted but delayed prompts are not duplicated." ; eo:relatesTo eo:codex, eo:opencode, eo:claude ; eo:source <../skills/meta-prompting-codex/references/queue-recovery.md>, <../skills/meta-prompting-opencode/references/run-recovery.md>, <../skills/meta-prompting-claude/references/schedule-recovery.md> .
