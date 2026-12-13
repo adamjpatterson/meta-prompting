@@ -48,12 +48,12 @@ The request has four parts:
 
 | Part              | Example                                     | Purpose                                                                    |
 | ----------------- | ------------------------------------------- | -------------------------------------------------------------------------- |
-| Skill instruction | `Use $meta-prompting-codex`                       | Selects the skill                                                          |
+| Skill instruction | `Use $meta-prompting-codex`                 | Selects the skill                                                          |
 | Problem statement | `develop an approach to [your problem]`     | Gives the inquiry a goal; replace the placeholder with your actual problem |
 | Prompt allowance  | `Allow up to four prompts`                  | Sets the maximum number of self-generated prompts, including the first     |
 | Stop condition    | `stop when there is a concrete next action` | Describes when the inquiry has accomplished enough                         |
 
-The allowance is a ceiling, not a target. The assistant can stop earlier when the condition is met. You can omit both: the assistant chooses an allowance and judges when the inquiry has clarified enough. Each queued prompt starts a subsequent conversation turn; the allowance counts those prompts, not tool calls.
+The allowance is a ceiling; the assistant can stop earlier when the condition is met. You can omit both the allowance and the stop condition: the skill instructs the assistant to choose an allowance and to judge when the inquiry has clarified enough. Each queued prompt starts a subsequent conversation turn.
 
 ### A first task
 
@@ -73,7 +73,7 @@ Codex needs shell access and a working `codex queue` command for the current con
 
 ### Skill is missing from the selector
 
-Restart Codex if the skill does not appear in `/skills`. Ask which installed copy it is loading and avoid duplicate personal and project copies.
+Restart Codex if the skill does not appear in `/skills`.
 
 ### Prompt cannot be sent
 

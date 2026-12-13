@@ -51,7 +51,7 @@ The request has four parts:
 | Prompt allowance  | `Allow up to four prompts`                  | Sets the maximum number of self-generated prompts, including the first     |
 | Stop condition    | `stop when there is a concrete next action` | Describes when the inquiry has accomplished enough                         |
 
-The allowance is a ceiling, not a target. The assistant can stop earlier when the condition is met. You can omit both: the assistant chooses an allowance and judges when the inquiry has clarified enough. Each scheduled prompt starts a subsequent conversation turn; the allowance counts those prompts, not tool calls.
+The allowance is a ceiling; the assistant can stop earlier when the condition is met. You can omit both the allowance and the stop condition: the skill instructs the assistant to choose an allowance and to judge when the inquiry has clarified enough. Each scheduled prompt starts a subsequent conversation turn.
 
 ### A first task
 
@@ -73,7 +73,7 @@ Use an interactive Claude Code session with scheduling enabled and `CronCreate`,
 
 ### Skill is missing from the selector
 
-Run `/reload-skills`. If it still does not appear, reload the VS Code window or restart the session. Ask which installed copy it is loading and avoid duplicate personal and project copies.
+Run `/reload-skills`. If it still does not appear, reload the VS Code window or restart the session.
 
 ### Scheduling is rejected
 
