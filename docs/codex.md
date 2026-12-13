@@ -53,7 +53,7 @@ The request has four parts:
 | Prompt allowance  | `Allow up to four prompts`                  | Sets the maximum number of self-generated prompts, including the first     |
 | Stop condition    | `stop when there is a concrete next action` | Describes when the inquiry has accomplished enough                         |
 
-The allowance is a ceiling; the assistant can stop earlier when the condition is met. You can omit both the allowance and the stop condition: the skill instructs the assistant to choose an allowance and to judge when the inquiry has clarified enough. Each queued prompt starts a subsequent conversation turn.
+The allowance is a ceiling; the assistant can stop earlier when the condition is met. You can omit both the allowance and the stop condition. The skill instructs the assistant to choose an allowance and to judge when the inquiry has clarified enough. Each queued prompt starts a subsequent conversation turn.
 
 ### A first task
 
