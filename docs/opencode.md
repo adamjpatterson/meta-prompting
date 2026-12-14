@@ -51,7 +51,7 @@ The request has four parts:
 | Prompt allowance | `Allow up to four prompts` | Sets the maximum number of self-generated prompts, including the first |
 | Stop condition | `stop when there is a concrete next action` | Describes when the inquiry has accomplished enough |
 
-The allowance is a ceiling; the assistant can stop earlier when the condition is met. You can omit both the allowance and the stop condition: the skill instructs the assistant to choose an allowance and to judge when the inquiry has clarified enough. Submitted prompts, including uncertain submissions, count toward the allowance. Session inspection and confirmed failures before submission do not count.
+The allowance is a ceiling; the skill instructs the assistant to stop earlier if the condition is met. You can omit both the allowance and the stop condition. If the allowance is omitted, the skill chooses one; if the stop condition is omitted, it judges when the inquiry has clarified enough. Submitted prompts, including uncertain submissions, count toward the allowance. Session inspection and confirmed failures before submission do not count.
 
 ### A first task
 

@@ -10,7 +10,7 @@ This skill lets the agent submit self-generated prompts under the user role rath
 
 The hypothesis is that the difference in instruction priority may allow the agent to correct unproductive trajectories. However, self-generated prompts may also reinforce a mistaken framing.
 
-[^1]: The presumed increase in instructional priority has not been independently verified and depends on how the host presents queued messages to the model. Whether the host also displays the self-generated prompt to the user varies by client; each guide describes what you will see.
+[^1]: The presumed increase in instructional priority depends on the host’s internal message handling, which is outside the control of the skill.
 
 ## Choose your agent
 
