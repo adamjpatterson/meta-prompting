@@ -36,7 +36,9 @@ Update my installed meta-prompting-claude skill from https://github.com/adamjpat
 
 ## Usage
 
-The skill instructs the assistant to initiate an inquiry when work repeats without progress, relies on an untested premise, accumulates complexity, or drifts from the goal. It can reconsider the approach while preserving your objective. You can also request it directly:
+The skill instructs the assistant to use it autonomously when work repeats without progress, relies on an untested premise, accumulates complexity, or drifts from the goal. It can reconsider the approach while preserving your objective.
+
+You can also request it directly:
 
 > Use /meta-prompting-claude to develop an approach to [your problem]. Allow up to four prompts and stop when there is a concrete next action.
 
@@ -74,6 +76,8 @@ Use an interactive Claude Code session with scheduling enabled and `CronCreate`,
 ### Skill is missing from the selector
 
 Run `/reload-skills`. If it still does not appear, reload the VS Code window or restart the session.
+
+Avoid duplicate personal and project-local copies.
 
 ### Scheduling is rejected
 

@@ -36,7 +36,9 @@ Update my installed meta-prompting-opencode skill from https://github.com/adamjp
 
 ## Usage
 
-The skill instructs the assistant to initiate an inquiry when work repeats without progress, relies on an untested premise, accumulates complexity, or drifts from the goal. It can reconsider the approach while preserving your objective. You can also request it directly:
+The skill instructs the assistant to use it autonomously when work repeats without progress, relies on an untested premise, accumulates complexity, or drifts from the goal. It can reconsider the approach while preserving your objective.
+
+You can also request it directly:
 
 > Use the meta-prompting-opencode skill to develop an approach to [your problem]. Allow up to four prompts and stop when there is a concrete next action.
 
@@ -44,12 +46,12 @@ The skill instructs the assistant to initiate an inquiry when work repeats witho
 
 The request has four parts:
 
-| Part | Example | Purpose |
-| --- | --- | --- |
-| Skill instruction | `Use the meta-prompting-opencode skill` | Selects the skill |
-| Problem statement | `develop an approach to [your problem]` | Gives the inquiry a goal; replace the placeholder with your actual problem |
-| Prompt allowance | `Allow up to four prompts` | Sets the maximum number of self-generated prompts, including the first |
-| Stop condition | `stop when there is a concrete next action` | Describes when the inquiry has accomplished enough |
+| Part              | Example                                      | Purpose                                                                    |
+| ----------------- | -------------------------------------------- | -------------------------------------------------------------------------- |
+| Skill instruction | `Use the meta-prompting-opencode skill`      | Selects the skill                                                          |
+| Problem statement | `develop an approach to [your problem]`      | Gives the inquiry a goal; replace the placeholder with your actual problem |
+| Prompt allowance  | `Allow up to four prompts`                   | Sets the maximum number of self-generated prompts, including the first     |
+| Stop condition    | `stop when there is a concrete next action`  | Describes when the inquiry has accomplished enough                         |
 
 The allowance is a ceiling; the skill instructs the assistant to stop earlier if the condition is met. You can omit both the allowance and the stop condition. If the allowance is omitted, the skill chooses one; if the stop condition is omitted, it judges when the inquiry has clarified enough. Submitted prompts, including uncertain submissions, count toward the allowance. Session inspection and confirmed failures before submission do not count.
 
@@ -74,6 +76,8 @@ Session export differs by version: v1 uses `opencode export`, while v2 uses `ope
 ### Skill is not found
 
 Ask OpenCode to confirm the installed path and whether its permission settings allow loading the skill. Check that the complete folder was copied.
+
+Avoid duplicate personal and project-local copies.
 
 ### Active session is unclear
 

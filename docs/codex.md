@@ -38,7 +38,9 @@ Update my installed meta-prompting-codex skill from https://github.com/adamjpatt
 
 ## Usage
 
-The skill instructs the assistant to initiate an inquiry when work repeats without progress, relies on an untested premise, accumulates complexity, or drifts from the goal. It can reconsider the approach while preserving your objective. You can also request it directly:
+The skill instructs the assistant to use it autonomously when work repeats without progress, relies on an untested premise, accumulates complexity, or drifts from the goal. It can reconsider the approach while preserving your objective.
+
+You can also request it directly:
 
 > Use $meta-prompting-codex to develop an approach to [your problem]. Allow up to four prompts and stop when there is a concrete next action.
 
@@ -74,6 +76,8 @@ Codex needs shell access and a working `codex queue` command for the current con
 ### Skill is missing from the selector
 
 Restart Codex if the skill does not appear in `/skills`.
+
+Ask which installed copy Codex is loading if multiple personal and project-local copies may exist.
 
 ### Prompt cannot be sent
 

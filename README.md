@@ -12,6 +12,8 @@ The hypothesis is that the difference in instruction priority may allow the agen
 
 [^1]: The presumed increase in instructional priority depends on the host’s internal message handling, which is outside the control of the skill.
 
+Client guides describe host-specific delivery, visibility, and recovery behavior.
+
 ## Choose your agent
 
 - [Codex installation and usage](docs/codex.md)
